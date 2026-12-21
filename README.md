@@ -60,4 +60,4 @@ OHPCD 服务端的发行入口：把内核与功能包装配成一个程序 `ohp
 
 ## 许可证
 
-Apache License 2.0，见 [LICENSE](LICENSE)。版权、文档的许可与第三方组件见 [NOTICE](NOTICE)。
+代码按 MIT 许可证使用，见 [LICENSE](LICENSE)；文档（`docs/` 与本文件）按 CC BY 4.0 使用。版权与第三方组件见 [NOTICE](NOTICE)。
