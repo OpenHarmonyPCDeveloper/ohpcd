@@ -23,14 +23,20 @@ if [ -n "${2:-}" ]; then
 fi
 mkdir -p "$root/logs"
 rc=0
-# 一行一个「仓库/包目录:测试二进制名」（scripts/cross_test.sh 用 go list 列出后写成 packages.txt 随包带上；
+# 一行一个「仓库/包目录:测试二进制名」（scripts/cross_test.sh 用 go list 列出后写成 packages.txt 随包带上；二进制放在各自的
+# 包目录下，所以每一条的「仓库/包目录」就是二进制所在的目录；根包的目录记成「仓库/.」。
 # 从 Windows 打的包不带可执行位，这里补上）。二进制的 stdin 接 /dev/null，免得谁读了清单文件
 while read -r item; do
     [ -n "$item" ] || continue
     pkg="${item%%:*}"
     bin="${item##*:}"
-    dir="$root/$(dirname "$pkg")"
+    dir="$root/$pkg"
     log="$root/logs/$(printf '%s' "$pkg" | tr / _).log"
+    if [ ! -f "$dir/$bin" ]; then
+        echo "$pkg：找不到测试二进制 $dir/$bin"
+        rc=1
+        continue
+    fi
     chmod 0755 "$dir/$bin"
     (cd "$dir" && "./$bin" -test.count=1 -test.v -test.timeout 600s < /dev/null) > "$log" 2>&1
     r=$?
