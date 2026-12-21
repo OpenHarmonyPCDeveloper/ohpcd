@@ -1,0 +1,42 @@
+[Unit]
+Description=OHPCD Webhook Engine — Go 版（并行验证用，监听 8093；正式单元仍是 ohpcd-webhook-engine.service）
+# 控制面没起来时接入层照常收投递（先落库），建 run 按退避重试——所以只排序、不绑定
+After=network.target ohpcd-control.service
+# Wants 指向的是 Python 版控制面的单元名（8091 上先后是这两个单元）。Go 版接管 8091 期间，Python 版单元带着
+# 启动条件（标记文件，见 deploy/testbox_switch_control_go.sh），本单元重启时它会被跳过，不影响 Go 版。
+Wants=ohpcd-control.service
+
+[Service]
+Type=exec
+# 非 root 运行：接入层不需要任何特权（读代码、写自己的小库、连本机控制面）
+User=ohpcdwh
+Group=ohpcdwh
+WorkingDirectory=/opt/ohpcd-scheduler
+# 端口（8093）与小库（engine-go.db）在 env 里，与 Python 版的 engine.env 分开；派生办法见 testbox_install_engine_go.sh
+EnvironmentFile=/etc/ohpcd-webhook/engine-go.env
+# 一个进程：两个后台循环（投递处理 / 结果回写）跑在里面，多起一份会重复处理
+ExecStart=/opt/ohpcd-scheduler/bin/ohpcd-scheduler ingress
+Restart=on-failure
+RestartSec=3
+
+# ── 加固：与 ohpcd-webhook-engine.service 同一组（接入层只需要连控制面 / 托管平台 API，监听一个回环端口）──
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+LockPersonality=true
+# Go 没有即时编译，不需要可写又可执行的内存（Python 版因为带着 C 扩展，这一项是 false）
+MemoryDenyWriteExecute=true
+# 整个文件系统只读；运行时唯一要写的地方是自己的小库（StateDirectory 让 /var/lib/ohpcd-webhook 归服务用户可写）
+ReadOnlyPaths=/opt/ohpcd-scheduler
+StateDirectory=ohpcd-webhook
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

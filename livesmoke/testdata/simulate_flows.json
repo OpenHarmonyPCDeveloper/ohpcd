@@ -1,0 +1,1096 @@
+{
+ "success": {
+  "argv": [
+   "--workflow",
+   "<WF>",
+   "--delivery",
+   "sim-golden-1"
+  ],
+  "script": [
+   {
+    "method": "POST",
+    "path": "/v1/runs",
+    "status": 200,
+    "json": {
+     "ok": true,
+     "data": {
+      "created": true,
+      "reason": null,
+      "run": {
+       "run_id": "r-sim",
+       "run_number": 21,
+       "status": "queued",
+       "conclusion": null,
+       "error": null,
+       "jobs": [],
+       "run_attempt": 1,
+       "attempts": [],
+       "event": {
+        "actor": "octocat",
+        "name": "push",
+        "write_access": true
+       },
+       "workflow_path": ".github/workflows/ci.yml",
+       "workflow_state": "active",
+       "concurrency_group": null,
+       "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "created_at": "2026-12-12T10:00:00Z",
+       "updated_at": "2026-12-12T10:00:03Z"
+      }
+     }
+    },
+    "headers": null
+   },
+   {
+    "method": "GET",
+    "path": "/v1/runs/r-sim",
+    "status": 200,
+    "json": {
+     "ok": true,
+     "data": {
+      "run_id": "r-sim",
+      "run_number": 21,
+      "status": "in_progress",
+      "conclusion": null,
+      "error": null,
+      "jobs": [],
+      "run_attempt": 1,
+      "attempts": [],
+      "event": {
+       "actor": "octocat",
+       "name": "push",
+       "write_access": true
+      },
+      "workflow_path": ".github/workflows/ci.yml",
+      "workflow_state": "active",
+      "concurrency_group": null,
+      "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "created_at": "2026-12-12T10:00:00Z",
+      "updated_at": "2026-12-12T10:00:03Z"
+     }
+    },
+    "headers": null
+   },
+   {
+    "method": "GET",
+    "path": "/v1/runs/r-sim",
+    "status": 200,
+    "json": {
+     "ok": true,
+     "data": {
+      "run_id": "r-sim",
+      "run_number": 21,
+      "status": "completed",
+      "conclusion": "success",
+      "error": null,
+      "jobs": [
+       {
+        "job_id": "j-build",
+        "run_id": "r-x",
+        "key": "build",
+        "name": "build (linux)",
+        "needs": [],
+        "status": "completed",
+        "conclusion": "success",
+        "error": null,
+        "task_id": "t-b",
+        "started_at": "2026-12-12T10:00:01Z",
+        "completed_at": "2026-12-12T10:00:02Z",
+        "attempt": 1,
+        "matrix": null,
+        "outputs": {},
+        "result": {
+         "steps": [
+          {
+           "number": 1,
+           "name": "say",
+           "status": "completed",
+           "outcome": "success",
+           "conclusion": "success",
+           "exit_code": 0,
+           "started_at": "2026-12-12T10:00:01Z",
+           "completed_at": "2026-12-12T10:00:01Z",
+           "stdout_tail": "ok\n",
+           "stderr_tail": "",
+           "error": null
+          }
+         ],
+         "error": null
+        }
+       },
+       {
+        "job_id": "j-test",
+        "run_id": "r-x",
+        "key": "test",
+        "name": "test",
+        "needs": [
+         "build"
+        ],
+        "status": "skipped",
+        "conclusion": "skipped",
+        "error": null,
+        "task_id": null,
+        "started_at": null,
+        "completed_at": null,
+        "attempt": 1,
+        "matrix": null,
+        "outputs": {},
+        "result": {
+         "steps": [],
+         "error": null
+        }
+       }
+      ],
+      "run_attempt": 1,
+      "attempts": [],
+      "event": {
+       "actor": "octocat",
+       "name": "push",
+       "write_access": true
+      },
+      "workflow_path": ".github/workflows/ci.yml",
+      "workflow_state": "active",
+      "concurrency_group": null,
+      "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "created_at": "2026-12-12T10:00:00Z",
+      "updated_at": "2026-12-12T10:00:03Z"
+     }
+    },
+    "headers": null
+   }
+  ],
+  "requests": [
+   {
+    "method": "POST",
+    "path": "/v1/runs",
+    "query": "",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ]
+    ],
+    "body": "{\"repo\":{\"provider\":\"atomgit\",\"full_name\":\"ohpcd/smoke\"},\"event\":{\"delivery_id\":\"sim-golden-1\",\"name\":\"push\",\"ref\":\"refs/heads/main\",\"head_sha\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"actor\":\"octocat\",\"write_access\":true,\"display_title\":\"simulate_run: push\"},\"workflow\":{\"path\":\".github/workflows/ci.yml\",\"content\":\"on: push\\njobs:\\n  build:\\n    runs-on: ubuntu-latest\\n    steps:\\n      - run: echo \\\"a<b>&c\\\" && echo '\\\"中文\\\"'\\n\"}}"
+   },
+   {
+    "method": "GET",
+    "path": "/v1/runs/r-sim",
+    "query": "",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ]
+    ],
+    "body": null
+   },
+   {
+    "method": "GET",
+    "path": "/v1/runs/r-sim",
+    "query": "",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ]
+    ],
+    "body": null
+   }
+  ],
+  "stdout": "{\n  \"delivery_id\": \"sim-golden-1\",\n  \"event\": \"push\",\n  \"service_token\": \"ci\",\n  \"created\": true,\n  \"reason\": null,\n  \"replay\": false,\n  \"summary\": {\n    \"run_id\": \"r-sim\",\n    \"run_number\": 21,\n    \"status\": \"completed\",\n    \"conclusion\": \"success\",\n    \"error\": null,\n    \"jobs\": [\n      {\n        \"key\": \"build\",\n        \"name\": \"build (linux)\",\n        \"needs\": [],\n        \"status\": \"completed\",\n        \"conclusion\": \"success\",\n        \"error\": null,\n        \"started_at\": \"2026-12-12T10:00:01Z\",\n        \"completed_at\": \"2026-12-12T10:00:02Z\",\n        \"result\": {\n          \"steps\": [\n            {\n              \"number\": 1,\n              \"name\": \"say\",\n              \"status\": \"completed\",\n              \"outcome\": \"success\",\n              \"conclusion\": \"success\",\n              \"exit_code\": 0,\n              \"started_at\": \"2026-12-12T10:00:01Z\",\n              \"completed_at\": \"2026-12-12T10:00:01Z\",\n              \"stdout_tail\": \"ok\\n\",\n              \"stderr_tail\": \"\",\n              \"error\": null\n            }\n          ],\n          \"error\": null\n        }\n      },\n      {\n        \"key\": \"test\",\n        \"name\": \"test\",\n        \"needs\": [\n          \"build\"\n        ],\n        \"status\": \"skipped\",\n        \"conclusion\": \"skipped\",\n        \"error\": null,\n        \"started_at\": null,\n        \"completed_at\": null,\n        \"result\": {\n          \"steps\": [],\n          \"error\": null\n        }\n      }\n    ]\n  },\n  \"elapsed_sec\": 1.0\n}\n",
+  "stderr": "",
+  "exit": 0
+ },
+ "not_triggered": {
+  "argv": [
+   "--workflow",
+   "<WF>",
+   "--delivery",
+   "sim-golden-2",
+   "--event",
+   "pr"
+  ],
+  "script": [
+   {
+    "method": "POST",
+    "path": "/v1/runs",
+    "status": 200,
+    "json": {
+     "ok": true,
+     "data": {
+      "created": false,
+      "reason": "branch_filter",
+      "run": null
+     }
+    },
+    "headers": null
+   }
+  ],
+  "requests": [
+   {
+    "method": "POST",
+    "path": "/v1/runs",
+    "query": "",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ]
+    ],
+    "body": "{\"repo\":{\"provider\":\"atomgit\",\"full_name\":\"ohpcd/smoke\"},\"event\":{\"delivery_id\":\"sim-golden-2\",\"name\":\"pull_request\",\"action\":\"opened\",\"head_sha\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"head_ref\":\"feat/simulate\",\"base_ref\":\"main\",\"pull_number\":1,\"actor\":\"newbie\",\"write_access\":false,\"display_title\":\"simulate_run: pull_request\"},\"workflow\":{\"path\":\".github/workflows/ci.yml\",\"content\":\"on: push\\njobs:\\n  build:\\n    runs-on: ubuntu-latest\\n    steps:\\n      - run: echo \\\"a<b>&c\\\" && echo '\\\"中文\\\"'\\n\"}}"
+   }
+  ],
+  "stdout": "{\n  \"delivery_id\": \"sim-golden-2\",\n  \"event\": \"pr\",\n  \"service_token\": \"ci\",\n  \"created\": false,\n  \"reason\": \"branch_filter\",\n  \"replay\": false\n}\n",
+  "stderr": "",
+  "exit": 1
+ },
+ "action_required": {
+  "argv": [
+   "--workflow",
+   "<WF>",
+   "--delivery",
+   "sim-golden-3",
+   "--event",
+   "pr"
+  ],
+  "script": [
+   {
+    "method": "POST",
+    "path": "/v1/runs",
+    "status": 200,
+    "json": {
+     "ok": true,
+     "data": {
+      "created": true,
+      "reason": "write_access_not_granted",
+      "run": {
+       "run_id": "r-sim3",
+       "run_number": 22,
+       "status": "action_required",
+       "conclusion": null,
+       "error": null,
+       "jobs": [
+        {
+         "job_id": "j-check",
+         "run_id": "r-x",
+         "key": "check",
+         "name": "check",
+         "needs": [],
+         "status": "waiting",
+         "conclusion": null,
+         "error": null,
+         "task_id": null,
+         "started_at": null,
+         "completed_at": null,
+         "attempt": 1,
+         "matrix": null,
+         "outputs": {},
+         "result": {
+          "steps": [],
+          "error": null
+         }
+        }
+       ],
+       "run_attempt": 1,
+       "attempts": [],
+       "event": {
+        "actor": "octocat",
+        "name": "push",
+        "write_access": true
+       },
+       "workflow_path": ".github/workflows/ci.yml",
+       "workflow_state": "active",
+       "concurrency_group": null,
+       "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "created_at": "2026-12-12T10:00:00Z",
+       "updated_at": "2026-12-12T10:00:03Z"
+      }
+     }
+    },
+    "headers": null
+   },
+   {
+    "method": "GET",
+    "path": "/v1/runs/r-sim3",
+    "status": 200,
+    "json": {
+     "ok": true,
+     "data": {
+      "run_id": "r-sim3",
+      "run_number": 22,
+      "status": "action_required",
+      "conclusion": null,
+      "error": null,
+      "jobs": [
+       {
+        "job_id": "j-check",
+        "run_id": "r-x",
+        "key": "check",
+        "name": "check",
+        "needs": [],
+        "status": "waiting",
+        "conclusion": null,
+        "error": null,
+        "task_id": null,
+        "started_at": null,
+        "completed_at": null,
+        "attempt": 1,
+        "matrix": null,
+        "outputs": {},
+        "result": {
+         "steps": [],
+         "error": null
+        }
+       }
+      ],
+      "run_attempt": 1,
+      "attempts": [],
+      "event": {
+       "actor": "octocat",
+       "name": "push",
+       "write_access": true
+      },
+      "workflow_path": ".github/workflows/ci.yml",
+      "workflow_state": "active",
+      "concurrency_group": null,
+      "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "created_at": "2026-12-12T10:00:00Z",
+      "updated_at": "2026-12-12T10:00:03Z"
+     }
+    },
+    "headers": null
+   }
+  ],
+  "requests": [
+   {
+    "method": "POST",
+    "path": "/v1/runs",
+    "query": "",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ]
+    ],
+    "body": "{\"repo\":{\"provider\":\"atomgit\",\"full_name\":\"ohpcd/smoke\"},\"event\":{\"delivery_id\":\"sim-golden-3\",\"name\":\"pull_request\",\"action\":\"opened\",\"head_sha\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"head_ref\":\"feat/simulate\",\"base_ref\":\"main\",\"pull_number\":1,\"actor\":\"newbie\",\"write_access\":false,\"display_title\":\"simulate_run: pull_request\"},\"workflow\":{\"path\":\".github/workflows/ci.yml\",\"content\":\"on: push\\njobs:\\n  build:\\n    runs-on: ubuntu-latest\\n    steps:\\n      - run: echo \\\"a<b>&c\\\" && echo '\\\"中文\\\"'\\n\"}}"
+   },
+   {
+    "method": "GET",
+    "path": "/v1/runs/r-sim3",
+    "query": "",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ]
+    ],
+    "body": null
+   }
+  ],
+  "stdout": "{\n  \"delivery_id\": \"sim-golden-3\",\n  \"event\": \"pr\",\n  \"service_token\": \"ci\",\n  \"created\": true,\n  \"reason\": \"write_access_not_granted\",\n  \"replay\": false,\n  \"summary\": {\n    \"run_id\": \"r-sim3\",\n    \"run_number\": 22,\n    \"status\": \"action_required\",\n    \"conclusion\": null,\n    \"error\": null,\n    \"jobs\": [\n      {\n        \"key\": \"check\",\n        \"name\": \"check\",\n        \"needs\": [],\n        \"status\": \"waiting\",\n        \"conclusion\": null,\n        \"error\": null,\n        \"started_at\": null,\n        \"completed_at\": null,\n        \"result\": {\n          \"steps\": [],\n          \"error\": null\n        }\n      }\n    ]\n  },\n  \"elapsed_sec\": 0.0\n}\n",
+  "stderr": "",
+  "exit": 1
+ },
+ "approved": {
+  "argv": [
+   "--workflow",
+   "<WF>",
+   "--delivery",
+   "sim-golden-4",
+   "--event",
+   "pr",
+   "--approve",
+   "--repo",
+   "github/owner/name"
+  ],
+  "script": [
+   {
+    "method": "POST",
+    "path": "/v1/runs",
+    "status": 200,
+    "json": {
+     "ok": true,
+     "data": {
+      "created": true,
+      "reason": "fork_pull_request",
+      "run": {
+       "run_id": "r-sim4",
+       "run_number": 23,
+       "status": "action_required",
+       "conclusion": null,
+       "error": null,
+       "jobs": [
+        {
+         "job_id": "j-check",
+         "run_id": "r-x",
+         "key": "check",
+         "name": "check",
+         "needs": [],
+         "status": "waiting",
+         "conclusion": null,
+         "error": null,
+         "task_id": null,
+         "started_at": null,
+         "completed_at": null,
+         "attempt": 1,
+         "matrix": null,
+         "outputs": {},
+         "result": {
+          "steps": [],
+          "error": null
+         }
+        }
+       ],
+       "run_attempt": 1,
+       "attempts": [],
+       "event": {
+        "actor": "octocat",
+        "name": "push",
+        "write_access": true
+       },
+       "workflow_path": ".github/workflows/ci.yml",
+       "workflow_state": "active",
+       "concurrency_group": null,
+       "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "created_at": "2026-12-12T10:00:00Z",
+       "updated_at": "2026-12-12T10:00:03Z"
+      }
+     }
+    },
+    "headers": null
+   },
+   {
+    "method": "GET",
+    "path": "/v1/runs/r-sim4",
+    "status": 200,
+    "json": {
+     "ok": true,
+     "data": {
+      "run_id": "r-sim4",
+      "run_number": 23,
+      "status": "action_required",
+      "conclusion": null,
+      "error": null,
+      "jobs": [
+       {
+        "job_id": "j-check",
+        "run_id": "r-x",
+        "key": "check",
+        "name": "check",
+        "needs": [],
+        "status": "waiting",
+        "conclusion": null,
+        "error": null,
+        "task_id": null,
+        "started_at": null,
+        "completed_at": null,
+        "attempt": 1,
+        "matrix": null,
+        "outputs": {},
+        "result": {
+         "steps": [],
+         "error": null
+        }
+       }
+      ],
+      "run_attempt": 1,
+      "attempts": [],
+      "event": {
+       "actor": "octocat",
+       "name": "push",
+       "write_access": true
+      },
+      "workflow_path": ".github/workflows/ci.yml",
+      "workflow_state": "active",
+      "concurrency_group": null,
+      "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "created_at": "2026-12-12T10:00:00Z",
+      "updated_at": "2026-12-12T10:00:03Z"
+     }
+    },
+    "headers": null
+   },
+   {
+    "method": "POST",
+    "path": "/v1/runs/r-sim4/approve",
+    "status": 200,
+    "json": {
+     "ok": true,
+     "data": {
+      "status": "in_progress"
+     }
+    },
+    "headers": null
+   },
+   {
+    "method": "GET",
+    "path": "/v1/runs/r-sim4",
+    "status": 200,
+    "json": {
+     "ok": true,
+     "data": {
+      "run_id": "r-sim4",
+      "run_number": 23,
+      "status": "completed",
+      "conclusion": "success",
+      "error": null,
+      "jobs": [],
+      "run_attempt": 1,
+      "attempts": [],
+      "event": {
+       "actor": "octocat",
+       "name": "push",
+       "write_access": true
+      },
+      "workflow_path": ".github/workflows/ci.yml",
+      "workflow_state": "active",
+      "concurrency_group": null,
+      "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "created_at": "2026-12-12T10:00:00Z",
+      "updated_at": "2026-12-12T10:00:03Z"
+     }
+    },
+    "headers": null
+   }
+  ],
+  "requests": [
+   {
+    "method": "POST",
+    "path": "/v1/runs",
+    "query": "",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ]
+    ],
+    "body": "{\"repo\":{\"provider\":\"github\",\"full_name\":\"owner/name\"},\"event\":{\"delivery_id\":\"sim-golden-4\",\"name\":\"pull_request\",\"action\":\"opened\",\"head_sha\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"head_ref\":\"feat/simulate\",\"base_ref\":\"main\",\"pull_number\":1,\"actor\":\"newbie\",\"write_access\":false,\"display_title\":\"simulate_run: pull_request\"},\"workflow\":{\"path\":\".github/workflows/ci.yml\",\"content\":\"on: push\\njobs:\\n  build:\\n    runs-on: ubuntu-latest\\n    steps:\\n      - run: echo \\\"a<b>&c\\\" && echo '\\\"中文\\\"'\\n\"}}"
+   },
+   {
+    "method": "GET",
+    "path": "/v1/runs/r-sim4",
+    "query": "",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ]
+    ],
+    "body": null
+   },
+   {
+    "method": "POST",
+    "path": "/v1/runs/r-sim4/approve",
+    "query": "",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ]
+    ],
+    "body": null
+   },
+   {
+    "method": "GET",
+    "path": "/v1/runs/r-sim4",
+    "query": "",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ]
+    ],
+    "body": null
+   }
+  ],
+  "stdout": "{\n  \"delivery_id\": \"sim-golden-4\",\n  \"event\": \"pr\",\n  \"service_token\": \"ci\",\n  \"created\": true,\n  \"reason\": \"fork_pull_request\",\n  \"replay\": false,\n  \"summary\": {\n    \"run_id\": \"r-sim4\",\n    \"run_number\": 23,\n    \"status\": \"completed\",\n    \"conclusion\": \"success\",\n    \"error\": null,\n    \"jobs\": []\n  },\n  \"approved\": true,\n  \"elapsed_sec\": 1.0\n}\n",
+  "stderr": "",
+  "exit": 0
+ },
+ "cancel_after": {
+  "argv": [
+   "--workflow",
+   "<WF>",
+   "--delivery",
+   "sim-golden-5",
+   "--cancel-after",
+   "0.5"
+  ],
+  "script": [
+   {
+    "method": "POST",
+    "path": "/v1/runs",
+    "status": 200,
+    "json": {
+     "ok": true,
+     "data": {
+      "created": true,
+      "reason": null,
+      "run": {
+       "run_id": "r-sim5",
+       "run_number": 24,
+       "status": "queued",
+       "conclusion": null,
+       "error": null,
+       "jobs": [],
+       "run_attempt": 1,
+       "attempts": [],
+       "event": {
+        "actor": "octocat",
+        "name": "push",
+        "write_access": true
+       },
+       "workflow_path": ".github/workflows/ci.yml",
+       "workflow_state": "active",
+       "concurrency_group": null,
+       "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "created_at": "2026-12-12T10:00:00Z",
+       "updated_at": "2026-12-12T10:00:03Z"
+      }
+     }
+    },
+    "headers": null
+   },
+   {
+    "method": "GET",
+    "path": "/v1/runs/r-sim5",
+    "status": 200,
+    "json": {
+     "ok": true,
+     "data": {
+      "run_id": "r-sim5",
+      "run_number": 24,
+      "status": "in_progress",
+      "conclusion": null,
+      "error": null,
+      "jobs": [],
+      "run_attempt": 1,
+      "attempts": [],
+      "event": {
+       "actor": "octocat",
+       "name": "push",
+       "write_access": true
+      },
+      "workflow_path": ".github/workflows/ci.yml",
+      "workflow_state": "active",
+      "concurrency_group": null,
+      "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "created_at": "2026-12-12T10:00:00Z",
+      "updated_at": "2026-12-12T10:00:03Z"
+     }
+    },
+    "headers": null
+   },
+   {
+    "method": "POST",
+    "path": "/v1/runs/r-sim5/cancel",
+    "status": 200,
+    "json": {
+     "ok": true,
+     "data": {
+      "run_id": "r-sim5",
+      "status": "cancelling"
+     }
+    },
+    "headers": null
+   },
+   {
+    "method": "GET",
+    "path": "/v1/runs/r-sim5",
+    "status": 200,
+    "json": {
+     "ok": true,
+     "data": {
+      "run_id": "r-sim5",
+      "run_number": 24,
+      "status": "completed",
+      "conclusion": "cancelled",
+      "error": null,
+      "jobs": [],
+      "run_attempt": 1,
+      "attempts": [],
+      "event": {
+       "actor": "octocat",
+       "name": "push",
+       "write_access": true
+      },
+      "workflow_path": ".github/workflows/ci.yml",
+      "workflow_state": "active",
+      "concurrency_group": null,
+      "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "created_at": "2026-12-12T10:00:00Z",
+      "updated_at": "2026-12-12T10:00:03Z"
+     }
+    },
+    "headers": null
+   }
+  ],
+  "requests": [
+   {
+    "method": "POST",
+    "path": "/v1/runs",
+    "query": "",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ]
+    ],
+    "body": "{\"repo\":{\"provider\":\"atomgit\",\"full_name\":\"ohpcd/smoke\"},\"event\":{\"delivery_id\":\"sim-golden-5\",\"name\":\"push\",\"ref\":\"refs/heads/main\",\"head_sha\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"actor\":\"octocat\",\"write_access\":true,\"display_title\":\"simulate_run: push\"},\"workflow\":{\"path\":\".github/workflows/ci.yml\",\"content\":\"on: push\\njobs:\\n  build:\\n    runs-on: ubuntu-latest\\n    steps:\\n      - run: echo \\\"a<b>&c\\\" && echo '\\\"中文\\\"'\\n\"}}"
+   },
+   {
+    "method": "GET",
+    "path": "/v1/runs/r-sim5",
+    "query": "",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ]
+    ],
+    "body": null
+   },
+   {
+    "method": "POST",
+    "path": "/v1/runs/r-sim5/cancel",
+    "query": "",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ]
+    ],
+    "body": "{\"reason\":\"simulate_run\"}"
+   },
+   {
+    "method": "GET",
+    "path": "/v1/runs/r-sim5",
+    "query": "",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ]
+    ],
+    "body": null
+   }
+  ],
+  "stdout": "{\n  \"delivery_id\": \"sim-golden-5\",\n  \"event\": \"push\",\n  \"service_token\": \"ci\",\n  \"created\": true,\n  \"reason\": null,\n  \"replay\": false,\n  \"summary\": {\n    \"run_id\": \"r-sim5\",\n    \"run_number\": 24,\n    \"status\": \"completed\",\n    \"conclusion\": \"cancelled\",\n    \"error\": null,\n    \"jobs\": []\n  },\n  \"elapsed_sec\": 1.0,\n  \"cancelled_at_sec\": 1.0\n}\n",
+  "stderr": "",
+  "exit": 1
+ },
+ "timeout": {
+  "argv": [
+   "--workflow",
+   "<WF>",
+   "--delivery",
+   "sim-golden-6",
+   "--wait",
+   "1",
+   "--event",
+   "dispatch"
+  ],
+  "script": [
+   {
+    "method": "POST",
+    "path": "/v1/runs",
+    "status": 200,
+    "json": {
+     "ok": true,
+     "data": {
+      "created": true,
+      "reason": null,
+      "run": {
+       "run_id": "r-sim6",
+       "run_number": 25,
+       "status": "in_progress",
+       "conclusion": null,
+       "error": null,
+       "jobs": [],
+       "run_attempt": 1,
+       "attempts": [],
+       "event": {
+        "name": "workflow_dispatch"
+       },
+       "workflow_path": ".github/workflows/ci.yml",
+       "workflow_state": "active",
+       "concurrency_group": null,
+       "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "created_at": "2026-12-12T10:00:00Z",
+       "updated_at": "2026-12-12T10:00:03Z"
+      }
+     }
+    },
+    "headers": null
+   },
+   {
+    "method": "GET",
+    "path": "/v1/runs/r-sim6",
+    "status": 200,
+    "json": {
+     "ok": true,
+     "data": {
+      "run_id": "r-sim6",
+      "run_number": 25,
+      "status": "in_progress",
+      "conclusion": null,
+      "error": null,
+      "jobs": [],
+      "run_attempt": 1,
+      "attempts": [],
+      "event": {
+       "actor": "octocat",
+       "name": "push",
+       "write_access": true
+      },
+      "workflow_path": ".github/workflows/ci.yml",
+      "workflow_state": "active",
+      "concurrency_group": null,
+      "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "created_at": "2026-12-12T10:00:00Z",
+      "updated_at": "2026-12-12T10:00:03Z"
+     }
+    },
+    "headers": null
+   },
+   {
+    "method": "GET",
+    "path": "/v1/runs/r-sim6",
+    "status": 200,
+    "json": {
+     "ok": true,
+     "data": {
+      "run_id": "r-sim6",
+      "run_number": 25,
+      "status": "in_progress",
+      "conclusion": null,
+      "error": null,
+      "jobs": [],
+      "run_attempt": 1,
+      "attempts": [],
+      "event": {
+       "actor": "octocat",
+       "name": "push",
+       "write_access": true
+      },
+      "workflow_path": ".github/workflows/ci.yml",
+      "workflow_state": "active",
+      "concurrency_group": null,
+      "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "created_at": "2026-12-12T10:00:00Z",
+      "updated_at": "2026-12-12T10:00:03Z"
+     }
+    },
+    "headers": null
+   }
+  ],
+  "requests": [
+   {
+    "method": "POST",
+    "path": "/v1/runs",
+    "query": "",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ]
+    ],
+    "body": "{\"repo\":{\"provider\":\"atomgit\",\"full_name\":\"ohpcd/smoke\"},\"event\":{\"delivery_id\":\"sim-golden-6\",\"name\":\"workflow_dispatch\",\"ref\":\"refs/heads/main\",\"head_sha\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"actor\":\"octocat\",\"write_access\":true,\"display_title\":\"simulate_run: workflow_dispatch\"},\"workflow\":{\"path\":\".github/workflows/ci.yml\",\"content\":\"on: push\\njobs:\\n  build:\\n    runs-on: ubuntu-latest\\n    steps:\\n      - run: echo \\\"a<b>&c\\\" && echo '\\\"中文\\\"'\\n\"}}"
+   },
+   {
+    "method": "GET",
+    "path": "/v1/runs/r-sim6",
+    "query": "",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ]
+    ],
+    "body": null
+   }
+  ],
+  "stdout": "{\n  \"delivery_id\": \"sim-golden-6\",\n  \"event\": \"dispatch\",\n  \"service_token\": \"ci\",\n  \"created\": true,\n  \"reason\": null,\n  \"replay\": false,\n  \"summary\": {\n    \"run_id\": \"r-sim6\",\n    \"run_number\": 25,\n    \"status\": \"in_progress\",\n    \"conclusion\": null,\n    \"error\": null,\n    \"jobs\": []\n  },\n  \"elapsed_sec\": 1.0\n}\n",
+  "stderr": "",
+  "exit": 2
+ },
+ "http_error": {
+  "argv": [
+   "--workflow",
+   "<WF>",
+   "--delivery",
+   "sim-golden-7"
+  ],
+  "script": [
+   {
+    "method": "POST",
+    "path": "/v1/runs",
+    "status": 409,
+    "json": {
+     "ok": false,
+     "error": {
+      "code": "duplicate",
+      "message": "重投"
+     }
+    }
+   }
+  ],
+  "requests": [
+   {
+    "method": "POST",
+    "path": "/v1/runs",
+    "query": "",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ]
+    ],
+    "body": "{\"repo\":{\"provider\":\"atomgit\",\"full_name\":\"ohpcd/smoke\"},\"event\":{\"delivery_id\":\"sim-golden-7\",\"name\":\"push\",\"ref\":\"refs/heads/main\",\"head_sha\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"actor\":\"octocat\",\"write_access\":true,\"display_title\":\"simulate_run: push\"},\"workflow\":{\"path\":\".github/workflows/ci.yml\",\"content\":\"on: push\\njobs:\\n  build:\\n    runs-on: ubuntu-latest\\n    steps:\\n      - run: echo \\\"a<b>&c\\\" && echo '\\\"中文\\\"'\\n\"}}"
+   }
+  ],
+  "stdout": "",
+  "stderr": "建 run：HTTP 409 {\"code\": \"duplicate\", \"message\": \"重投\"}\n",
+  "exit": 1
+ },
+ "bad_repo": {
+  "argv": [
+   "--workflow",
+   "<WF>",
+   "--repo",
+   "noslash"
+  ],
+  "script": [],
+  "requests": [],
+  "stdout": "",
+  "stderr": "--repo 要写成 provider/full_name\n",
+  "exit": 1
+ },
+ "not_json": {
+  "argv": [
+   "--workflow",
+   "<WF>",
+   "--delivery",
+   "sim-golden-9"
+  ],
+  "script": [
+   {
+    "method": "POST",
+    "path": "/v1/runs",
+    "status": 200,
+    "text": "nope"
+   }
+  ],
+  "requests": [
+   {
+    "method": "POST",
+    "path": "/v1/runs",
+    "query": "",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ]
+    ],
+    "body": "{\"repo\":{\"provider\":\"atomgit\",\"full_name\":\"ohpcd/smoke\"},\"event\":{\"delivery_id\":\"sim-golden-9\",\"name\":\"push\",\"ref\":\"refs/heads/main\",\"head_sha\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"actor\":\"octocat\",\"write_access\":true,\"display_title\":\"simulate_run: push\"},\"workflow\":{\"path\":\".github/workflows/ci.yml\",\"content\":\"on: push\\njobs:\\n  build:\\n    runs-on: ubuntu-latest\\n    steps:\\n      - run: echo \\\"a<b>&c\\\" && echo '\\\"中文\\\"'\\n\"}}"
+   }
+  ],
+  "stdout": "",
+  "stderr": "建 run：HTTP 200，响应不是 JSON：nope\n",
+  "exit": 1
+ },
+ "no_token": {
+  "argv": [
+   "--workflow",
+   "<WF>",
+   "--delivery",
+   "sim-golden-10"
+  ],
+  "script": [],
+  "requests": [],
+  "stdout": "",
+  "stderr": "OHPCD_CONTROL_SERVICE_TOKENS 里没有可用的服务令牌（name:token）\n",
+  "exit": 1
+ },
+ "missing_workflow": {
+  "argv": [
+   "--workflow",
+   "<TMP>/nope.yml"
+  ],
+  "script": [],
+  "requests": [],
+  "stdout": "",
+  "stderr": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/<TMP>/nope.yml'\n",
+  "exit": 1
+ },
+ "bad_event": {
+  "argv": [
+   "--workflow",
+   "<WF>",
+   "--event",
+   "bogus"
+  ],
+  "script": [],
+  "requests": [],
+  "stdout": "",
+  "stderr": "usage: simulate_run [-h] [--base-url BASE_URL] [--event {push,pr,dispatch}]\n                    --workflow WORKFLOW [--path PATH] [--repo REPO]\n                    [--delivery DELIVERY] [--wait WAIT] [--approve]\n                    [--cancel-after CANCEL_AFTER] [--poll POLL]\nsimulate_run: error: argument --event: invalid choice: 'bogus' (choose from push, pr, dispatch)\n",
+  "exit": 2
+ },
+ "bad_float": {
+  "argv": [
+   "--workflow",
+   "<WF>",
+   "--poll",
+   "x"
+  ],
+  "script": [],
+  "requests": [],
+  "stdout": "",
+  "stderr": "usage: simulate_run [-h] [--base-url BASE_URL] [--event {push,pr,dispatch}]\n                    --workflow WORKFLOW [--path PATH] [--repo REPO]\n                    [--delivery DELIVERY] [--wait WAIT] [--approve]\n                    [--cancel-after CANCEL_AFTER] [--poll POLL]\nsimulate_run: error: argument --poll: invalid float value: 'x'\n",
+  "exit": 2
+ },
+ "no_workflow": {
+  "argv": [],
+  "script": [],
+  "requests": [],
+  "stdout": "",
+  "stderr": "usage: simulate_run [-h] [--base-url BASE_URL] [--event {push,pr,dispatch}]\n                    --workflow WORKFLOW [--path PATH] [--repo REPO]\n                    [--delivery DELIVERY] [--wait WAIT] [--approve]\n                    [--cancel-after CANCEL_AFTER] [--poll POLL]\nsimulate_run: error: the following arguments are required: --workflow\n",
+  "exit": 2
+ }
+}

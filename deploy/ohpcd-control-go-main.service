@@ -1,0 +1,43 @@
+[Unit]
+Description=OHPCD Control Plane — Go 版（正式单元，监听 8091；Python 版的 ohpcd-control.service 保留用于回退）
+After=network.target postgresql@16-main.service ohpcd-control.service
+Wants=postgresql@16-main.service
+# 同一个端口只能有一个在听，但这里不写 Conflicts=ohpcd-control.service：两个接入层单元都声明了
+# Wants=ohpcd-control.service，它们被重启（例如系统自动升级之后）时会排队启动 Python 版；有 Conflicts 时
+# 这一次启动会先把本单元停掉，哪怕 Python 版随后因为启动条件不成立被跳过（2026-12-09 就这样丢过一次 8091）。
+# 谁在 8091 上听由 deploy/testbox_switch_control_go.sh 切换；Go 版接管期间 Python 版单元带启动条件（标记文件），起不来。
+
+[Service]
+Type=exec
+# 非 root 运行：控制面不需要任何特权（连本机的库、写自己的产物目录、监听一个回环端口）
+User=ohpcdctl
+Group=ohpcdctl
+WorkingDirectory=/opt/ohpcd-scheduler
+# 与 Python 版同一份库、同一个产物目录、同一组密钥；env 由 deploy/testbox_switch_control_go.sh
+# 从 control.env 派生（去掉测试库那一项，端口写 8091）
+EnvironmentFile=/etc/ohpcd-control/control-go-main.env
+ExecStart=/opt/ohpcd-scheduler/bin/ohpcd-scheduler control --host 127.0.0.1 --port 8091
+Restart=on-failure
+RestartSec=3
+
+# ── 加固：与 ohpcd-control.service 同一组（控制面只需要连库、按配置连模型网关、监听一个回环端口）──
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+LockPersonality=true
+# Go 没有即时编译，不需要可写又可执行的内存（Python 版因为带着 C 扩展，这一项是 false）
+MemoryDenyWriteExecute=true
+# 整个文件系统只读；运行时唯一要写的地方是产物目录（StateDirectory 让 /var/lib/ohpcd-control 归服务用户可写）
+ReadOnlyPaths=/opt/ohpcd-scheduler
+StateDirectory=ohpcd-control
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

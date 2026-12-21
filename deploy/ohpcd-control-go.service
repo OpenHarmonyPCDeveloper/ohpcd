@@ -1,0 +1,40 @@
+[Unit]
+Description=OHPCD Control Plane — Go 版（并行验证用，监听 8094；正式单元仍是 ohpcd-control.service）
+After=network.target postgresql@16-main.service
+Wants=postgresql@16-main.service
+
+[Service]
+Type=exec
+# 非 root 运行：控制面不需要任何特权（连本机的库、写自己的产物目录、监听一个回环端口）
+User=ohpcdctl
+Group=ohpcdctl
+WorkingDirectory=/opt/ohpcd-scheduler
+# 库（ohpcd_control_go，是 ohpcd_control 的一份副本）、端口（8094）与产物目录在 env 里，与 Python 版的 control.env 分开；
+# 派生办法见 testbox_install_control_go.sh
+EnvironmentFile=/etc/ohpcd-control/control-go.env
+# Python 版的监听地址写在 uvicorn 的命令行上；Go 版同理，端口以这里的为准
+ExecStart=/opt/ohpcd-scheduler/bin/ohpcd-scheduler control --host 127.0.0.1 --port 8094
+Restart=on-failure
+RestartSec=3
+
+# ── 加固：与 ohpcd-control.service 同一组（控制面只需要连库、按配置连模型网关、监听一个回环端口）──
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+LockPersonality=true
+# Go 没有即时编译，不需要可写又可执行的内存（Python 版因为带着 C 扩展，这一项是 false）
+MemoryDenyWriteExecute=true
+# 整个文件系统只读；运行时唯一要写的地方是产物目录（StateDirectory 让 /var/lib/ohpcd-control 归服务用户可写）
+ReadOnlyPaths=/opt/ohpcd-scheduler
+StateDirectory=ohpcd-control
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

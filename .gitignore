@@ -2,8 +2,9 @@
 go.work
 go.work.sum
 
-# 编译产物
+# 编译产物（dist/ 是 scripts/build.sh 的产物目录）
 /bin/
+/dist/
 *.exe
 *.test
 

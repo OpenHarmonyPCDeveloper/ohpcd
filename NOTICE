@@ -1,0 +1,30 @@
+# NOTICE
+
+ohpcd — part of the OHPCD open-source project (https://atomgit.com/OpenHarmonyPCDeveloper).
+
+Copyright 2026 goblinrs.
+
+## License
+
+- Source code in this repository: Apache License 2.0 (see `LICENSE`).
+- Documentation in this repository (everything under `docs/`, and the
+  `README.md` file): Creative Commons Attribution 4.0 International
+  (CC-BY-4.0, https://creativecommons.org/licenses/by/4.0/).
+
+## Trademarks
+
+"OHPCD" and the project's names and logos are trademarks of their respective
+owners. The Apache License does not grant permission to use the trademarks.
+
+## Third-party components
+
+The program built from this repository includes the kernel and the CI feature
+package, and through them their dependencies; those are listed in the `NOTICE`
+file of each repository. This repository depends directly on the following
+modules:
+
+| Module | License | Copyright notice |
+|---|---|---|
+| github.com/OpenHarmonyPCDeveloper/ohpcd-kernel | Apache License 2.0 | Copyright 2026 goblinrs |
+| github.com/OpenHarmonyPCDeveloper/ohpcd-ci | Apache License 2.0 | Copyright 2026 goblinrs |
+| github.com/jackc/pgx/v5 | MIT | Copyright (c) 2013-2021 Jack Christensen |

@@ -1,0 +1,1321 @@
+{
+  "schema": "ohpcd-control-routes/1",
+  "source": "ohpcd-scheduler 0.0.1",
+  "packages": [
+    "ci",
+    "kernel"
+  ],
+  "routes": [
+    {
+      "name": "healthz",
+      "package": "kernel",
+      "method": "GET",
+      "path": "/healthz",
+      "identity": [],
+      "worker_task": false,
+      "portal": false
+    },
+    {
+      "name": "verification",
+      "package": "kernel",
+      "method": "POST",
+      "path": "/internal/verifications",
+      "identity": [
+        "_internal"
+      ],
+      "worker_task": false,
+      "portal": false
+    },
+    {
+      "name": "readyz",
+      "package": "kernel",
+      "method": "GET",
+      "path": "/readyz",
+      "identity": [],
+      "worker_task": false,
+      "portal": false
+    },
+    {
+      "name": "list_approvals",
+      "package": "kernel",
+      "method": "GET",
+      "path": "/v1/approvals",
+      "identity": [
+        "require_approver"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "get_approval",
+      "package": "kernel",
+      "method": "GET",
+      "path": "/v1/approvals/{request_id}",
+      "identity": [
+        "require_approver"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "decide",
+      "package": "kernel",
+      "method": "POST",
+      "path": "/v1/approvals/{request_id}/decide",
+      "identity": [
+        "require_approver"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "list_anchors",
+      "package": "kernel",
+      "method": "GET",
+      "path": "/v1/audit/anchors",
+      "identity": [
+        "require_admin_or_service"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "create_anchor",
+      "package": "kernel",
+      "method": "POST",
+      "path": "/v1/audit/anchors",
+      "identity": [
+        "require_admin"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "task_events",
+      "package": "kernel",
+      "method": "GET",
+      "path": "/v1/audit/tasks/{task_id}/events",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "verify_task_chain",
+      "package": "kernel",
+      "method": "GET",
+      "path": "/v1/audit/tasks/{task_id}/verify",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "resolve",
+      "package": "kernel",
+      "method": "POST",
+      "path": "/v1/credentials/resolve",
+      "identity": [
+        "_scoped_token"
+      ],
+      "worker_task": false,
+      "portal": false
+    },
+    {
+      "name": "forge_token_for_ingress",
+      "package": "kernel",
+      "method": "GET",
+      "path": "/v1/forge-token",
+      "identity": [
+        "require_service"
+      ],
+      "worker_task": false,
+      "portal": false
+    },
+    {
+      "name": "healthz_v1",
+      "package": "kernel",
+      "method": "GET",
+      "path": "/v1/healthz",
+      "identity": [],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "get_me",
+      "package": "kernel",
+      "method": "GET",
+      "path": "/v1/me",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "list_public_repos",
+      "package": "kernel",
+      "method": "GET",
+      "path": "/v1/public/repos",
+      "identity": [],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "list_public_repo_runs",
+      "package": "kernel",
+      "method": "GET",
+      "path": "/v1/public/repos/{repo_id}/runs",
+      "identity": [],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "public_run_summary",
+      "package": "ci",
+      "method": "GET",
+      "path": "/v1/public/runs/summary",
+      "identity": [],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "get_public_run",
+      "package": "kernel",
+      "method": "GET",
+      "path": "/v1/public/runs/{run_id}",
+      "identity": [],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "get_public_job_log",
+      "package": "kernel",
+      "method": "GET",
+      "path": "/v1/public/runs/{run_id}/jobs/{job_id}/log",
+      "identity": [],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "list_repo_access",
+      "package": "kernel",
+      "method": "GET",
+      "path": "/v1/repo-access",
+      "identity": [
+        "require_user_or_service"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "list_access_requests",
+      "package": "kernel",
+      "method": "GET",
+      "path": "/v1/repo-access-requests",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "create_access_request",
+      "package": "kernel",
+      "method": "POST",
+      "path": "/v1/repo-access-requests",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "get_access_request",
+      "package": "kernel",
+      "method": "GET",
+      "path": "/v1/repo-access-requests/{request_id}",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "cancel_access_request",
+      "package": "kernel",
+      "method": "POST",
+      "path": "/v1/repo-access-requests/{request_id}/cancel",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "decide_access_request",
+      "package": "kernel",
+      "method": "POST",
+      "path": "/v1/repo-access-requests/{request_id}/decide",
+      "identity": [
+        "require_admin"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "get_request_forge_token",
+      "package": "kernel",
+      "method": "GET",
+      "path": "/v1/repo-access-requests/{request_id}/forge-token",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "set_request_forge_token",
+      "package": "kernel",
+      "method": "PUT",
+      "path": "/v1/repo-access-requests/{request_id}/forge-token",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "get_repo_access",
+      "package": "kernel",
+      "method": "GET",
+      "path": "/v1/repo-access/{repo_id}",
+      "identity": [
+        "require_user_or_service"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "update_repo_access",
+      "package": "kernel",
+      "method": "PATCH",
+      "path": "/v1/repo-access/{repo_id}",
+      "identity": [
+        "require_admin"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "dispatch_repo",
+      "package": "ci",
+      "method": "POST",
+      "path": "/v1/repo-access/{repo_id}/dispatch",
+      "identity": [
+        "require_user_or_service"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "list_environments",
+      "package": "ci",
+      "method": "GET",
+      "path": "/v1/repo-access/{repo_id}/environments",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "create_environment",
+      "package": "ci",
+      "method": "POST",
+      "path": "/v1/repo-access/{repo_id}/environments",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "get_environment",
+      "package": "ci",
+      "method": "GET",
+      "path": "/v1/repo-access/{repo_id}/environments/{env_id}",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "update_environment",
+      "package": "ci",
+      "method": "PATCH",
+      "path": "/v1/repo-access/{repo_id}/environments/{env_id}",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "delete_environment",
+      "package": "ci",
+      "method": "DELETE",
+      "path": "/v1/repo-access/{repo_id}/environments/{env_id}",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "add_branch_rule",
+      "package": "ci",
+      "method": "POST",
+      "path": "/v1/repo-access/{repo_id}/environments/{env_id}/branch-rules",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "delete_branch_rule",
+      "package": "ci",
+      "method": "DELETE",
+      "path": "/v1/repo-access/{repo_id}/environments/{env_id}/branch-rules/{rule_id}",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "set_reviewers",
+      "package": "ci",
+      "method": "PUT",
+      "path": "/v1/repo-access/{repo_id}/environments/{env_id}/reviewers",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "list_secrets",
+      "package": "ci",
+      "method": "GET",
+      "path": "/v1/repo-access/{repo_id}/environments/{env_id}/secrets",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "put_secret",
+      "package": "ci",
+      "method": "PUT",
+      "path": "/v1/repo-access/{repo_id}/environments/{env_id}/secrets/{name}",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "delete_secret",
+      "package": "ci",
+      "method": "DELETE",
+      "path": "/v1/repo-access/{repo_id}/environments/{env_id}/secrets/{name}",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "list_variables",
+      "package": "ci",
+      "method": "GET",
+      "path": "/v1/repo-access/{repo_id}/environments/{env_id}/variables",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "put_variable",
+      "package": "ci",
+      "method": "PUT",
+      "path": "/v1/repo-access/{repo_id}/environments/{env_id}/variables/{name}",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "delete_variable",
+      "package": "ci",
+      "method": "DELETE",
+      "path": "/v1/repo-access/{repo_id}/environments/{env_id}/variables/{name}",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "get_repo_forge_token",
+      "package": "kernel",
+      "method": "GET",
+      "path": "/v1/repo-access/{repo_id}/forge-token",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "set_repo_forge_token",
+      "package": "kernel",
+      "method": "PUT",
+      "path": "/v1/repo-access/{repo_id}/forge-token",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "delete_repo_forge_token",
+      "package": "kernel",
+      "method": "DELETE",
+      "path": "/v1/repo-access/{repo_id}/forge-token",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "create_repo_join_ticket",
+      "package": "kernel",
+      "method": "POST",
+      "path": "/v1/repo-access/{repo_id}/join-tickets",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "list_repo_members",
+      "package": "kernel",
+      "method": "GET",
+      "path": "/v1/repo-access/{repo_id}/members",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "add_repo_member",
+      "package": "kernel",
+      "method": "POST",
+      "path": "/v1/repo-access/{repo_id}/members",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "set_repo_member_role",
+      "package": "kernel",
+      "method": "PATCH",
+      "path": "/v1/repo-access/{repo_id}/members/{username}",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "remove_repo_member",
+      "package": "kernel",
+      "method": "DELETE",
+      "path": "/v1/repo-access/{repo_id}/members/{username}",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "set_repo_min_isolation_level",
+      "package": "kernel",
+      "method": "PUT",
+      "path": "/v1/repo-access/{repo_id}/min-isolation-level",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "renew_repo_access",
+      "package": "kernel",
+      "method": "POST",
+      "path": "/v1/repo-access/{repo_id}/renew",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "resume_repo_access",
+      "package": "kernel",
+      "method": "POST",
+      "path": "/v1/repo-access/{repo_id}/resume",
+      "identity": [
+        "require_admin"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "list_repo_secrets",
+      "package": "kernel",
+      "method": "GET",
+      "path": "/v1/repo-access/{repo_id}/secrets",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "put_repo_secret",
+      "package": "kernel",
+      "method": "PUT",
+      "path": "/v1/repo-access/{repo_id}/secrets/{name}",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "delete_repo_secret",
+      "package": "kernel",
+      "method": "DELETE",
+      "path": "/v1/repo-access/{repo_id}/secrets/{name}",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "get_repo_setup",
+      "package": "kernel",
+      "method": "GET",
+      "path": "/v1/repo-access/{repo_id}/setup",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "suspend_repo_access",
+      "package": "kernel",
+      "method": "POST",
+      "path": "/v1/repo-access/{repo_id}/suspend",
+      "identity": [
+        "require_admin"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "list_repo_variables",
+      "package": "kernel",
+      "method": "GET",
+      "path": "/v1/repo-access/{repo_id}/variables",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "put_repo_variable",
+      "package": "kernel",
+      "method": "PUT",
+      "path": "/v1/repo-access/{repo_id}/variables/{name}",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "delete_repo_variable",
+      "package": "kernel",
+      "method": "DELETE",
+      "path": "/v1/repo-access/{repo_id}/variables/{name}",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "get_repo_visibility",
+      "package": "kernel",
+      "method": "GET",
+      "path": "/v1/repo-access/{repo_id}/visibility",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "set_repo_visibility",
+      "package": "kernel",
+      "method": "PUT",
+      "path": "/v1/repo-access/{repo_id}/visibility",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "refresh_repo_visibility",
+      "package": "kernel",
+      "method": "POST",
+      "path": "/v1/repo-access/{repo_id}/visibility/refresh",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "list_webhook_keys",
+      "package": "kernel",
+      "method": "GET",
+      "path": "/v1/repo-access/{repo_id}/webhook-keys",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "create_webhook_key",
+      "package": "kernel",
+      "method": "POST",
+      "path": "/v1/repo-access/{repo_id}/webhook-keys",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "revoke_webhook_key",
+      "package": "kernel",
+      "method": "DELETE",
+      "path": "/v1/repo-access/{repo_id}/webhook-keys/{key_id}",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "list_repo_workers",
+      "package": "kernel",
+      "method": "GET",
+      "path": "/v1/repo-access/{repo_id}/workers",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "list_repo_workflows",
+      "package": "ci",
+      "method": "GET",
+      "path": "/v1/repo-access/{repo_id}/workflows",
+      "identity": [
+        "require_user_or_service"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "set_workflow_state",
+      "package": "ci",
+      "method": "PUT",
+      "path": "/v1/repo-access/{repo_id}/workflows/state",
+      "identity": [
+        "require_user_or_service"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "list_repositories",
+      "package": "kernel",
+      "method": "GET",
+      "path": "/v1/repositories",
+      "identity": [
+        "require_user_or_service"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "upsert_repository",
+      "package": "kernel",
+      "method": "POST",
+      "path": "/v1/repositories",
+      "identity": [
+        "require_admin_or_service"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "get_repository",
+      "package": "kernel",
+      "method": "GET",
+      "path": "/v1/repositories/{repo_id}",
+      "identity": [
+        "require_user_or_service"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "claim",
+      "package": "kernel",
+      "method": "POST",
+      "path": "/v1/runners/claim",
+      "identity": [
+        "require_worker"
+      ],
+      "worker_task": false,
+      "portal": false
+    },
+    {
+      "name": "heartbeat",
+      "package": "kernel",
+      "method": "POST",
+      "path": "/v1/runners/heartbeat",
+      "identity": [
+        "require_worker"
+      ],
+      "worker_task": false,
+      "portal": false
+    },
+    {
+      "name": "create_join_ticket",
+      "package": "kernel",
+      "method": "POST",
+      "path": "/v1/runners/join-tickets",
+      "identity": [
+        "require_admin"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "register_runner",
+      "package": "kernel",
+      "method": "POST",
+      "path": "/v1/runners/register",
+      "identity": [],
+      "worker_task": false,
+      "portal": false
+    },
+    {
+      "name": "renew_runner_token",
+      "package": "kernel",
+      "method": "POST",
+      "path": "/v1/runners/renew",
+      "identity": [
+        "require_worker"
+      ],
+      "worker_task": false,
+      "portal": false
+    },
+    {
+      "name": "upload_artifact",
+      "package": "kernel",
+      "method": "PUT",
+      "path": "/v1/runners/tasks/{task_id}/artifact",
+      "identity": [
+        "require_worker",
+        "_fencing"
+      ],
+      "worker_task": true,
+      "portal": false
+    },
+    {
+      "name": "ask_approval",
+      "package": "kernel",
+      "method": "POST",
+      "path": "/v1/runners/tasks/{task_id}/ask-approval",
+      "identity": [
+        "require_worker",
+        "_fencing"
+      ],
+      "worker_task": true,
+      "portal": false
+    },
+    {
+      "name": "report_failure",
+      "package": "kernel",
+      "method": "POST",
+      "path": "/v1/runners/tasks/{task_id}/fail",
+      "identity": [
+        "require_worker",
+        "_fencing"
+      ],
+      "worker_task": true,
+      "portal": false
+    },
+    {
+      "name": "upload_job_log",
+      "package": "kernel",
+      "method": "PUT",
+      "path": "/v1/runners/tasks/{task_id}/logs",
+      "identity": [
+        "require_worker",
+        "_fencing"
+      ],
+      "worker_task": true,
+      "portal": false
+    },
+    {
+      "name": "report",
+      "package": "kernel",
+      "method": "POST",
+      "path": "/v1/runners/tasks/{task_id}/report",
+      "identity": [
+        "require_worker",
+        "_fencing"
+      ],
+      "worker_task": true,
+      "portal": false
+    },
+    {
+      "name": "report_result",
+      "package": "kernel",
+      "method": "POST",
+      "path": "/v1/runners/tasks/{task_id}/result",
+      "identity": [
+        "require_worker",
+        "_fencing"
+      ],
+      "worker_task": true,
+      "portal": false
+    },
+    {
+      "name": "source_ticket",
+      "package": "ci",
+      "method": "POST",
+      "path": "/v1/runners/tasks/{task_id}/source-ticket",
+      "identity": [
+        "require_worker",
+        "_fencing"
+      ],
+      "worker_task": true,
+      "portal": false
+    },
+    {
+      "name": "source_archive",
+      "package": "ci",
+      "method": "GET",
+      "path": "/v1/runners/tasks/{task_id}/source/archive",
+      "identity": [
+        "require_worker",
+        "_fencing"
+      ],
+      "worker_task": true,
+      "portal": false
+    },
+    {
+      "name": "start_task",
+      "package": "kernel",
+      "method": "POST",
+      "path": "/v1/runners/tasks/{task_id}/start",
+      "identity": [
+        "require_worker",
+        "_fencing"
+      ],
+      "worker_task": true,
+      "portal": false
+    },
+    {
+      "name": "list_runs",
+      "package": "ci",
+      "method": "GET",
+      "path": "/v1/runs",
+      "identity": [
+        "require_user_or_service"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "create_run",
+      "package": "ci",
+      "method": "POST",
+      "path": "/v1/runs",
+      "identity": [
+        "require_admin_or_service"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "get_run",
+      "package": "ci",
+      "method": "GET",
+      "path": "/v1/runs/{run_id}",
+      "identity": [
+        "require_user_or_service"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "approve_run",
+      "package": "ci",
+      "method": "POST",
+      "path": "/v1/runs/{run_id}/approve",
+      "identity": [
+        "require_user_or_service"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "rerun_attempt",
+      "package": "ci",
+      "method": "POST",
+      "path": "/v1/runs/{run_id}/attempts",
+      "identity": [
+        "require_user_or_service"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "cancel_run",
+      "package": "ci",
+      "method": "POST",
+      "path": "/v1/runs/{run_id}/cancel",
+      "identity": [
+        "require_user_or_service"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "list_jobs",
+      "package": "ci",
+      "method": "GET",
+      "path": "/v1/runs/{run_id}/jobs",
+      "identity": [
+        "require_user_or_service"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "get_job_log",
+      "package": "ci",
+      "method": "GET",
+      "path": "/v1/runs/{run_id}/jobs/{job_id}/log",
+      "identity": [
+        "require_user_or_service"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "list_pending_deployments",
+      "package": "ci",
+      "method": "GET",
+      "path": "/v1/runs/{run_id}/pending-deployments",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "review_pending_deployments",
+      "package": "ci",
+      "method": "POST",
+      "path": "/v1/runs/{run_id}/pending-deployments",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "bypass_pending_deployments",
+      "package": "ci",
+      "method": "POST",
+      "path": "/v1/runs/{run_id}/pending-deployments/bypass",
+      "identity": [
+        "require_admin"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "get_run_queue_reasons",
+      "package": "ci",
+      "method": "GET",
+      "path": "/v1/runs/{run_id}/queue-reasons",
+      "identity": [
+        "require_user"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "rerun_run",
+      "package": "ci",
+      "method": "POST",
+      "path": "/v1/runs/{run_id}/rerun",
+      "identity": [
+        "require_user_or_service"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "stats",
+      "package": "kernel",
+      "method": "GET",
+      "path": "/v1/stats",
+      "identity": [
+        "require_admin_or_service"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "list_tasks",
+      "package": "kernel",
+      "method": "GET",
+      "path": "/v1/tasks",
+      "identity": [
+        "require_user_or_service"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "submit_task",
+      "package": "kernel",
+      "method": "POST",
+      "path": "/v1/tasks",
+      "identity": [
+        "require_admin_or_service"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "get_task",
+      "package": "kernel",
+      "method": "GET",
+      "path": "/v1/tasks/{task_id}",
+      "identity": [
+        "require_user_or_service"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "cancel_task",
+      "package": "kernel",
+      "method": "POST",
+      "path": "/v1/tasks/{task_id}/cancel",
+      "identity": [
+        "require_admin_or_service"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "webhook_key_for_ingress",
+      "package": "kernel",
+      "method": "GET",
+      "path": "/v1/webhook-keys/{key_id}",
+      "identity": [
+        "require_service"
+      ],
+      "worker_task": false,
+      "portal": false
+    },
+    {
+      "name": "list_worker_groups",
+      "package": "kernel",
+      "method": "GET",
+      "path": "/v1/worker-groups",
+      "identity": [
+        "require_admin"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "create_worker_group",
+      "package": "kernel",
+      "method": "POST",
+      "path": "/v1/worker-groups",
+      "identity": [
+        "require_admin"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "get_worker_group",
+      "package": "kernel",
+      "method": "GET",
+      "path": "/v1/worker-groups/{group_id}",
+      "identity": [
+        "require_admin"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "update_worker_group",
+      "package": "kernel",
+      "method": "PATCH",
+      "path": "/v1/worker-groups/{group_id}",
+      "identity": [
+        "require_admin"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "delete_worker_group",
+      "package": "kernel",
+      "method": "DELETE",
+      "path": "/v1/worker-groups/{group_id}",
+      "identity": [
+        "require_admin"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "list_group_repositories",
+      "package": "kernel",
+      "method": "GET",
+      "path": "/v1/worker-groups/{group_id}/repositories",
+      "identity": [
+        "require_admin"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "add_group_repository",
+      "package": "kernel",
+      "method": "POST",
+      "path": "/v1/worker-groups/{group_id}/repositories",
+      "identity": [
+        "require_admin"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "set_group_repositories",
+      "package": "kernel",
+      "method": "PUT",
+      "path": "/v1/worker-groups/{group_id}/repositories",
+      "identity": [
+        "require_admin"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "remove_group_repository",
+      "package": "kernel",
+      "method": "DELETE",
+      "path": "/v1/worker-groups/{group_id}/repositories/{repo_id}",
+      "identity": [
+        "require_admin"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "workers",
+      "package": "kernel",
+      "method": "GET",
+      "path": "/v1/workers",
+      "identity": [
+        "require_admin"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "move_worker",
+      "package": "kernel",
+      "method": "PATCH",
+      "path": "/v1/workers/{worker_id}",
+      "identity": [
+        "require_admin"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
+      "name": "revoke_worker",
+      "package": "kernel",
+      "method": "POST",
+      "path": "/v1/workers/{worker_id}/revoke",
+      "identity": [
+        "require_admin"
+      ],
+      "worker_task": false,
+      "portal": true
+    }
+  ]
+}

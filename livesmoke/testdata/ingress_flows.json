@@ -1,0 +1,2752 @@
+{
+ "pass": {
+  "script": [
+   {
+    "key": "POST /webhook/atomgit",
+    "status": 403,
+    "text": "{\"error\":\"forbidden\"}"
+   },
+   {
+    "key": "POST /webhook/atomgit",
+    "status": 403,
+    "text": "{\"error\":\"bad signature\"}"
+   },
+   {
+    "key": "POST /webhook/atomgit",
+    "status": 403,
+    "text": "{\"error\":\"bad signature\"}"
+   },
+   {
+    "key": "POST /webhook/atomgit",
+    "status": 400,
+    "text": "{\"error\":\"bad json\"}"
+   },
+   {
+    "key": "POST /webhook/github",
+    "status": 404,
+    "text": "not found"
+   },
+   {
+    "key": "POST /webhook/not-a-source",
+    "status": 404,
+    "text": "not found"
+   },
+   {
+    "key": "GET /v1/deliveries",
+    "status": 401,
+    "text": "{\"error\":\"unauthorized\"}"
+   },
+   {
+    "key": "POST /webhook/atomgit",
+    "status": 200,
+    "json": {
+     "status": "accepted",
+     "delivery_id": "d"
+    }
+   },
+   {
+    "key": "POST /webhook/atomgit",
+    "status": 200,
+    "json": {
+     "status": "replay",
+     "delivery_id": "d"
+    }
+   },
+   {
+    "key": "POST /webhook/atomgit",
+    "status": 200,
+    "json": {
+     "status": "accepted",
+     "delivery_id": "d"
+    }
+   },
+   {
+    "key": "POST /webhook/atomgit",
+    "status": 200,
+    "json": {
+     "status": "accepted",
+     "delivery_id": "d"
+    }
+   },
+   {
+    "key": "POST /webhook/atomgit",
+    "status": 200,
+    "json": {
+     "status": "accepted",
+     "delivery_id": "d"
+    }
+   },
+   {
+    "key": "POST /webhook/atomgit",
+    "status": 200,
+    "json": {
+     "status": "accepted",
+     "delivery_id": "d"
+    }
+   },
+   {
+    "key": "POST /webhook/atomgit",
+    "status": 200,
+    "json": {
+     "status": "accepted",
+     "delivery_id": "d"
+    }
+   },
+   {
+    "key": "GET /v1/deliveries?limit=500",
+    "status": 200,
+    "json": {
+     "items": [
+      {
+       "delivery_id": "smoke-123456-push",
+       "source": "atomgit",
+       "event": "Push Hook",
+       "state": "submitted",
+       "reason": ".github/workflows/ci.yml: #12\n.github/workflows/release.yml: branches",
+       "action": null,
+       "received_at": "2026-12-12T10:00:00Z",
+       "run_id": "r-push"
+      },
+      {
+       "delivery_id": "smoke-123456-tag",
+       "source": "atomgit",
+       "event": "Push Hook",
+       "state": "submitted",
+       "reason": ".github/workflows/release.yml: #13\n.github/workflows/ci.yml: tags",
+       "action": null,
+       "received_at": "2026-12-12T10:00:00Z",
+       "run_id": "r-tag"
+      },
+      {
+       "delivery_id": "smoke-123456-merge_request_open",
+       "source": "atomgit",
+       "event": "Push Hook",
+       "state": "submitted",
+       "reason": ".github/workflows/ci.yml: #11",
+       "action": "opened",
+       "received_at": "2026-12-12T10:00:00Z",
+       "run_id": "r-open"
+      },
+      {
+       "delivery_id": "smoke-123456-merge_request_update",
+       "source": "atomgit",
+       "event": "Push Hook",
+       "state": "submitted",
+       "reason": ".github/workflows/ci.yml: #14",
+       "action": "synchronize",
+       "received_at": "2026-12-12T10:00:00Z",
+       "run_id": "r-update"
+      },
+      {
+       "delivery_id": "smoke-123456-note-outsider",
+       "source": "atomgit",
+       "event": "Push Hook",
+       "state": "ignored",
+       "reason": "unauthorized:lisi",
+       "action": null,
+       "received_at": "2026-12-12T10:00:00Z"
+      },
+      {
+       "delivery_id": "smoke-123456-note-writer",
+       "source": "atomgit",
+       "event": "Push Hook",
+       "state": "submitted",
+       "reason": ".github/workflows/ci.yml: #15",
+       "action": null,
+       "received_at": "2026-12-12T10:00:00Z",
+       "run_id": "r-writer"
+      },
+      {
+       "delivery_id": "smoke-123456-older",
+       "source": "atomgit",
+       "event": "Push Hook",
+       "state": "submitted",
+       "reason": ".github/workflows/ci.yml: #10",
+       "action": null,
+       "received_at": "2026-12-12T10:00:00Z"
+      }
+     ]
+    }
+   },
+   {
+    "key": "GET /v1/runs?limit=500",
+    "status": 200,
+    "json": {
+     "items": [
+      {
+       "run_id": "r-older",
+       "run_number": 10,
+       "delivery_id": "smoke-000000-older",
+       "repo_full_name": "ohpcd-demo/hello",
+       "status": "completed",
+       "conclusion": "success",
+       "head_sha": "cccccccccccccccccccccccccccccccccccccccc",
+       "workflow_path": ".github/workflows/ci.yml",
+       "writeback": "done"
+      },
+      {
+       "run_id": "r-open",
+       "run_number": 11,
+       "delivery_id": "smoke-123456-merge_request_open",
+       "repo_full_name": "ohpcd-demo/hello",
+       "status": "completed",
+       "conclusion": "cancelled",
+       "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "workflow_path": ".github/workflows/ci.yml",
+       "writeback": "done"
+      },
+      {
+       "run_id": "r-update",
+       "run_number": 14,
+       "delivery_id": "smoke-123456-merge_request_update",
+       "repo_full_name": "ohpcd-demo/hello",
+       "status": "completed",
+       "conclusion": "success",
+       "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "workflow_path": ".github/workflows/ci.yml",
+       "writeback": "done"
+      },
+      {
+       "run_id": "r-writer",
+       "run_number": 15,
+       "delivery_id": "smoke-123456-note-writer",
+       "repo_full_name": "ohpcd-demo/hello",
+       "status": "completed",
+       "conclusion": "success",
+       "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "workflow_path": ".github/workflows/ci.yml",
+       "writeback": "done"
+      },
+      {
+       "run_id": "r-push",
+       "run_number": 12,
+       "delivery_id": "smoke-123456-push",
+       "repo_full_name": "ohpcd-demo/hello",
+       "status": "completed",
+       "conclusion": "success",
+       "head_sha": "cccccccccccccccccccccccccccccccccccccccc",
+       "workflow_path": ".github/workflows/ci.yml",
+       "writeback": "skipped"
+      },
+      {
+       "run_id": "r-tag",
+       "run_number": 13,
+       "delivery_id": "smoke-123456-tag",
+       "repo_full_name": "ohpcd-demo/hello",
+       "status": "completed",
+       "conclusion": "success",
+       "head_sha": "dddddddddddddddddddddddddddddddddddddddd",
+       "workflow_path": ".github/workflows/release.yml",
+       "writeback": "skipped"
+      },
+      {
+       "run_id": "r-dispatch",
+       "run_number": 16,
+       "delivery_id": "smoke-123456-dispatch",
+       "repo_full_name": "ohpcd-demo/hello",
+       "status": "completed",
+       "conclusion": "success",
+       "head_sha": "cccccccccccccccccccccccccccccccccccccccc",
+       "workflow_path": ".github/workflows/ci.yml",
+       "writeback": "done"
+      }
+     ]
+    }
+   },
+   {
+    "key": "GET /v1/repositories?provider=atomgit&q=ohpcd-demo/hello&limit=5",
+    "status": 200,
+    "json": {
+     "ok": true,
+     "data": {
+      "items": [
+       {
+        "full_name": "ohpcd-demo/hello",
+        "provider": "github",
+        "repo_id": "x"
+       },
+       {
+        "full_name": "ohpcd-demo/hello",
+        "provider": "atomgit",
+        "repo_id": "repo-1"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "GET /v1/runs?limit=500",
+    "status": 200,
+    "json": {
+     "items": [
+      {
+       "run_id": "r-older",
+       "run_number": 10,
+       "delivery_id": "smoke-000000-older",
+       "repo_full_name": "ohpcd-demo/hello",
+       "status": "completed",
+       "conclusion": "success",
+       "head_sha": "cccccccccccccccccccccccccccccccccccccccc",
+       "workflow_path": ".github/workflows/ci.yml",
+       "writeback": "done"
+      },
+      {
+       "run_id": "r-open",
+       "run_number": 11,
+       "delivery_id": "smoke-123456-merge_request_open",
+       "repo_full_name": "ohpcd-demo/hello",
+       "status": "completed",
+       "conclusion": "cancelled",
+       "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "workflow_path": ".github/workflows/ci.yml",
+       "writeback": "done"
+      },
+      {
+       "run_id": "r-update",
+       "run_number": 14,
+       "delivery_id": "smoke-123456-merge_request_update",
+       "repo_full_name": "ohpcd-demo/hello",
+       "status": "completed",
+       "conclusion": "success",
+       "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "workflow_path": ".github/workflows/ci.yml",
+       "writeback": "done"
+      },
+      {
+       "run_id": "r-writer",
+       "run_number": 15,
+       "delivery_id": "smoke-123456-note-writer",
+       "repo_full_name": "ohpcd-demo/hello",
+       "status": "completed",
+       "conclusion": "success",
+       "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "workflow_path": ".github/workflows/ci.yml",
+       "writeback": "done"
+      },
+      {
+       "run_id": "r-push",
+       "run_number": 12,
+       "delivery_id": "smoke-123456-push",
+       "repo_full_name": "ohpcd-demo/hello",
+       "status": "completed",
+       "conclusion": "success",
+       "head_sha": "cccccccccccccccccccccccccccccccccccccccc",
+       "workflow_path": ".github/workflows/ci.yml",
+       "writeback": "skipped"
+      },
+      {
+       "run_id": "r-tag",
+       "run_number": 13,
+       "delivery_id": "smoke-123456-tag",
+       "repo_full_name": "ohpcd-demo/hello",
+       "status": "completed",
+       "conclusion": "success",
+       "head_sha": "dddddddddddddddddddddddddddddddddddddddd",
+       "workflow_path": ".github/workflows/release.yml",
+       "writeback": "skipped"
+      },
+      {
+       "run_id": "r-dispatch",
+       "run_number": 16,
+       "delivery_id": "smoke-123456-dispatch",
+       "repo_full_name": "ohpcd-demo/hello",
+       "status": "completed",
+       "conclusion": "success",
+       "head_sha": "cccccccccccccccccccccccccccccccccccccccc",
+       "workflow_path": ".github/workflows/ci.yml",
+       "writeback": "done"
+      }
+     ]
+    }
+   },
+   {
+    "key": "POST /v1/dispatch",
+    "status": 200,
+    "json": {
+     "created": 1,
+     "runs": [
+      {
+       "run_id": "r-dispatch",
+       "status": "queued"
+      }
+     ]
+    }
+   },
+   {
+    "key": "POST /v1/dispatch",
+    "status": 200,
+    "json": {
+     "replay": true,
+     "created": 1,
+     "runs": [
+      {
+       "run_id": "r-dispatch"
+      }
+     ]
+    }
+   },
+   {
+    "key": "POST /v1/dispatch",
+    "status": 200,
+    "json": {
+     "created": 0,
+     "runs": [
+      {
+       "workflow": ".github/workflows/release.yml",
+       "reason": "event_name"
+      }
+     ]
+    }
+   },
+   {
+    "key": "POST /v1/dispatch",
+    "status": 400,
+    "text": "{\"error\":\"repo\"}"
+   },
+   {
+    "key": "POST /v1/dispatch",
+    "status": 400,
+    "text": "{\"error\":\"workflow\"}"
+   },
+   {
+    "key": "GET /v1/runs/r-open",
+    "status": 200,
+    "json": {
+     "ok": true,
+     "data": {
+      "run_id": "r-open",
+      "status": "completed",
+      "conclusion": "cancelled"
+     }
+    }
+   },
+   {
+    "key": "GET /v1/runs?limit=500",
+    "status": 200,
+    "json": {
+     "items": [
+      {
+       "run_id": "r-dispatch",
+       "run_number": 16,
+       "delivery_id": "smoke-123456-dispatch",
+       "repo_full_name": "ohpcd-demo/hello",
+       "status": "completed",
+       "conclusion": "success",
+       "head_sha": "cccccccccccccccccccccccccccccccccccccccc",
+       "workflow_path": ".github/workflows/ci.yml",
+       "writeback": "done"
+      }
+     ]
+    }
+   }
+  ],
+  "stdout": "接入层 http://ingress.invalid · PR #424242 · 投递前缀 smoke-123456-\n【拒绝】不该进账本的\n  ✓ 没带签名 / 密码 → 403 —— 403\n  ✓ 密钥不对 → 403 —— 403\n  ✓ 签名后改了请求体 → 403 —— 403\n  ✓ 密码对但请求体不是 JSON → 400 —— 400\n  ✓ GitHub 入口不带签名 → 403（这个来源没启用时 404） —— 404\n  ✓ 不认识的来源 → 404 —— 404\n  ✓ 管理端点不带令牌 → 401 —— 401\n【受理】验签 → 落库 → 2xx\n  ✓ 签名 push → accepted —— HTTP 200 {'status': 'accepted', 'delivery_id': 'd'}\n  ✓ 同一 delivery 重发 → replay（不重复建 run） —— HTTP 200 {'status': 'replay', 'delivery_id': 'd'}\n  ✓ 密码头（X-GitCode-Token）打标签 push → accepted —— HTTP 200 {'status': 'accepted', 'delivery_id': 'd'}\n  ✓ 合并请求 open → accepted —— HTTP 200\n  ✓ 合并请求 update（新提交） → accepted —— HTTP 200\n  ✓ 无写权限的人评论 /rebuild → 照样受理（拒绝在后面） —— HTTP 200\n  ✓ 有写权限的人评论 /rebuild → accepted —— HTTP 200\n【处理】后台循环：翻译 → 取 workflow → 建 run\n  ✓ push：只跑 ci.yml（release.yml 的 on: tags 不匹配） —— state=submitted reason=.github/workflows/ci.yml: #12\n.github/workflows/release.yml: branches\n  ✓ tag push：只跑 release.yml（ci.yml 的 on: branches 不匹配） —— state=submitted reason=.github/workflows/release.yml: #13\n.github/workflows/ci.yml: tags\n  ✓ 合并请求 open → opened，已提交 —— state=submitted action=opened\n  ✓ 合并请求 update → synchronize，已提交 —— state=submitted action=synchronize\n  ✓ 无写权限的 /rebuild 被拒 —— ignored unauthorized:lisi\n  ✓ 有写权限的 /rebuild 以最新头 SHA 重投 —— state=submitted reason=.github/workflows/ci.yml: #15\n  ✓ 被拒的那几条没有进账本\n  ✓ 每个投递建出 1 个 run（共 5 个） —— 5 个: merge_request_open→#11, merge_request_update→#14, writer→#15, push→#12, tag→#13\n  ✓ 控制面里的仓库登记是 (provider, owner/repo) —— HTTP 200 github/ohpcd-demo/hello, atomgit/ohpcd-demo/hello\n【执行】控制面派给 strong 工位，等 run 跑完\n  ✓ open 那一轮的 run #11：被新提交取消，或已先跑完 —— .github/workflows/ci.yml → cancelled\n  ✓ push 的 run #12：工位执行成功 —— .github/workflows/ci.yml → success\n  ✓ tag 的 run #13：工位执行成功 —— .github/workflows/release.yml → success\n  ✓ merge_request_update 的 run #14：工位执行成功 —— .github/workflows/ci.yml → success\n  ✓ writer 的 run #15：工位执行成功 —— .github/workflows/ci.yml → success\n  ✓ /rebuild 用的是新提交的头 SHA —— open=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa update/rebuild=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\n【回写】PR 评论（一个提交一条，随状态更新）\n  ✓ PR 的 2 个提交各发一条评论（同提交的几轮合在一条里） —— post 2 条\n  ✓ 每条评论都更新到了「已完成」 —— 2 条到 LVL:2；patch 2 次\n  ✓ 评论按提交做标记（一个提交一条） —— aaaaaaaaaa… bbbbbbbbbb…\n  ✓ 评论带工作流表 —— <!-- CI-BOT:pr-424242-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -->\n  ✓ 新提交那条评论写的是「成功」 —— 🚫/✅\n  ✓ 被顶掉的旧提交那条写的是「已取消」（赶在新提交之前跑完的算成功） —— 🚫/✅\n  ✓ 台账收口：PR 的 run 回写 done、push 的 skipped —— {'merge_request_open': 'done', 'merge_request_update': 'done', 'writer': 'done', 'push': 'skipped', 'tag': 'skipped'}\n【手动触发】POST /v1/dispatch（合成 workflow_dispatch）\n  ✓ dispatch → 建 run —— HTTP 200 created=1\n  ✓ 同一幂等键再调 → replay，不新建 —— HTTP 200 replay=True\n  ✓ 没有 workflow_dispatch 触发器 → 200 但 created=0 —— HTTP 200 created=0 reason=['event_name']\n  ✓ 入参不对 → 400 —— 400\n  ✓ ref 上没有这个 workflow → 400 —— 400\n【对账】接入层台账里的 run 在控制面确实存在\n  ✓ 控制面 GET /v1/runs/{id} 与台账一致 —— HTTP 200 status=completed conclusion=cancelled\n  ✓ dispatch 的 run 也被执行成功 —— success\n\n冒烟 smoke-123456：43 通过 / 0 失败\n",
+  "stderr": "",
+  "exit": 0,
+  "requests": [
+   {
+    "to": "ingress",
+    "key": "POST /webhook/atomgit",
+    "headers": [
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "X-GitCode-Event",
+      "Push Hook"
+     ],
+     [
+      "X-GitCode-Delivery",
+      "smoke-123456-x1"
+     ]
+    ],
+    "body": null,
+    "body_sha256": "59ff90a2845919de4663af33b9e77a824c3e66ddbce1131f72a2f078dfcdb0e3",
+    "body_len": 1144
+   },
+   {
+    "to": "ingress",
+    "key": "POST /webhook/atomgit",
+    "headers": [
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "X-GitCode-Event",
+      "Push Hook"
+     ],
+     [
+      "X-GitCode-Delivery",
+      "smoke-123456-x2"
+     ],
+     [
+      "X-GitCode-Signature-256",
+      "sha256=bf1c979a89a39b5868d74d3fc94d1033cbf96fb1bf669a1e615da5e39b43bd97"
+     ]
+    ],
+    "body": null,
+    "body_sha256": "59ff90a2845919de4663af33b9e77a824c3e66ddbce1131f72a2f078dfcdb0e3",
+    "body_len": 1144
+   },
+   {
+    "to": "ingress",
+    "key": "POST /webhook/atomgit",
+    "headers": [
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "X-GitCode-Event",
+      "Push Hook"
+     ],
+     [
+      "X-GitCode-Delivery",
+      "smoke-123456-x3"
+     ],
+     [
+      "X-GitCode-Signature-256",
+      "sha256=563473cc53c831ac86cc6798334247d85c2ba8f25b2648103a8d266d13cbc228"
+     ]
+    ],
+    "body": null,
+    "body_sha256": "a0681b4e75a6532658ec6e0cbaf4f18bb7560dc0f9ec631b4705c431ff02c4ed",
+    "body_len": 1145
+   },
+   {
+    "to": "ingress",
+    "key": "POST /webhook/atomgit",
+    "headers": [
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "X-GitCode-Event",
+      "Push Hook"
+     ],
+     [
+      "X-GitCode-Token",
+      "test-secret"
+     ]
+    ],
+    "body": "not json",
+    "body_sha256": "7ccfa1fbf3940e6f0c0375d87c0f9235a50514e14cb427bdfaf5077987b26ccf",
+    "body_len": 8
+   },
+   {
+    "to": "ingress",
+    "key": "POST /webhook/github",
+    "headers": [],
+    "body": "{}",
+    "body_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "body_len": 2
+   },
+   {
+    "to": "ingress",
+    "key": "POST /webhook/not-a-source",
+    "headers": [],
+    "body": "{}",
+    "body_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "body_len": 2
+   },
+   {
+    "to": "ingress",
+    "key": "GET /v1/deliveries",
+    "headers": [],
+    "body": null,
+    "body_sha256": null,
+    "body_len": null
+   },
+   {
+    "to": "ingress",
+    "key": "POST /webhook/atomgit",
+    "headers": [
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "X-GitCode-Event",
+      "Push Hook"
+     ],
+     [
+      "X-GitCode-Delivery",
+      "smoke-123456-push"
+     ],
+     [
+      "X-GitCode-Signature-256",
+      "sha256=563473cc53c831ac86cc6798334247d85c2ba8f25b2648103a8d266d13cbc228"
+     ]
+    ],
+    "body": null,
+    "body_sha256": "59ff90a2845919de4663af33b9e77a824c3e66ddbce1131f72a2f078dfcdb0e3",
+    "body_len": 1144
+   },
+   {
+    "to": "ingress",
+    "key": "POST /webhook/atomgit",
+    "headers": [
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "X-GitCode-Event",
+      "Push Hook"
+     ],
+     [
+      "X-GitCode-Delivery",
+      "smoke-123456-push"
+     ],
+     [
+      "X-GitCode-Signature-256",
+      "sha256=563473cc53c831ac86cc6798334247d85c2ba8f25b2648103a8d266d13cbc228"
+     ]
+    ],
+    "body": null,
+    "body_sha256": "59ff90a2845919de4663af33b9e77a824c3e66ddbce1131f72a2f078dfcdb0e3",
+    "body_len": 1144
+   },
+   {
+    "to": "ingress",
+    "key": "POST /webhook/atomgit",
+    "headers": [
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "X-GitCode-Event",
+      "Tag Push Hook"
+     ],
+     [
+      "X-GitCode-Delivery",
+      "smoke-123456-tag"
+     ],
+     [
+      "X-GitCode-Token",
+      "test-secret"
+     ]
+    ],
+    "body": null,
+    "body_sha256": "d3d9cf7c38edd9c50e30228b83aaa965463e0905b756606e4fb4dca82342536c",
+    "body_len": 740
+   },
+   {
+    "to": "ingress",
+    "key": "POST /webhook/atomgit",
+    "headers": [
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "X-GitCode-Event",
+      "Merge Request Hook"
+     ],
+     [
+      "X-GitCode-Delivery",
+      "smoke-123456-merge_request_open"
+     ],
+     [
+      "X-GitCode-Signature-256",
+      "sha256=96e353b345aa9d4e9c6d0a2c0e699e9dd7a7adc086a530b52cb4f6a1e18577a1"
+     ]
+    ],
+    "body": null,
+    "body_sha256": "12614512c9c37cfc014ce606aba93c58b1787b7591f71883b54ea35f56663796",
+    "body_len": 1446
+   },
+   {
+    "to": "ingress",
+    "key": "POST /webhook/atomgit",
+    "headers": [
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "X-GitCode-Event",
+      "Merge Request Hook"
+     ],
+     [
+      "X-GitCode-Delivery",
+      "smoke-123456-merge_request_update"
+     ],
+     [
+      "X-GitCode-Signature-256",
+      "sha256=2d2c7a27cc7ca1de791c2486c46b4583d0c0e1299a2a254137b64f764c05c4f6"
+     ]
+    ],
+    "body": null,
+    "body_sha256": "c546234c98d044aa96f12c7418bb1b9031c5d9a24bb065d1b7dd6b1ea744bd35",
+    "body_len": 1427
+   },
+   {
+    "to": "ingress",
+    "key": "POST /webhook/atomgit",
+    "headers": [
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "X-GitCode-Event",
+      "Note Hook"
+     ],
+     [
+      "X-GitCode-Delivery",
+      "smoke-123456-note-outsider"
+     ],
+     [
+      "X-GitCode-Signature-256",
+      "sha256=fc242e999ed12f4ae45498376486daa8ae3e2dc91023c50874e78b394de62778"
+     ]
+    ],
+    "body": null,
+    "body_sha256": "0f4157abc027f0cc6c812f01e796a740c7fe04f535bc0ee6a29a77e5e2901409",
+    "body_len": 857
+   },
+   {
+    "to": "ingress",
+    "key": "POST /webhook/atomgit",
+    "headers": [
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "X-GitCode-Event",
+      "Note Hook"
+     ],
+     [
+      "X-GitCode-Delivery",
+      "smoke-123456-note-writer"
+     ],
+     [
+      "X-GitCode-Signature-256",
+      "sha256=1f57bc756546b6c922fb187a0fd21a72a02cae41fd0fc417697346e9e21683d4"
+     ]
+    ],
+    "body": null,
+    "body_sha256": "a20ffc19a40936ada77912228cda12c027d0e795dd996d6c1f9e199d541b2c9f",
+    "body_len": 873
+   },
+   {
+    "to": "ingress",
+    "key": "GET /v1/deliveries?limit=500",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ]
+    ],
+    "body": null,
+    "body_sha256": null,
+    "body_len": null
+   },
+   {
+    "to": "ingress",
+    "key": "GET /v1/runs?limit=500",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ]
+    ],
+    "body": null,
+    "body_sha256": null,
+    "body_len": null
+   },
+   {
+    "to": "control",
+    "key": "GET /v1/repositories?provider=atomgit&q=ohpcd-demo/hello&limit=5",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ]
+    ],
+    "body": null,
+    "body_sha256": null,
+    "body_len": null
+   },
+   {
+    "to": "ingress",
+    "key": "GET /v1/runs?limit=500",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ]
+    ],
+    "body": null,
+    "body_sha256": null,
+    "body_len": null
+   },
+   {
+    "to": "ingress",
+    "key": "POST /v1/dispatch",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ]
+    ],
+    "body": "{\"repo\": \"ohpcd-demo/hello\", \"ref\": \"main\", \"workflow\": \"ci.yml\", \"delivery_id\": \"smoke-123456-dispatch\"}",
+    "body_sha256": "2e25af566cf81f2b37a6df832adf5aae8944bc89dc3e5b7c6f495997cb44a335",
+    "body_len": 105
+   },
+   {
+    "to": "ingress",
+    "key": "POST /v1/dispatch",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ]
+    ],
+    "body": "{\"repo\": \"ohpcd-demo/hello\", \"ref\": \"main\", \"workflow\": \"ci.yml\", \"delivery_id\": \"smoke-123456-dispatch\"}",
+    "body_sha256": "2e25af566cf81f2b37a6df832adf5aae8944bc89dc3e5b7c6f495997cb44a335",
+    "body_len": 105
+   },
+   {
+    "to": "ingress",
+    "key": "POST /v1/dispatch",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ]
+    ],
+    "body": "{\"repo\": \"ohpcd-demo/hello\", \"ref\": \"main\", \"workflow\": \"release.yml\", \"delivery_id\": \"smoke-123456-dispatch-no\"}",
+    "body_sha256": "cb2f8b2a73554b858f01a7d66bdc41ee56157009c2edfca8f84e78bf56a1c059",
+    "body_len": 113
+   },
+   {
+    "to": "ingress",
+    "key": "POST /v1/dispatch",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ]
+    ],
+    "body": "{\"repo\": \"no-slash\", \"ref\": \"main\"}",
+    "body_sha256": "97c45ea583c54c51c93417413c7d30a14e92895779138a16b622ae665854a7ee",
+    "body_len": 35
+   },
+   {
+    "to": "ingress",
+    "key": "POST /v1/dispatch",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ]
+    ],
+    "body": "{\"repo\": \"ohpcd-demo/hello\", \"ref\": \"main\", \"workflow\": \"nope.yml\"}",
+    "body_sha256": "119a2f944e627bdab3c400e54341f1103bfd4ab8d0d2b6abfa0569c2fc1cf836",
+    "body_len": 67
+   },
+   {
+    "to": "control",
+    "key": "GET /v1/runs/r-open",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ]
+    ],
+    "body": null,
+    "body_sha256": null,
+    "body_len": null
+   },
+   {
+    "to": "ingress",
+    "key": "GET /v1/runs?limit=500",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ]
+    ],
+    "body": null,
+    "body_sha256": null,
+    "body_len": null
+   }
+  ],
+  "comments": "{\"op\": \"post\", \"id\": 101, \"repo\": \"ohpcd-demo/hello\", \"number\": 424242, \"body\": \"<!-- CI-BOT:pr-424242-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -->\\n🚫 **ohpcd-demo/hello** · PR #424242 · run #11\\n\\n| 工作流 | 状态 | 耗时 |\\n|---|---|---|\\n| `.github/workflows/ci.yml` #11 | ❌ 已取消 | 3s |\\n<!-- LVL:2 -->\"}\n{\"op\": \"post\", \"id\": 102, \"repo\": \"ohpcd-demo/hello\", \"number\": 424242, \"body\": \"<!-- CI-BOT:pr-424242-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb -->\\n⏳ **ohpcd-demo/hello** · PR #424242 · run #15\\n\\n| 工作流 | 状态 | 耗时 |\\n|---|---|---|\\n| `.github/workflows/ci.yml` #15 | ⏳ 进行中 | 1s |\\n<!-- LVL:1 -->\"}\n{\"op\": \"patch\", \"id\": 102, \"repo\": \"ohpcd-demo/hello\", \"number\": 424242, \"body\": \"<!-- CI-BOT:pr-424242-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb -->\\n✅ **ohpcd-demo/hello** · PR #424242 · run #15\\n\\n| 工作流 | 状态 | 耗时 |\\n|---|---|---|\\n| `.github/workflows/ci.yml` #15 | ✅ 成功 | 4s |\\n<!-- LVL:2 -->\"}\n{\"op\": \"post\", \"id\": 103, \"repo\": \"ohpcd-demo/hello\", \"number\": 424243, \"body\": \"<!-- CI-BOT:pr-424243-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb -->\\n<!-- LVL:1 -->\"}\n{\"op\": \"post\", \"id\": 90, \"repo\": \"ohpcd-demo/hello\", \"number\": 1, \"body\": \"<!-- LVL:2 -->\"}\n  \n{\"op\": \"patch\", \"id\": 101, \"repo\": \"ohpcd-demo/hello\", \"number\": 424242, \"body\": \"<!-- CI-BOT:pr-424242-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -->\\n🚫 **ohpcd-demo/hello** · PR #424242 · run #11\\n\\n| 工作流 | 状态 | 耗时 |\\n|---|---|---|\\n| `.github/workflows/ci.yml` #11 | ❌ 已取消 | 3s |\\n<!-- LVL:2 -->\"}\n",
+  "timeout": 300.0
+ },
+ "degraded": {
+  "script": [
+   {
+    "key": "POST /webhook/atomgit",
+    "status": 200,
+    "json": {
+     "status": "accepted"
+    }
+   },
+   {
+    "key": "POST /webhook/atomgit",
+    "status": 500,
+    "json": {
+     "error": "boom"
+    }
+   },
+   {
+    "key": "POST /webhook/atomgit",
+    "status": 200,
+    "json": {
+     "status": "accepted"
+    }
+   },
+   {
+    "key": "POST /webhook/atomgit",
+    "status": 200,
+    "json": {
+     "status": "accepted"
+    }
+   },
+   {
+    "key": "POST /webhook/github",
+    "status": 403,
+    "json": {
+     "error": "forbidden"
+    }
+   },
+   {
+    "key": "POST /webhook/not-a-source",
+    "status": 500,
+    "json": {
+     "error": "oops"
+    }
+   },
+   {
+    "key": "GET /v1/deliveries",
+    "status": 200,
+    "json": {
+     "items": []
+    }
+   },
+   {
+    "key": "POST /webhook/atomgit",
+    "status": 200,
+    "json": {
+     "status": "ignored"
+    }
+   },
+   {
+    "key": "POST /webhook/atomgit",
+    "status": 200,
+    "json": {
+     "status": "accepted"
+    }
+   },
+   {
+    "key": "POST /webhook/atomgit",
+    "status": 403,
+    "json": {
+     "status": "accepted"
+    }
+   },
+   {
+    "key": "POST /webhook/atomgit",
+    "status": 200,
+    "json": {
+     "status": "accepted"
+    }
+   },
+   {
+    "key": "POST /webhook/atomgit",
+    "status": 502,
+    "json": {
+     "error": "bad gateway"
+    }
+   },
+   {
+    "key": "POST /webhook/atomgit",
+    "status": 200,
+    "json": {
+     "status": "ignored"
+    }
+   },
+   {
+    "key": "POST /webhook/atomgit",
+    "status": 200,
+    "json": {
+     "status": "ignored"
+    }
+   },
+   {
+    "key": "GET /v1/deliveries?limit=500",
+    "status": 200,
+    "json": {
+     "items": [
+      {
+       "delivery_id": "smoke-123456-push",
+       "source": "atomgit",
+       "event": "Push Hook",
+       "state": "submitted",
+       "reason": ".github/workflows/ci.yml: #12\n.github/workflows/release.yml: branches",
+       "action": null,
+       "received_at": "2026-12-12T10:00:00Z",
+       "run_id": "r-push"
+      },
+      {
+       "delivery_id": "smoke-123456-tag",
+       "source": "atomgit",
+       "event": "Push Hook",
+       "state": "pending",
+       "reason": "取 workflow 中",
+       "action": null,
+       "received_at": "2026-12-12T10:00:00Z"
+      },
+      {
+       "delivery_id": "smoke-123456-merge_request_open",
+       "source": "atomgit",
+       "event": "Push Hook",
+       "state": "submitted",
+       "reason": ".github/workflows/ci.yml: #11",
+       "action": "synchronize",
+       "received_at": "2026-12-12T10:00:00Z",
+       "run_id": "r-open"
+      },
+      {
+       "delivery_id": "smoke-123456-note-outsider",
+       "source": "atomgit",
+       "event": "Push Hook",
+       "state": "ignored",
+       "reason": "not-a-command",
+       "action": null,
+       "received_at": "2026-12-12T10:00:00Z"
+      },
+      {
+       "delivery_id": "smoke-123456-note-writer",
+       "source": "atomgit",
+       "event": "Push Hook",
+       "state": "failed",
+       "reason": "控制面 500",
+       "action": null,
+       "received_at": "2026-12-12T10:00:00Z",
+       "run_id": null
+      },
+      {
+       "delivery_id": "smoke-123456-x9",
+       "source": "atomgit",
+       "event": "Push Hook",
+       "state": "rejected",
+       "reason": "bad signature",
+       "action": null,
+       "received_at": "2026-12-12T10:00:00Z"
+      }
+     ]
+    }
+   },
+   {
+    "key": "GET /v1/runs?limit=500",
+    "status": 200,
+    "json": {
+     "items": [
+      {
+       "run_id": "r-open",
+       "run_number": 11,
+       "delivery_id": "smoke-123456-merge_request_open",
+       "repo_full_name": "ohpcd-demo/hello",
+       "status": "completed",
+       "conclusion": "failure",
+       "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "workflow_path": ".github/workflows/ci.yml",
+       "writeback": "done"
+      },
+      {
+       "run_id": "r-push",
+       "run_number": 12,
+       "delivery_id": "smoke-123456-push",
+       "repo_full_name": "ohpcd-demo/hello",
+       "status": "completed",
+       "conclusion": "failure",
+       "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "workflow_path": ".github/workflows/ci.yml",
+       "writeback": "pending"
+      },
+      {
+       "run_id": "r-update",
+       "run_number": 14,
+       "delivery_id": "smoke-123456-merge_request_update",
+       "repo_full_name": "ohpcd-demo/hello",
+       "status": "completed",
+       "conclusion": "failure",
+       "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "workflow_path": ".github/workflows/ci.yml",
+       "writeback": "failed"
+      },
+      {
+       "run_id": "r-dispatch",
+       "run_number": 16,
+       "delivery_id": "smoke-123456-dispatch",
+       "repo_full_name": "ohpcd-demo/hello",
+       "status": "in_progress",
+       "conclusion": null,
+       "head_sha": "cccccccccccccccccccccccccccccccccccccccc",
+       "workflow_path": ".github/workflows/ci.yml",
+       "writeback": "done"
+      }
+     ]
+    }
+   },
+   {
+    "key": "GET /v1/repositories?provider=atomgit&q=ohpcd-demo/hello&limit=5",
+    "status": 200,
+    "json": {
+     "ok": true,
+     "data": {
+      "items": [
+       {
+        "full_name": "ohpcd-demo/hello",
+        "provider": "github"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "GET /v1/runs?limit=500",
+    "status": 200,
+    "json": {
+     "items": [
+      {
+       "run_id": "r-open",
+       "run_number": 11,
+       "delivery_id": "smoke-123456-merge_request_open",
+       "repo_full_name": "ohpcd-demo/hello",
+       "status": "completed",
+       "conclusion": "failure",
+       "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "workflow_path": ".github/workflows/ci.yml",
+       "writeback": "done"
+      },
+      {
+       "run_id": "r-push",
+       "run_number": 12,
+       "delivery_id": "smoke-123456-push",
+       "repo_full_name": "ohpcd-demo/hello",
+       "status": "completed",
+       "conclusion": "failure",
+       "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "workflow_path": ".github/workflows/ci.yml",
+       "writeback": "pending"
+      },
+      {
+       "run_id": "r-update",
+       "run_number": 14,
+       "delivery_id": "smoke-123456-merge_request_update",
+       "repo_full_name": "ohpcd-demo/hello",
+       "status": "completed",
+       "conclusion": "failure",
+       "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "workflow_path": ".github/workflows/ci.yml",
+       "writeback": "failed"
+      },
+      {
+       "run_id": "r-dispatch",
+       "run_number": 16,
+       "delivery_id": "smoke-123456-dispatch",
+       "repo_full_name": "ohpcd-demo/hello",
+       "status": "in_progress",
+       "conclusion": null,
+       "head_sha": "cccccccccccccccccccccccccccccccccccccccc",
+       "workflow_path": ".github/workflows/ci.yml",
+       "writeback": "done"
+      }
+     ]
+    }
+   },
+   {
+    "key": "POST /v1/dispatch",
+    "status": 200,
+    "json": {
+     "created": 0,
+     "runs": []
+    }
+   },
+   {
+    "key": "POST /v1/dispatch",
+    "status": 500,
+    "json": {
+     "error": "boom"
+    }
+   },
+   {
+    "key": "POST /v1/dispatch",
+    "status": 200,
+    "json": {
+     "created": 0,
+     "runs": [
+      {
+       "reason": "other"
+      },
+      {
+       "reason": "event_name"
+      }
+     ]
+    }
+   },
+   {
+    "key": "POST /v1/dispatch",
+    "status": 204,
+    "text": ""
+   },
+   {
+    "key": "POST /v1/dispatch",
+    "status": 400,
+    "json": {
+     "error": "workflow"
+    }
+   },
+   {
+    "key": "GET /v1/runs/r-open",
+    "status": 200,
+    "json": {
+     "ok": true,
+     "data": {
+      "run_id": "r-open",
+      "status": "completed",
+      "conclusion": "success"
+     }
+    }
+   },
+   {
+    "key": "GET /v1/runs?limit=500",
+    "status": 200,
+    "json": {
+     "items": [
+      {
+       "run_id": "r-open",
+       "run_number": 11,
+       "delivery_id": "smoke-123456-merge_request_open",
+       "repo_full_name": "ohpcd-demo/hello",
+       "status": "completed",
+       "conclusion": "failure",
+       "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "workflow_path": ".github/workflows/ci.yml",
+       "writeback": "done"
+      },
+      {
+       "run_id": "r-push",
+       "run_number": 12,
+       "delivery_id": "smoke-123456-push",
+       "repo_full_name": "ohpcd-demo/hello",
+       "status": "completed",
+       "conclusion": "failure",
+       "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "workflow_path": ".github/workflows/ci.yml",
+       "writeback": "pending"
+      },
+      {
+       "run_id": "r-update",
+       "run_number": 14,
+       "delivery_id": "smoke-123456-merge_request_update",
+       "repo_full_name": "ohpcd-demo/hello",
+       "status": "completed",
+       "conclusion": "failure",
+       "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "workflow_path": ".github/workflows/ci.yml",
+       "writeback": "failed"
+      },
+      {
+       "run_id": "r-dispatch",
+       "run_number": 16,
+       "delivery_id": "smoke-123456-dispatch",
+       "repo_full_name": "ohpcd-demo/hello",
+       "status": "in_progress",
+       "conclusion": null,
+       "head_sha": "cccccccccccccccccccccccccccccccccccccccc",
+       "workflow_path": ".github/workflows/ci.yml",
+       "writeback": "done"
+      }
+     ]
+    }
+   },
+   {
+    "key": "GET /v1/runs?limit=500",
+    "status": 200,
+    "json": {
+     "items": [
+      {
+       "run_id": "r-open",
+       "run_number": 11,
+       "delivery_id": "smoke-123456-merge_request_open",
+       "repo_full_name": "ohpcd-demo/hello",
+       "status": "completed",
+       "conclusion": "failure",
+       "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "workflow_path": ".github/workflows/ci.yml",
+       "writeback": "done"
+      },
+      {
+       "run_id": "r-push",
+       "run_number": 12,
+       "delivery_id": "smoke-123456-push",
+       "repo_full_name": "ohpcd-demo/hello",
+       "status": "completed",
+       "conclusion": "failure",
+       "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "workflow_path": ".github/workflows/ci.yml",
+       "writeback": "pending"
+      },
+      {
+       "run_id": "r-update",
+       "run_number": 14,
+       "delivery_id": "smoke-123456-merge_request_update",
+       "repo_full_name": "ohpcd-demo/hello",
+       "status": "completed",
+       "conclusion": "failure",
+       "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "workflow_path": ".github/workflows/ci.yml",
+       "writeback": "failed"
+      },
+      {
+       "run_id": "r-dispatch",
+       "run_number": 16,
+       "delivery_id": "smoke-123456-dispatch",
+       "repo_full_name": "ohpcd-demo/hello",
+       "status": "in_progress",
+       "conclusion": null,
+       "head_sha": "cccccccccccccccccccccccccccccccccccccccc",
+       "workflow_path": ".github/workflows/ci.yml",
+       "writeback": "done"
+      }
+     ]
+    }
+   }
+  ],
+  "stdout": "接入层 http://ingress.invalid · PR #424242 · 投递前缀 smoke-123456-\n【拒绝】不该进账本的\n  ✗ 没带签名 / 密码 → 403 —— 200\n  ✗ 密钥不对 → 403 —— 500\n  ✗ 签名后改了请求体 → 403 —— 200\n  ✗ 密码对但请求体不是 JSON → 400 —— 200\n  ✓ GitHub 入口不带签名 → 403（这个来源没启用时 404） —— 403\n  ✗ 不认识的来源 → 404 —— 500\n  ✗ 管理端点不带令牌 → 401 —— 200\n【受理】验签 → 落库 → 2xx\n  ✗ 签名 push → accepted —— HTTP 200 {'status': 'ignored'}\n  ✗ 同一 delivery 重发 → replay（不重复建 run） —— HTTP 200 {'status': 'accepted'}\n  ✗ 密码头（X-GitCode-Token）打标签 push → accepted —— HTTP 403 {'status': 'accepted'}\n  ✓ 合并请求 open → accepted —— HTTP 200\n  ✗ 合并请求 update（新提交） → accepted —— HTTP 502\n  ✓ 无写权限的人评论 /rebuild → 照样受理（拒绝在后面） —— HTTP 200\n  ✓ 有写权限的人评论 /rebuild → accepted —— HTTP 200\n【处理】后台循环：翻译 → 取 workflow → 建 run\n    （等 投递处理完 超时，最后一次看到：{}）\n  ✗ push：只跑 ci.yml（release.yml 的 on: tags 不匹配） —— state=None reason=None\n  ✗ tag push：只跑 release.yml（ci.yml 的 on: branches 不匹配） —— state=None reason=None\n  ✗ 合并请求 open → opened，已提交 —— state=None action=None\n  ✗ 合并请求 update → synchronize，已提交 —— state=None action=None\n  ✗ 无写权限的 /rebuild 被拒 —— None None\n  ✗ 有写权限的 /rebuild 以最新头 SHA 重投 —— state=None reason=None\n  ✓ 被拒的那几条没有进账本\n  ✗ 每个投递建出 1 个 run（共 5 个） —— 3 个: merge_request_open→#11, push→#12, merge_request_update→#14\n  ✗ 控制面里的仓库登记是 (provider, owner/repo) —— HTTP 200 github/ohpcd-demo/hello\n【执行】控制面派给 strong 工位，等 run 跑完\n    （等 run 跑完 超时，最后一次看到：[{'run_id': 'r-open', 'run_number': 11, 'delivery_id': 'smoke-123456-merge_request_open', 'repo_full_name': 'ohpcd-demo/hello', 'status': 'completed', 'conclusion': 'failure', 'head_sha': 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', 'workflow_path': '.github/workflows/ci.yml', 'writeback': 'done'}, {'run_id': 'r-push', 'run_number': 12, 'delivery_id': 'smoke-123456-push', 'repo_full_name': 'ohpcd-demo/hello', 'status': 'completed', 'conclusion': 'failure', 'head_sha': 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', 'workflow_path': '.github/workflows/ci.yml', 'writeback': 'pending'}, {'run_id': 'r-update', 'run_number': 14, 'delivery_id': 'smoke-123456-merge_request_update', 'repo_full_name': 'ohpcd-demo/hello', 'status': 'completed', 'conclusion': 'failure', 'head_sha': 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', 'workflow_path': '.github/workflows/ci.yml', 'writeback': 'failed'}, {'run_id': 'r-dispatch', 'run_number': 16, 'delivery_id': 'smoke-123456-dispatch', 'repo_full_name': 'ohpcd-demo/hello', 'status': 'in_progress', 'conclusion': None, 'head_sha': 'cccccccccccccccccccccccccccccccccccccccc', 'workflow_path': '.github/workflows/ci.yml', 'writeback': 'done'}]）\n  ✗ /rebuild 用的是新提交的头 SHA —— open= update/rebuild=\n【回写】PR 评论（一个提交一条，随状态更新）\n  ✓ PR 的 0 个提交各发一条评论（同提交的几轮合在一条里） —— post 0 条\n  ✓ 每条评论都更新到了「已完成」 —— 0 条到 LVL:2；patch 0 次\n  ✓ 评论按提交做标记（一个提交一条） —— 没有标记\n  ✓ 评论带工作流表 —— 无\n  ✗ 新提交那条评论写的是「成功」\n  ✓ 被顶掉的旧提交那条写的是「已取消」（赶在新提交之前跑完的算成功）\n  ✗ 台账收口：PR 的 run 回写 done、push 的 skipped —— {}\n【手动触发】POST /v1/dispatch（合成 workflow_dispatch）\n  ✗ dispatch → 建 run —— HTTP 200 created=0\n  ✗ 同一幂等键再调 → replay，不新建 —— HTTP 500 replay=None\n  ✗ 没有 workflow_dispatch 触发器 → 200 但 created=0 —— HTTP 200 created=0 reason=['other', 'event_name']\n  ✗ 入参不对 → 400 —— 204\n  ✓ ref 上没有这个 workflow → 400 —— 400\n【对账】接入层台账里的 run 在控制面确实存在\n  ✗ dispatch 的 run 也被执行成功 —— 没建出来\n\n冒烟 smoke-123456：11 通过 / 26 失败\n",
+  "stderr": "",
+  "exit": 1,
+  "requests": [
+   {
+    "to": "ingress",
+    "key": "POST /webhook/atomgit",
+    "headers": [
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "X-GitCode-Event",
+      "Push Hook"
+     ],
+     [
+      "X-GitCode-Delivery",
+      "smoke-123456-x1"
+     ]
+    ],
+    "body": null,
+    "body_sha256": "59ff90a2845919de4663af33b9e77a824c3e66ddbce1131f72a2f078dfcdb0e3",
+    "body_len": 1144
+   },
+   {
+    "to": "ingress",
+    "key": "POST /webhook/atomgit",
+    "headers": [
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "X-GitCode-Event",
+      "Push Hook"
+     ],
+     [
+      "X-GitCode-Delivery",
+      "smoke-123456-x2"
+     ],
+     [
+      "X-GitCode-Signature-256",
+      "sha256=bf1c979a89a39b5868d74d3fc94d1033cbf96fb1bf669a1e615da5e39b43bd97"
+     ]
+    ],
+    "body": null,
+    "body_sha256": "59ff90a2845919de4663af33b9e77a824c3e66ddbce1131f72a2f078dfcdb0e3",
+    "body_len": 1144
+   },
+   {
+    "to": "ingress",
+    "key": "POST /webhook/atomgit",
+    "headers": [
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "X-GitCode-Event",
+      "Push Hook"
+     ],
+     [
+      "X-GitCode-Delivery",
+      "smoke-123456-x3"
+     ],
+     [
+      "X-GitCode-Signature-256",
+      "sha256=563473cc53c831ac86cc6798334247d85c2ba8f25b2648103a8d266d13cbc228"
+     ]
+    ],
+    "body": null,
+    "body_sha256": "a0681b4e75a6532658ec6e0cbaf4f18bb7560dc0f9ec631b4705c431ff02c4ed",
+    "body_len": 1145
+   },
+   {
+    "to": "ingress",
+    "key": "POST /webhook/atomgit",
+    "headers": [
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "X-GitCode-Event",
+      "Push Hook"
+     ],
+     [
+      "X-GitCode-Token",
+      "test-secret"
+     ]
+    ],
+    "body": "not json",
+    "body_sha256": "7ccfa1fbf3940e6f0c0375d87c0f9235a50514e14cb427bdfaf5077987b26ccf",
+    "body_len": 8
+   },
+   {
+    "to": "ingress",
+    "key": "POST /webhook/github",
+    "headers": [],
+    "body": "{}",
+    "body_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "body_len": 2
+   },
+   {
+    "to": "ingress",
+    "key": "POST /webhook/not-a-source",
+    "headers": [],
+    "body": "{}",
+    "body_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "body_len": 2
+   },
+   {
+    "to": "ingress",
+    "key": "GET /v1/deliveries",
+    "headers": [],
+    "body": null,
+    "body_sha256": null,
+    "body_len": null
+   },
+   {
+    "to": "ingress",
+    "key": "POST /webhook/atomgit",
+    "headers": [
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "X-GitCode-Event",
+      "Push Hook"
+     ],
+     [
+      "X-GitCode-Delivery",
+      "smoke-123456-push"
+     ],
+     [
+      "X-GitCode-Signature-256",
+      "sha256=563473cc53c831ac86cc6798334247d85c2ba8f25b2648103a8d266d13cbc228"
+     ]
+    ],
+    "body": null,
+    "body_sha256": "59ff90a2845919de4663af33b9e77a824c3e66ddbce1131f72a2f078dfcdb0e3",
+    "body_len": 1144
+   },
+   {
+    "to": "ingress",
+    "key": "POST /webhook/atomgit",
+    "headers": [
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "X-GitCode-Event",
+      "Push Hook"
+     ],
+     [
+      "X-GitCode-Delivery",
+      "smoke-123456-push"
+     ],
+     [
+      "X-GitCode-Signature-256",
+      "sha256=563473cc53c831ac86cc6798334247d85c2ba8f25b2648103a8d266d13cbc228"
+     ]
+    ],
+    "body": null,
+    "body_sha256": "59ff90a2845919de4663af33b9e77a824c3e66ddbce1131f72a2f078dfcdb0e3",
+    "body_len": 1144
+   },
+   {
+    "to": "ingress",
+    "key": "POST /webhook/atomgit",
+    "headers": [
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "X-GitCode-Event",
+      "Tag Push Hook"
+     ],
+     [
+      "X-GitCode-Delivery",
+      "smoke-123456-tag"
+     ],
+     [
+      "X-GitCode-Token",
+      "test-secret"
+     ]
+    ],
+    "body": null,
+    "body_sha256": "d3d9cf7c38edd9c50e30228b83aaa965463e0905b756606e4fb4dca82342536c",
+    "body_len": 740
+   },
+   {
+    "to": "ingress",
+    "key": "POST /webhook/atomgit",
+    "headers": [
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "X-GitCode-Event",
+      "Merge Request Hook"
+     ],
+     [
+      "X-GitCode-Delivery",
+      "smoke-123456-merge_request_open"
+     ],
+     [
+      "X-GitCode-Signature-256",
+      "sha256=96e353b345aa9d4e9c6d0a2c0e699e9dd7a7adc086a530b52cb4f6a1e18577a1"
+     ]
+    ],
+    "body": null,
+    "body_sha256": "12614512c9c37cfc014ce606aba93c58b1787b7591f71883b54ea35f56663796",
+    "body_len": 1446
+   },
+   {
+    "to": "ingress",
+    "key": "POST /webhook/atomgit",
+    "headers": [
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "X-GitCode-Event",
+      "Merge Request Hook"
+     ],
+     [
+      "X-GitCode-Delivery",
+      "smoke-123456-merge_request_update"
+     ],
+     [
+      "X-GitCode-Signature-256",
+      "sha256=2d2c7a27cc7ca1de791c2486c46b4583d0c0e1299a2a254137b64f764c05c4f6"
+     ]
+    ],
+    "body": null,
+    "body_sha256": "c546234c98d044aa96f12c7418bb1b9031c5d9a24bb065d1b7dd6b1ea744bd35",
+    "body_len": 1427
+   },
+   {
+    "to": "ingress",
+    "key": "POST /webhook/atomgit",
+    "headers": [
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "X-GitCode-Event",
+      "Note Hook"
+     ],
+     [
+      "X-GitCode-Delivery",
+      "smoke-123456-note-outsider"
+     ],
+     [
+      "X-GitCode-Signature-256",
+      "sha256=fc242e999ed12f4ae45498376486daa8ae3e2dc91023c50874e78b394de62778"
+     ]
+    ],
+    "body": null,
+    "body_sha256": "0f4157abc027f0cc6c812f01e796a740c7fe04f535bc0ee6a29a77e5e2901409",
+    "body_len": 857
+   },
+   {
+    "to": "ingress",
+    "key": "POST /webhook/atomgit",
+    "headers": [
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "X-GitCode-Event",
+      "Note Hook"
+     ],
+     [
+      "X-GitCode-Delivery",
+      "smoke-123456-note-writer"
+     ],
+     [
+      "X-GitCode-Signature-256",
+      "sha256=1f57bc756546b6c922fb187a0fd21a72a02cae41fd0fc417697346e9e21683d4"
+     ]
+    ],
+    "body": null,
+    "body_sha256": "a20ffc19a40936ada77912228cda12c027d0e795dd996d6c1f9e199d541b2c9f",
+    "body_len": 873
+   },
+   {
+    "to": "ingress",
+    "key": "GET /v1/deliveries?limit=500",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ]
+    ],
+    "body": null,
+    "body_sha256": null,
+    "body_len": null
+   },
+   {
+    "to": "ingress",
+    "key": "GET /v1/deliveries?limit=500",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ]
+    ],
+    "body": null,
+    "body_sha256": null,
+    "body_len": null
+   },
+   {
+    "to": "ingress",
+    "key": "GET /v1/runs?limit=500",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ]
+    ],
+    "body": null,
+    "body_sha256": null,
+    "body_len": null
+   },
+   {
+    "to": "control",
+    "key": "GET /v1/repositories?provider=atomgit&q=ohpcd-demo/hello&limit=5",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ]
+    ],
+    "body": null,
+    "body_sha256": null,
+    "body_len": null
+   },
+   {
+    "to": "ingress",
+    "key": "GET /v1/runs?limit=500",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ]
+    ],
+    "body": null,
+    "body_sha256": null,
+    "body_len": null
+   },
+   {
+    "to": "ingress",
+    "key": "GET /v1/runs?limit=500",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ]
+    ],
+    "body": null,
+    "body_sha256": null,
+    "body_len": null
+   },
+   {
+    "to": "ingress",
+    "key": "POST /v1/dispatch",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ]
+    ],
+    "body": "{\"repo\": \"ohpcd-demo/hello\", \"ref\": \"main\", \"workflow\": \"ci.yml\", \"delivery_id\": \"smoke-123456-dispatch\"}",
+    "body_sha256": "2e25af566cf81f2b37a6df832adf5aae8944bc89dc3e5b7c6f495997cb44a335",
+    "body_len": 105
+   },
+   {
+    "to": "ingress",
+    "key": "POST /v1/dispatch",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ]
+    ],
+    "body": "{\"repo\": \"ohpcd-demo/hello\", \"ref\": \"main\", \"workflow\": \"ci.yml\", \"delivery_id\": \"smoke-123456-dispatch\"}",
+    "body_sha256": "2e25af566cf81f2b37a6df832adf5aae8944bc89dc3e5b7c6f495997cb44a335",
+    "body_len": 105
+   },
+   {
+    "to": "ingress",
+    "key": "POST /v1/dispatch",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ]
+    ],
+    "body": "{\"repo\": \"ohpcd-demo/hello\", \"ref\": \"main\", \"workflow\": \"release.yml\", \"delivery_id\": \"smoke-123456-dispatch-no\"}",
+    "body_sha256": "cb2f8b2a73554b858f01a7d66bdc41ee56157009c2edfca8f84e78bf56a1c059",
+    "body_len": 113
+   },
+   {
+    "to": "ingress",
+    "key": "POST /v1/dispatch",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ]
+    ],
+    "body": "{\"repo\": \"no-slash\", \"ref\": \"main\"}",
+    "body_sha256": "97c45ea583c54c51c93417413c7d30a14e92895779138a16b622ae665854a7ee",
+    "body_len": 35
+   },
+   {
+    "to": "ingress",
+    "key": "POST /v1/dispatch",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ]
+    ],
+    "body": "{\"repo\": \"ohpcd-demo/hello\", \"ref\": \"main\", \"workflow\": \"nope.yml\"}",
+    "body_sha256": "119a2f944e627bdab3c400e54341f1103bfd4ab8d0d2b6abfa0569c2fc1cf836",
+    "body_len": 67
+   },
+   {
+    "to": "ingress",
+    "key": "GET /v1/runs?limit=500",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ]
+    ],
+    "body": null,
+    "body_sha256": null,
+    "body_len": null
+   },
+   {
+    "to": "ingress",
+    "key": "GET /v1/runs?limit=500",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ]
+    ],
+    "body": null,
+    "body_sha256": null,
+    "body_len": null
+   }
+  ],
+  "comments": null,
+  "timeout": 4.0
+ },
+ "degraded_comments": {
+  "script": [
+   {
+    "key": "POST /webhook/atomgit",
+    "status": 200,
+    "json": {
+     "status": "accepted"
+    }
+   },
+   {
+    "key": "POST /webhook/atomgit",
+    "status": 500,
+    "json": {
+     "error": "boom"
+    }
+   },
+   {
+    "key": "POST /webhook/atomgit",
+    "status": 200,
+    "json": {
+     "status": "accepted"
+    }
+   },
+   {
+    "key": "POST /webhook/atomgit",
+    "status": 200,
+    "json": {
+     "status": "accepted"
+    }
+   },
+   {
+    "key": "POST /webhook/github",
+    "status": 403,
+    "json": {
+     "error": "forbidden"
+    }
+   },
+   {
+    "key": "POST /webhook/not-a-source",
+    "status": 500,
+    "json": {
+     "error": "oops"
+    }
+   },
+   {
+    "key": "GET /v1/deliveries",
+    "status": 200,
+    "json": {
+     "items": []
+    }
+   },
+   {
+    "key": "POST /webhook/atomgit",
+    "status": 200,
+    "json": {
+     "status": "ignored"
+    }
+   },
+   {
+    "key": "POST /webhook/atomgit",
+    "status": 200,
+    "json": {
+     "status": "accepted"
+    }
+   },
+   {
+    "key": "POST /webhook/atomgit",
+    "status": 403,
+    "json": {
+     "status": "accepted"
+    }
+   },
+   {
+    "key": "POST /webhook/atomgit",
+    "status": 200,
+    "json": {
+     "status": "accepted"
+    }
+   },
+   {
+    "key": "POST /webhook/atomgit",
+    "status": 502,
+    "json": {
+     "error": "bad gateway"
+    }
+   },
+   {
+    "key": "POST /webhook/atomgit",
+    "status": 200,
+    "json": {
+     "status": "ignored"
+    }
+   },
+   {
+    "key": "POST /webhook/atomgit",
+    "status": 200,
+    "json": {
+     "status": "ignored"
+    }
+   },
+   {
+    "key": "GET /v1/deliveries?limit=500",
+    "status": 200,
+    "json": {
+     "items": [
+      {
+       "delivery_id": "smoke-123456-push",
+       "source": "atomgit",
+       "event": "Push Hook",
+       "state": "submitted",
+       "reason": ".github/workflows/ci.yml: #12\n.github/workflows/release.yml: branches",
+       "action": null,
+       "received_at": "2026-12-12T10:00:00Z",
+       "run_id": "r-push"
+      },
+      {
+       "delivery_id": "smoke-123456-tag",
+       "source": "atomgit",
+       "event": "Push Hook",
+       "state": "pending",
+       "reason": "取 workflow 中",
+       "action": null,
+       "received_at": "2026-12-12T10:00:00Z"
+      },
+      {
+       "delivery_id": "smoke-123456-merge_request_open",
+       "source": "atomgit",
+       "event": "Push Hook",
+       "state": "submitted",
+       "reason": ".github/workflows/ci.yml: #11",
+       "action": "synchronize",
+       "received_at": "2026-12-12T10:00:00Z",
+       "run_id": "r-open"
+      },
+      {
+       "delivery_id": "smoke-123456-note-outsider",
+       "source": "atomgit",
+       "event": "Push Hook",
+       "state": "ignored",
+       "reason": "not-a-command",
+       "action": null,
+       "received_at": "2026-12-12T10:00:00Z"
+      },
+      {
+       "delivery_id": "smoke-123456-note-writer",
+       "source": "atomgit",
+       "event": "Push Hook",
+       "state": "failed",
+       "reason": "控制面 500",
+       "action": null,
+       "received_at": "2026-12-12T10:00:00Z",
+       "run_id": null
+      },
+      {
+       "delivery_id": "smoke-123456-x9",
+       "source": "atomgit",
+       "event": "Push Hook",
+       "state": "rejected",
+       "reason": "bad signature",
+       "action": null,
+       "received_at": "2026-12-12T10:00:00Z"
+      }
+     ]
+    }
+   },
+   {
+    "key": "GET /v1/runs?limit=500",
+    "status": 200,
+    "json": {
+     "items": [
+      {
+       "run_id": "r-open",
+       "run_number": 11,
+       "delivery_id": "smoke-123456-merge_request_open",
+       "repo_full_name": "ohpcd-demo/hello",
+       "status": "completed",
+       "conclusion": "failure",
+       "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "workflow_path": ".github/workflows/ci.yml",
+       "writeback": "done"
+      },
+      {
+       "run_id": "r-push",
+       "run_number": 12,
+       "delivery_id": "smoke-123456-push",
+       "repo_full_name": "ohpcd-demo/hello",
+       "status": "completed",
+       "conclusion": "failure",
+       "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "workflow_path": ".github/workflows/ci.yml",
+       "writeback": "pending"
+      },
+      {
+       "run_id": "r-update",
+       "run_number": 14,
+       "delivery_id": "smoke-123456-merge_request_update",
+       "repo_full_name": "ohpcd-demo/hello",
+       "status": "completed",
+       "conclusion": "failure",
+       "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "workflow_path": ".github/workflows/ci.yml",
+       "writeback": "failed"
+      },
+      {
+       "run_id": "r-dispatch",
+       "run_number": 16,
+       "delivery_id": "smoke-123456-dispatch",
+       "repo_full_name": "ohpcd-demo/hello",
+       "status": "in_progress",
+       "conclusion": null,
+       "head_sha": "cccccccccccccccccccccccccccccccccccccccc",
+       "workflow_path": ".github/workflows/ci.yml",
+       "writeback": "done"
+      }
+     ]
+    }
+   },
+   {
+    "key": "GET /v1/repositories?provider=atomgit&q=ohpcd-demo/hello&limit=5",
+    "status": 200,
+    "json": {
+     "ok": true,
+     "data": {
+      "items": [
+       {
+        "full_name": "ohpcd-demo/hello",
+        "provider": "github"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "GET /v1/runs?limit=500",
+    "status": 200,
+    "json": {
+     "items": [
+      {
+       "run_id": "r-open",
+       "run_number": 11,
+       "delivery_id": "smoke-123456-merge_request_open",
+       "repo_full_name": "ohpcd-demo/hello",
+       "status": "completed",
+       "conclusion": "failure",
+       "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "workflow_path": ".github/workflows/ci.yml",
+       "writeback": "done"
+      },
+      {
+       "run_id": "r-push",
+       "run_number": 12,
+       "delivery_id": "smoke-123456-push",
+       "repo_full_name": "ohpcd-demo/hello",
+       "status": "completed",
+       "conclusion": "failure",
+       "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "workflow_path": ".github/workflows/ci.yml",
+       "writeback": "pending"
+      },
+      {
+       "run_id": "r-update",
+       "run_number": 14,
+       "delivery_id": "smoke-123456-merge_request_update",
+       "repo_full_name": "ohpcd-demo/hello",
+       "status": "completed",
+       "conclusion": "failure",
+       "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "workflow_path": ".github/workflows/ci.yml",
+       "writeback": "failed"
+      },
+      {
+       "run_id": "r-dispatch",
+       "run_number": 16,
+       "delivery_id": "smoke-123456-dispatch",
+       "repo_full_name": "ohpcd-demo/hello",
+       "status": "in_progress",
+       "conclusion": null,
+       "head_sha": "cccccccccccccccccccccccccccccccccccccccc",
+       "workflow_path": ".github/workflows/ci.yml",
+       "writeback": "done"
+      }
+     ]
+    }
+   },
+   {
+    "key": "POST /v1/dispatch",
+    "status": 200,
+    "json": {
+     "created": 0,
+     "runs": []
+    }
+   },
+   {
+    "key": "POST /v1/dispatch",
+    "status": 500,
+    "json": {
+     "error": "boom"
+    }
+   },
+   {
+    "key": "POST /v1/dispatch",
+    "status": 200,
+    "json": {
+     "created": 0,
+     "runs": [
+      {
+       "reason": "other"
+      },
+      {
+       "reason": "event_name"
+      }
+     ]
+    }
+   },
+   {
+    "key": "POST /v1/dispatch",
+    "status": 204,
+    "text": ""
+   },
+   {
+    "key": "POST /v1/dispatch",
+    "status": 400,
+    "json": {
+     "error": "workflow"
+    }
+   },
+   {
+    "key": "GET /v1/runs/r-open",
+    "status": 200,
+    "json": {
+     "ok": true,
+     "data": {
+      "run_id": "r-open",
+      "status": "completed",
+      "conclusion": "success"
+     }
+    }
+   },
+   {
+    "key": "GET /v1/runs?limit=500",
+    "status": 200,
+    "json": {
+     "items": [
+      {
+       "run_id": "r-open",
+       "run_number": 11,
+       "delivery_id": "smoke-123456-merge_request_open",
+       "repo_full_name": "ohpcd-demo/hello",
+       "status": "completed",
+       "conclusion": "failure",
+       "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "workflow_path": ".github/workflows/ci.yml",
+       "writeback": "done"
+      },
+      {
+       "run_id": "r-push",
+       "run_number": 12,
+       "delivery_id": "smoke-123456-push",
+       "repo_full_name": "ohpcd-demo/hello",
+       "status": "completed",
+       "conclusion": "failure",
+       "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "workflow_path": ".github/workflows/ci.yml",
+       "writeback": "pending"
+      },
+      {
+       "run_id": "r-update",
+       "run_number": 14,
+       "delivery_id": "smoke-123456-merge_request_update",
+       "repo_full_name": "ohpcd-demo/hello",
+       "status": "completed",
+       "conclusion": "failure",
+       "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "workflow_path": ".github/workflows/ci.yml",
+       "writeback": "failed"
+      },
+      {
+       "run_id": "r-dispatch",
+       "run_number": 16,
+       "delivery_id": "smoke-123456-dispatch",
+       "repo_full_name": "ohpcd-demo/hello",
+       "status": "in_progress",
+       "conclusion": null,
+       "head_sha": "cccccccccccccccccccccccccccccccccccccccc",
+       "workflow_path": ".github/workflows/ci.yml",
+       "writeback": "done"
+      }
+     ]
+    }
+   },
+   {
+    "key": "GET /v1/runs?limit=500",
+    "status": 200,
+    "json": {
+     "items": [
+      {
+       "run_id": "r-open",
+       "run_number": 11,
+       "delivery_id": "smoke-123456-merge_request_open",
+       "repo_full_name": "ohpcd-demo/hello",
+       "status": "completed",
+       "conclusion": "failure",
+       "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "workflow_path": ".github/workflows/ci.yml",
+       "writeback": "done"
+      },
+      {
+       "run_id": "r-push",
+       "run_number": 12,
+       "delivery_id": "smoke-123456-push",
+       "repo_full_name": "ohpcd-demo/hello",
+       "status": "completed",
+       "conclusion": "failure",
+       "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "workflow_path": ".github/workflows/ci.yml",
+       "writeback": "pending"
+      },
+      {
+       "run_id": "r-update",
+       "run_number": 14,
+       "delivery_id": "smoke-123456-merge_request_update",
+       "repo_full_name": "ohpcd-demo/hello",
+       "status": "completed",
+       "conclusion": "failure",
+       "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "workflow_path": ".github/workflows/ci.yml",
+       "writeback": "failed"
+      },
+      {
+       "run_id": "r-dispatch",
+       "run_number": 16,
+       "delivery_id": "smoke-123456-dispatch",
+       "repo_full_name": "ohpcd-demo/hello",
+       "status": "in_progress",
+       "conclusion": null,
+       "head_sha": "cccccccccccccccccccccccccccccccccccccccc",
+       "workflow_path": ".github/workflows/ci.yml",
+       "writeback": "done"
+      }
+     ]
+    }
+   }
+  ],
+  "stdout": "接入层 http://ingress.invalid · PR #424242 · 投递前缀 smoke-123456-\n【拒绝】不该进账本的\n  ✗ 没带签名 / 密码 → 403 —— 200\n  ✗ 密钥不对 → 403 —— 500\n  ✗ 签名后改了请求体 → 403 —— 200\n  ✗ 密码对但请求体不是 JSON → 400 —— 200\n  ✓ GitHub 入口不带签名 → 403（这个来源没启用时 404） —— 403\n  ✗ 不认识的来源 → 404 —— 500\n  ✗ 管理端点不带令牌 → 401 —— 200\n【受理】验签 → 落库 → 2xx\n  ✗ 签名 push → accepted —— HTTP 200 {'status': 'ignored'}\n  ✗ 同一 delivery 重发 → replay（不重复建 run） —— HTTP 200 {'status': 'accepted'}\n  ✗ 密码头（X-GitCode-Token）打标签 push → accepted —— HTTP 403 {'status': 'accepted'}\n  ✓ 合并请求 open → accepted —— HTTP 200\n  ✗ 合并请求 update（新提交） → accepted —— HTTP 502\n  ✓ 无写权限的人评论 /rebuild → 照样受理（拒绝在后面） —— HTTP 200\n  ✓ 有写权限的人评论 /rebuild → accepted —— HTTP 200\n【处理】后台循环：翻译 → 取 workflow → 建 run\n    （等 投递处理完 超时，最后一次看到：{'smoke-123456-push': {'delivery_id': 'smoke-123456-push', 'source': 'atomgit', 'event': 'Push Hook', 'state': 'submitted', 'reason': '.github/workflows/ci.yml: #12\\n.github/workflows/release.yml: branches', 'action': None, 'received_at': '2026-12-12T10:00:00Z', 'run_id': 'r-push'}, 'smoke-123456-tag': {'delivery_id': 'smoke-123456-tag', 'source': 'atomgit', 'event': 'Push Hook', 'state': 'pending', 'reason': '取 workflow 中', 'action': None, 'received_at': '2026-12-12T10:00:00Z'}, 'smoke-123456-merge_request_open': {'delivery_id': 'smoke-123456-merge_request_open', 'source': 'atomgit', 'event': 'Push Hook', 'state': 'submitted', 'reason': '.github/workflows/ci.yml: #11', 'action': 'synchronize', 'received_at': '2026-12-12T10:00:00Z', 'run_id': 'r-open'}, 'smoke-123456-note-outsider': {'delivery_id': 'smoke-123456-note-outsider', 'source': 'atomgit', 'event': 'Push Hook', 'state': 'ignored', 'reason': 'not-a-command', 'action': None, 'received_at': '2026-12-12T10:00:00Z'}, 'smoke-123456-note-writer': {'delivery_id': 'smoke-123456-note-writer', 'source': 'atomgit', 'event': 'Push Hook', 'state': 'failed', 'reason': '控制面 500', 'action': None, 'received_at': '2026-12-12T10:00:00Z', 'run_id': None}, 'smoke-123456-x9': {'delivery_id': 'smoke-123456-x9', 'source': 'atomgit', 'event': 'Push Hook', 'state': 'rejected', 'reason': 'bad signature', 'action': None, 'received_at': '2026-12-12T10:00:00Z'}}）\n  ✗ push：只跑 ci.yml（release.yml 的 on: tags 不匹配） —— state=None reason=None\n  ✗ tag push：只跑 release.yml（ci.yml 的 on: branches 不匹配） —— state=None reason=None\n  ✗ 合并请求 open → opened，已提交 —— state=None action=None\n  ✗ 合并请求 update → synchronize，已提交 —— state=None action=None\n  ✗ 无写权限的 /rebuild 被拒 —— None None\n  ✗ 有写权限的 /rebuild 以最新头 SHA 重投 —— state=None reason=None\n  ✓ 被拒的那几条没有进账本\n  ✗ 每个投递建出 1 个 run（共 5 个） —— 3 个: merge_request_open→#11, push→#12, merge_request_update→#14\n  ✗ 控制面里的仓库登记是 (provider, owner/repo) —— HTTP 200 github/ohpcd-demo/hello\n【执行】控制面派给 strong 工位，等 run 跑完\n    （等 run 跑完 超时，最后一次看到：[{'run_id': 'r-open', 'run_number': 11, 'delivery_id': 'smoke-123456-merge_request_open', 'repo_full_name': 'ohpcd-demo/hello', 'status': 'completed', 'conclusion': 'failure', 'head_sha': 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', 'workflow_path': '.github/workflows/ci.yml', 'writeback': 'done'}, {'run_id': 'r-push', 'run_number': 12, 'delivery_id': 'smoke-123456-push', 'repo_full_name': 'ohpcd-demo/hello', 'status': 'completed', 'conclusion': 'failure', 'head_sha': 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', 'workflow_path': '.github/workflows/ci.yml', 'writeback': 'pending'}, {'run_id': 'r-update', 'run_number': 14, 'delivery_id': 'smoke-123456-merge_request_update', 'repo_full_name': 'ohpcd-demo/hello', 'status': 'completed', 'conclusion': 'failure', 'head_sha': 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', 'workflow_path': '.github/workflows/ci.yml', 'writeback': 'failed'}, {'run_id': 'r-dispatch', 'run_number': 16, 'delivery_id': 'smoke-123456-dispatch', 'repo_full_name': 'ohpcd-demo/hello', 'status': 'in_progress', 'conclusion': None, 'head_sha': 'cccccccccccccccccccccccccccccccccccccccc', 'workflow_path': '.github/workflows/ci.yml', 'writeback': 'done'}]）\n  ✗ /rebuild 用的是新提交的头 SHA —— open= update/rebuild=\n【回写】PR 评论（一个提交一条，随状态更新）\n  ✗ PR 的 0 个提交各发一条评论（同提交的几轮合在一条里） —— post 2 条\n  ✗ 每条评论都更新到了「已完成」 —— 2 条到 LVL:2；patch 2 次\n  ✗ 评论按提交做标记（一个提交一条） —— aaaaaaaaaa… bbbbbbbbbb…\n  ✓ 评论带工作流表 —— <!-- CI-BOT:pr-424242-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -->\n  ✗ 新提交那条评论写的是「成功」 —— 🚫/✅\n  ✗ 被顶掉的旧提交那条写的是「已取消」（赶在新提交之前跑完的算成功） —— 🚫/✅\n  ✗ 台账收口：PR 的 run 回写 done、push 的 skipped —— {}\n【手动触发】POST /v1/dispatch（合成 workflow_dispatch）\n  ✗ dispatch → 建 run —— HTTP 200 created=0\n  ✗ 同一幂等键再调 → replay，不新建 —— HTTP 500 replay=None\n  ✗ 没有 workflow_dispatch 触发器 → 200 但 created=0 —— HTTP 200 created=0 reason=['other', 'event_name']\n  ✗ 入参不对 → 400 —— 204\n  ✓ ref 上没有这个 workflow → 400 —— 400\n【对账】接入层台账里的 run 在控制面确实存在\n    （等 dispatch 的 run 跑完 超时，最后一次看到：[{'run_id': 'r-open', 'run_number': 11, 'delivery_id': 'smoke-123456-merge_request_open', 'repo_full_name': 'ohpcd-demo/hello', 'status': 'completed', 'conclusion': 'failure', 'head_sha': 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', 'workflow_path': '.github/workflows/ci.yml', 'writeback': 'done'}, {'run_id': 'r-push', 'run_number': 12, 'delivery_id': 'smoke-123456-push', 'repo_full_name': 'ohpcd-demo/hello', 'status': 'completed', 'conclusion': 'failure', 'head_sha': 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', 'workflow_path': '.github/workflows/ci.yml', 'writeback': 'pending'}, {'run_id': 'r-update', 'run_number': 14, 'delivery_id': 'smoke-123456-merge_request_update', 'repo_full_name': 'ohpcd-demo/hello', 'status': 'completed', 'conclusion': 'failure', 'head_sha': 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', 'workflow_path': '.github/workflows/ci.yml', 'writeback': 'failed'}, {'run_id': 'r-dispatch', 'run_number': 16, 'delivery_id': 'smoke-123456-dispatch', 'repo_full_name': 'ohpcd-demo/hello', 'status': 'in_progress', 'conclusion': None, 'head_sha': 'cccccccccccccccccccccccccccccccccccccccc', 'workflow_path': '.github/workflows/ci.yml', 'writeback': 'done'}]）\n  ✗ dispatch 的 run 也被执行成功 —— 没建出来\n\n冒烟 smoke-123456：7 通过 / 30 失败\n",
+  "stderr": "",
+  "exit": 1,
+  "requests": [
+   {
+    "to": "ingress",
+    "key": "POST /webhook/atomgit",
+    "headers": [
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "X-GitCode-Event",
+      "Push Hook"
+     ],
+     [
+      "X-GitCode-Delivery",
+      "smoke-123456-x1"
+     ]
+    ],
+    "body": null,
+    "body_sha256": "59ff90a2845919de4663af33b9e77a824c3e66ddbce1131f72a2f078dfcdb0e3",
+    "body_len": 1144
+   },
+   {
+    "to": "ingress",
+    "key": "POST /webhook/atomgit",
+    "headers": [
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "X-GitCode-Event",
+      "Push Hook"
+     ],
+     [
+      "X-GitCode-Delivery",
+      "smoke-123456-x2"
+     ],
+     [
+      "X-GitCode-Signature-256",
+      "sha256=bf1c979a89a39b5868d74d3fc94d1033cbf96fb1bf669a1e615da5e39b43bd97"
+     ]
+    ],
+    "body": null,
+    "body_sha256": "59ff90a2845919de4663af33b9e77a824c3e66ddbce1131f72a2f078dfcdb0e3",
+    "body_len": 1144
+   },
+   {
+    "to": "ingress",
+    "key": "POST /webhook/atomgit",
+    "headers": [
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "X-GitCode-Event",
+      "Push Hook"
+     ],
+     [
+      "X-GitCode-Delivery",
+      "smoke-123456-x3"
+     ],
+     [
+      "X-GitCode-Signature-256",
+      "sha256=563473cc53c831ac86cc6798334247d85c2ba8f25b2648103a8d266d13cbc228"
+     ]
+    ],
+    "body": null,
+    "body_sha256": "a0681b4e75a6532658ec6e0cbaf4f18bb7560dc0f9ec631b4705c431ff02c4ed",
+    "body_len": 1145
+   },
+   {
+    "to": "ingress",
+    "key": "POST /webhook/atomgit",
+    "headers": [
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "X-GitCode-Event",
+      "Push Hook"
+     ],
+     [
+      "X-GitCode-Token",
+      "test-secret"
+     ]
+    ],
+    "body": "not json",
+    "body_sha256": "7ccfa1fbf3940e6f0c0375d87c0f9235a50514e14cb427bdfaf5077987b26ccf",
+    "body_len": 8
+   },
+   {
+    "to": "ingress",
+    "key": "POST /webhook/github",
+    "headers": [],
+    "body": "{}",
+    "body_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "body_len": 2
+   },
+   {
+    "to": "ingress",
+    "key": "POST /webhook/not-a-source",
+    "headers": [],
+    "body": "{}",
+    "body_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "body_len": 2
+   },
+   {
+    "to": "ingress",
+    "key": "GET /v1/deliveries",
+    "headers": [],
+    "body": null,
+    "body_sha256": null,
+    "body_len": null
+   },
+   {
+    "to": "ingress",
+    "key": "POST /webhook/atomgit",
+    "headers": [
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "X-GitCode-Event",
+      "Push Hook"
+     ],
+     [
+      "X-GitCode-Delivery",
+      "smoke-123456-push"
+     ],
+     [
+      "X-GitCode-Signature-256",
+      "sha256=563473cc53c831ac86cc6798334247d85c2ba8f25b2648103a8d266d13cbc228"
+     ]
+    ],
+    "body": null,
+    "body_sha256": "59ff90a2845919de4663af33b9e77a824c3e66ddbce1131f72a2f078dfcdb0e3",
+    "body_len": 1144
+   },
+   {
+    "to": "ingress",
+    "key": "POST /webhook/atomgit",
+    "headers": [
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "X-GitCode-Event",
+      "Push Hook"
+     ],
+     [
+      "X-GitCode-Delivery",
+      "smoke-123456-push"
+     ],
+     [
+      "X-GitCode-Signature-256",
+      "sha256=563473cc53c831ac86cc6798334247d85c2ba8f25b2648103a8d266d13cbc228"
+     ]
+    ],
+    "body": null,
+    "body_sha256": "59ff90a2845919de4663af33b9e77a824c3e66ddbce1131f72a2f078dfcdb0e3",
+    "body_len": 1144
+   },
+   {
+    "to": "ingress",
+    "key": "POST /webhook/atomgit",
+    "headers": [
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "X-GitCode-Event",
+      "Tag Push Hook"
+     ],
+     [
+      "X-GitCode-Delivery",
+      "smoke-123456-tag"
+     ],
+     [
+      "X-GitCode-Token",
+      "test-secret"
+     ]
+    ],
+    "body": null,
+    "body_sha256": "d3d9cf7c38edd9c50e30228b83aaa965463e0905b756606e4fb4dca82342536c",
+    "body_len": 740
+   },
+   {
+    "to": "ingress",
+    "key": "POST /webhook/atomgit",
+    "headers": [
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "X-GitCode-Event",
+      "Merge Request Hook"
+     ],
+     [
+      "X-GitCode-Delivery",
+      "smoke-123456-merge_request_open"
+     ],
+     [
+      "X-GitCode-Signature-256",
+      "sha256=96e353b345aa9d4e9c6d0a2c0e699e9dd7a7adc086a530b52cb4f6a1e18577a1"
+     ]
+    ],
+    "body": null,
+    "body_sha256": "12614512c9c37cfc014ce606aba93c58b1787b7591f71883b54ea35f56663796",
+    "body_len": 1446
+   },
+   {
+    "to": "ingress",
+    "key": "POST /webhook/atomgit",
+    "headers": [
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "X-GitCode-Event",
+      "Merge Request Hook"
+     ],
+     [
+      "X-GitCode-Delivery",
+      "smoke-123456-merge_request_update"
+     ],
+     [
+      "X-GitCode-Signature-256",
+      "sha256=2d2c7a27cc7ca1de791c2486c46b4583d0c0e1299a2a254137b64f764c05c4f6"
+     ]
+    ],
+    "body": null,
+    "body_sha256": "c546234c98d044aa96f12c7418bb1b9031c5d9a24bb065d1b7dd6b1ea744bd35",
+    "body_len": 1427
+   },
+   {
+    "to": "ingress",
+    "key": "POST /webhook/atomgit",
+    "headers": [
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "X-GitCode-Event",
+      "Note Hook"
+     ],
+     [
+      "X-GitCode-Delivery",
+      "smoke-123456-note-outsider"
+     ],
+     [
+      "X-GitCode-Signature-256",
+      "sha256=fc242e999ed12f4ae45498376486daa8ae3e2dc91023c50874e78b394de62778"
+     ]
+    ],
+    "body": null,
+    "body_sha256": "0f4157abc027f0cc6c812f01e796a740c7fe04f535bc0ee6a29a77e5e2901409",
+    "body_len": 857
+   },
+   {
+    "to": "ingress",
+    "key": "POST /webhook/atomgit",
+    "headers": [
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "X-GitCode-Event",
+      "Note Hook"
+     ],
+     [
+      "X-GitCode-Delivery",
+      "smoke-123456-note-writer"
+     ],
+     [
+      "X-GitCode-Signature-256",
+      "sha256=1f57bc756546b6c922fb187a0fd21a72a02cae41fd0fc417697346e9e21683d4"
+     ]
+    ],
+    "body": null,
+    "body_sha256": "a20ffc19a40936ada77912228cda12c027d0e795dd996d6c1f9e199d541b2c9f",
+    "body_len": 873
+   },
+   {
+    "to": "ingress",
+    "key": "GET /v1/deliveries?limit=500",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ]
+    ],
+    "body": null,
+    "body_sha256": null,
+    "body_len": null
+   },
+   {
+    "to": "ingress",
+    "key": "GET /v1/runs?limit=500",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ]
+    ],
+    "body": null,
+    "body_sha256": null,
+    "body_len": null
+   },
+   {
+    "to": "control",
+    "key": "GET /v1/repositories?provider=atomgit&q=ohpcd-demo/hello&limit=5",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ]
+    ],
+    "body": null,
+    "body_sha256": null,
+    "body_len": null
+   },
+   {
+    "to": "ingress",
+    "key": "GET /v1/runs?limit=500",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ]
+    ],
+    "body": null,
+    "body_sha256": null,
+    "body_len": null
+   },
+   {
+    "to": "ingress",
+    "key": "POST /v1/dispatch",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ]
+    ],
+    "body": "{\"repo\": \"ohpcd-demo/hello\", \"ref\": \"main\", \"workflow\": \"ci.yml\", \"delivery_id\": \"smoke-123456-dispatch\"}",
+    "body_sha256": "2e25af566cf81f2b37a6df832adf5aae8944bc89dc3e5b7c6f495997cb44a335",
+    "body_len": 105
+   },
+   {
+    "to": "ingress",
+    "key": "POST /v1/dispatch",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ]
+    ],
+    "body": "{\"repo\": \"ohpcd-demo/hello\", \"ref\": \"main\", \"workflow\": \"ci.yml\", \"delivery_id\": \"smoke-123456-dispatch\"}",
+    "body_sha256": "2e25af566cf81f2b37a6df832adf5aae8944bc89dc3e5b7c6f495997cb44a335",
+    "body_len": 105
+   },
+   {
+    "to": "ingress",
+    "key": "POST /v1/dispatch",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ]
+    ],
+    "body": "{\"repo\": \"ohpcd-demo/hello\", \"ref\": \"main\", \"workflow\": \"release.yml\", \"delivery_id\": \"smoke-123456-dispatch-no\"}",
+    "body_sha256": "cb2f8b2a73554b858f01a7d66bdc41ee56157009c2edfca8f84e78bf56a1c059",
+    "body_len": 113
+   },
+   {
+    "to": "ingress",
+    "key": "POST /v1/dispatch",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ]
+    ],
+    "body": "{\"repo\": \"no-slash\", \"ref\": \"main\"}",
+    "body_sha256": "97c45ea583c54c51c93417413c7d30a14e92895779138a16b622ae665854a7ee",
+    "body_len": 35
+   },
+   {
+    "to": "ingress",
+    "key": "POST /v1/dispatch",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ]
+    ],
+    "body": "{\"repo\": \"ohpcd-demo/hello\", \"ref\": \"main\", \"workflow\": \"nope.yml\"}",
+    "body_sha256": "119a2f944e627bdab3c400e54341f1103bfd4ab8d0d2b6abfa0569c2fc1cf836",
+    "body_len": 67
+   },
+   {
+    "to": "ingress",
+    "key": "GET /v1/runs?limit=500",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer unit-token-0"
+     ]
+    ],
+    "body": null,
+    "body_sha256": null,
+    "body_len": null
+   }
+  ],
+  "comments": "{\"op\": \"post\", \"id\": 101, \"repo\": \"ohpcd-demo/hello\", \"number\": 424242, \"body\": \"<!-- CI-BOT:pr-424242-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -->\\n🚫 **ohpcd-demo/hello** · PR #424242 · run #11\\n\\n| 工作流 | 状态 | 耗时 |\\n|---|---|---|\\n| `.github/workflows/ci.yml` #11 | ❌ 已取消 | 3s |\\n<!-- LVL:2 -->\"}\n{\"op\": \"post\", \"id\": 102, \"repo\": \"ohpcd-demo/hello\", \"number\": 424242, \"body\": \"<!-- CI-BOT:pr-424242-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb -->\\n⏳ **ohpcd-demo/hello** · PR #424242 · run #15\\n\\n| 工作流 | 状态 | 耗时 |\\n|---|---|---|\\n| `.github/workflows/ci.yml` #15 | ⏳ 进行中 | 1s |\\n<!-- LVL:1 -->\"}\n{\"op\": \"patch\", \"id\": 102, \"repo\": \"ohpcd-demo/hello\", \"number\": 424242, \"body\": \"<!-- CI-BOT:pr-424242-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb -->\\n✅ **ohpcd-demo/hello** · PR #424242 · run #15\\n\\n| 工作流 | 状态 | 耗时 |\\n|---|---|---|\\n| `.github/workflows/ci.yml` #15 | ✅ 成功 | 4s |\\n<!-- LVL:2 -->\"}\n{\"op\": \"post\", \"id\": 103, \"repo\": \"ohpcd-demo/hello\", \"number\": 424243, \"body\": \"<!-- CI-BOT:pr-424243-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb -->\\n<!-- LVL:1 -->\"}\n{\"op\": \"post\", \"id\": 90, \"repo\": \"ohpcd-demo/hello\", \"number\": 1, \"body\": \"<!-- LVL:2 -->\"}\n  \n{\"op\": \"patch\", \"id\": 101, \"repo\": \"ohpcd-demo/hello\", \"number\": 424242, \"body\": \"<!-- CI-BOT:pr-424242-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -->\\n🚫 **ohpcd-demo/hello** · PR #424242 · run #11\\n\\n| 工作流 | 状态 | 耗时 |\\n|---|---|---|\\n| `.github/workflows/ci.yml` #11 | ❌ 已取消 | 3s |\\n<!-- LVL:2 -->\"}\n",
+  "timeout": 0.5
+ },
+ "main_missing_key": {
+  "env_text": "OHPCD_WEBHOOK_CONTROL_TOKEN=tok\n",
+  "stdout": "",
+  "stderr": "/tmp/<TMP>/engine-env.txt 里缺 webhook 密钥或控制面令牌（只报名字，不报值）\n",
+  "exit": 2
+ },
+ "main_no_secret_value": {
+  "env_text": "OHPCD_WEBHOOK_WEBHOOK_SECRET=\nOHPCD_WEBHOOK_CONTROL_TOKEN=tok\n",
+  "stdout": "",
+  "stderr": "/tmp/<TMP>/engine-env.txt 里缺 webhook 密钥或控制面令牌（只报名字，不报值）\n",
+  "exit": 2
+ },
+ "main_unreadable": {
+  "env_text": null,
+  "stdout": "",
+  "stderr": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/<TMP>/engine-env.txt'\n",
+  "exit": 1
+ },
+ "main_bad_timeout": {
+  "env_text": "OHPCD_WEBHOOK_WEBHOOK_SECRET=s\nOHPCD_WEBHOOK_CONTROL_TOKEN=tok\n",
+  "stdout": "",
+  "stderr": "usage: gen_samples.py [-h] [--env ENV] [--url URL] [--timeout TIMEOUT]\ngen_samples.py: error: argument --timeout: invalid float value: 'x'\n",
+  "exit": 2
+ }
+}

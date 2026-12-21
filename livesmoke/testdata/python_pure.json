@@ -1,0 +1,1143 @@
+{
+ "make_event": {
+  "push": {
+   "delivery": "sim-golden-push",
+   "event": {
+    "delivery_id": "sim-golden-push",
+    "name": "push",
+    "ref": "refs/heads/main",
+    "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "actor": "octocat",
+    "write_access": true,
+    "display_title": "simulate_run: push"
+   },
+   "wire_body": "{\"repo\":{\"provider\":\"atomgit\",\"full_name\":\"ohpcd/smoke\"},\"event\":{\"delivery_id\":\"sim-golden-push\",\"name\":\"push\",\"ref\":\"refs/heads/main\",\"head_sha\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"actor\":\"octocat\",\"write_access\":true,\"display_title\":\"simulate_run: push\"},\"workflow\":{\"path\":\".github/workflows/ci.yml\",\"content\":\"on: push\\njobs:\\n  build:\\n    runs-on: ubuntu-latest\\n    steps:\\n      - run: echo \\\"a<b>&c\\\" && echo '\\\"中文\\\"'\\n\"}}"
+  },
+  "pr": {
+   "delivery": "sim-golden-pr",
+   "event": {
+    "delivery_id": "sim-golden-pr",
+    "name": "pull_request",
+    "action": "opened",
+    "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "head_ref": "feat/simulate",
+    "base_ref": "main",
+    "pull_number": 1,
+    "actor": "newbie",
+    "write_access": false,
+    "display_title": "simulate_run: pull_request"
+   },
+   "wire_body": "{\"repo\":{\"provider\":\"atomgit\",\"full_name\":\"ohpcd/smoke\"},\"event\":{\"delivery_id\":\"sim-golden-pr\",\"name\":\"pull_request\",\"action\":\"opened\",\"head_sha\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"head_ref\":\"feat/simulate\",\"base_ref\":\"main\",\"pull_number\":1,\"actor\":\"newbie\",\"write_access\":false,\"display_title\":\"simulate_run: pull_request\"},\"workflow\":{\"path\":\".github/workflows/ci.yml\",\"content\":\"on: push\\njobs:\\n  build:\\n    runs-on: ubuntu-latest\\n    steps:\\n      - run: echo \\\"a<b>&c\\\" && echo '\\\"中文\\\"'\\n\"}}"
+  },
+  "dispatch": {
+   "delivery": "sim-golden-dispatch",
+   "event": {
+    "delivery_id": "sim-golden-dispatch",
+    "name": "workflow_dispatch",
+    "ref": "refs/heads/main",
+    "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "actor": "octocat",
+    "write_access": true,
+    "display_title": "simulate_run: workflow_dispatch"
+   },
+   "wire_body": "{\"repo\":{\"provider\":\"atomgit\",\"full_name\":\"ohpcd/smoke\"},\"event\":{\"delivery_id\":\"sim-golden-dispatch\",\"name\":\"workflow_dispatch\",\"ref\":\"refs/heads/main\",\"head_sha\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"actor\":\"octocat\",\"write_access\":true,\"display_title\":\"simulate_run: workflow_dispatch\"},\"workflow\":{\"path\":\".github/workflows/ci.yml\",\"content\":\"on: push\\njobs:\\n  build:\\n    runs-on: ubuntu-latest\\n    steps:\\n      - run: echo \\\"a<b>&c\\\" && echo '\\\"中文\\\"'\\n\"}}"
+  },
+  "invalid": {
+   "error": "--event 只认 push / pr / dispatch，得到 'bug'"
+  }
+ },
+ "service_token": [
+  {
+   "raw": "ci:unit-token-0",
+   "result": [
+    "ci",
+    "unit-token-0"
+   ]
+  },
+  {
+   "raw": " ci:unit-token-0 ,other:x",
+   "result": [
+    "ci",
+    "unit-token-0"
+   ]
+  },
+  {
+   "raw": "ci:",
+   "error": "OHPCD_CONTROL_SERVICE_TOKENS 里没有可用的服务令牌（name:token）"
+  },
+  {
+   "raw": "nocolon",
+   "error": "OHPCD_CONTROL_SERVICE_TOKENS 里没有可用的服务令牌（name:token）"
+  },
+  {
+   "raw": "",
+   "error": "OHPCD_CONTROL_SERVICE_TOKENS 里没有可用的服务令牌（name:token）"
+  },
+  {
+   "raw": "  ",
+   "error": "OHPCD_CONTROL_SERVICE_TOKENS 里没有可用的服务令牌（name:token）"
+  },
+  {
+   "raw": ",a:b",
+   "error": "OHPCD_CONTROL_SERVICE_TOKENS 里没有可用的服务令牌（name:token）"
+  },
+  {
+   "raw": ":tok",
+   "result": [
+    "",
+    "tok"
+   ]
+  },
+  {
+   "raw": "ci:tok:",
+   "result": [
+    "ci",
+    "tok:"
+   ]
+  },
+  {
+   "raw": "名字:令牌",
+   "result": [
+    "名字",
+    "令牌"
+   ]
+  }
+ ],
+ "unwrap": [
+  {
+   "status": 200,
+   "body": {
+    "ok": true,
+    "data": {
+     "a": 1
+    }
+   },
+   "result": {
+    "a": 1
+   }
+  },
+  {
+   "status": 200,
+   "body": {
+    "ok": false,
+    "error": {
+     "code": "x",
+     "message": "不对"
+    }
+   },
+   "error": "建 run：HTTP 200 {\"code\": \"x\", \"message\": \"不对\"}"
+  },
+  {
+   "status": 409,
+   "body": {
+    "ok": false,
+    "error": {
+     "code": "dup",
+     "message": "长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长"
+    }
+   },
+   "error": "建 run：HTTP 409 {\"code\": \"dup\", \"message\": \"长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长"
+  },
+  {
+   "status": 200,
+   "body": {
+    "ok": true
+   },
+   "result": null
+  },
+  {
+   "status": 500,
+   "body": {
+    "ok": false
+   },
+   "error": "建 run：HTTP 500 null"
+  },
+  {
+   "status": 200,
+   "body": {
+    "ok": 0
+   },
+   "error": "建 run：HTTP 200 null"
+  },
+  {
+   "status": 200,
+   "body": {
+    "ok": "yes"
+   },
+   "result": null
+  },
+  {
+   "status": 200,
+   "body": [
+    1,
+    2
+   ],
+   "exception": "AttributeError: 'list' object has no attribute 'get'"
+  },
+  {
+   "status": 200,
+   "body": "text",
+   "exception": "AttributeError: 'str' object has no attribute 'get'"
+  },
+  {
+   "status": 200,
+   "body": null,
+   "error": "建 run：HTTP 200，响应不是 JSON："
+  },
+  {
+   "status": 403,
+   "body": {
+    "error": "forbidden"
+   },
+   "error": "建 run：HTTP 403 \"forbidden\""
+  },
+  {
+   "status": 200,
+   "body": {
+    "ok": true,
+    "data": [
+     1,
+     {
+      "x": null
+     }
+    ]
+   },
+   "result": [
+    1,
+    {
+     "x": null
+    }
+   ]
+  },
+  {
+   "status": 200,
+   "text": "oops",
+   "error": "建 run：HTTP 200，响应不是 JSON：oops"
+  },
+  {
+   "status": 502,
+   "text": "<html>bad gateway</html>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "error": "建 run：HTTP 502，响应不是 JSON：<html>bad gateway</html>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "status": 200,
+   "text": "",
+   "error": "建 run：HTTP 200，响应不是 JSON："
+  }
+ ],
+ "summarize": {
+  "run": {
+   "run_id": "r-1",
+   "run_number": 7,
+   "status": "completed",
+   "conclusion": "failure",
+   "error": "步骤失败 <x> & \"y\"",
+   "jobs": [
+    {
+     "key": "build",
+     "name": "build",
+     "needs": [],
+     "status": "completed",
+     "conclusion": "failure",
+     "error": null,
+     "started_at": "2026-12-12T10:00:00Z",
+     "completed_at": "2026-12-12T10:00:01Z",
+     "task_id": "t-1",
+     "attempt": 1,
+     "result": {
+      "steps": [
+       {
+        "number": 1,
+        "name": "say",
+        "conclusion": "failure",
+        "exit_code": 3,
+        "stdout_tail": "a\n",
+        "stdout": "xxxxxxxxxx",
+        "started_at": null
+       }
+      ],
+      "error": null,
+      "summary": "摘要"
+     }
+    },
+    {
+     "key": "test",
+     "name": null,
+     "needs": [
+      "build"
+     ],
+     "status": "skipped",
+     "conclusion": "skipped",
+     "task_id": null
+    }
+   ],
+   "extra": 1
+  },
+  "summary": {
+   "run_id": "r-1",
+   "run_number": 7,
+   "status": "completed",
+   "conclusion": "failure",
+   "error": "步骤失败 <x> & \"y\"",
+   "jobs": [
+    {
+     "key": "build",
+     "name": "build",
+     "needs": [],
+     "status": "completed",
+     "conclusion": "failure",
+     "error": null,
+     "started_at": "2026-12-12T10:00:00Z",
+     "completed_at": "2026-12-12T10:00:01Z",
+     "result": {
+      "steps": [
+       {
+        "number": 1,
+        "name": "say",
+        "conclusion": "failure",
+        "exit_code": 3,
+        "stdout_tail": "a\n",
+        "stdout": "xxxxxxxxxx",
+        "started_at": null
+       }
+      ],
+      "error": null,
+      "summary": "摘要"
+     }
+    },
+    {
+     "key": "test",
+     "name": null,
+     "needs": [
+      "build"
+     ],
+     "status": "skipped",
+     "conclusion": "skipped",
+     "error": null,
+     "started_at": null,
+     "completed_at": null,
+     "result": null
+    }
+   ]
+  },
+  "indent2": "{\n  \"delivery_id\": \"sim-golden-push\",\n  \"event\": \"push\",\n  \"service_token\": \"ci\",\n  \"created\": true,\n  \"reason\": null,\n  \"replay\": false,\n  \"summary\": {\n    \"run_id\": \"r-1\",\n    \"run_number\": 7,\n    \"status\": \"completed\",\n    \"conclusion\": \"failure\",\n    \"error\": \"步骤失败 <x> & \\\"y\\\"\",\n    \"jobs\": [\n      {\n        \"key\": \"build\",\n        \"name\": \"build\",\n        \"needs\": [],\n        \"status\": \"completed\",\n        \"conclusion\": \"failure\",\n        \"error\": null,\n        \"started_at\": \"2026-12-12T10:00:00Z\",\n        \"completed_at\": \"2026-12-12T10:00:01Z\",\n        \"result\": {\n          \"steps\": [\n            {\n              \"number\": 1,\n              \"name\": \"say\",\n              \"conclusion\": \"failure\",\n              \"exit_code\": 3,\n              \"stdout_tail\": \"a\\n\",\n              \"stdout\": \"xxxxxxxxxx\",\n              \"started_at\": null\n            }\n          ],\n          \"error\": null,\n          \"summary\": \"摘要\"\n        }\n      },\n      {\n        \"key\": \"test\",\n        \"name\": null,\n        \"needs\": [\n          \"build\"\n        ],\n        \"status\": \"skipped\",\n        \"conclusion\": \"skipped\",\n        \"error\": null,\n        \"started_at\": null,\n        \"completed_at\": null,\n        \"result\": null\n      }\n    ]\n  },\n  \"elapsed_sec\": 1.0\n}",
+  "report_indent1": "{\n \"summary\": {\n  \"run_id\": \"r-1\",\n  \"run_number\": 7,\n  \"status\": \"completed\",\n  \"conclusion\": \"failure\",\n  \"error\": \"步骤失败 <x> & \\\"y\\\"\",\n  \"jobs\": [\n   {\n    \"key\": \"build\",\n    \"name\": \"build\",\n    \"needs\": [],\n    \"status\": \"completed\",\n    \"conclusion\": \"failure\",\n    \"error\": null,\n    \"started_at\": \"2026-12-12T10:00:00Z\",\n    \"completed_at\": \"2026-12-12T10:00:01Z\",\n    \"result\": {\n     \"steps\": [\n      {\n       \"number\": 1,\n       \"name\": \"say\",\n       \"conclusion\": \"failure\",\n       \"exit_code\": 3,\n       \"stdout_tail\": \"a\\n\",\n       \"stdout\": \"xxxxxxxxxx\",\n       \"started_at\": null\n      }\n     ],\n     \"error\": null,\n     \"summary\": \"摘要\"\n    }\n   },\n   {\n    \"key\": \"test\",\n    \"name\": null,\n    \"needs\": [\n     \"build\"\n    ],\n    \"status\": \"skipped\",\n    \"conclusion\": \"skipped\",\n    \"error\": null,\n    \"started_at\": null,\n    \"completed_at\": null,\n    \"result\": null\n   }\n  ]\n },\n \"wait_sec\": 0.5,\n \"reasons\": [\n  \"a\",\n  null\n ],\n \"most_dispatched\": 3,\n \"admit_sec\": 1.5,\n \"空\": {},\n \"空表\": []\n}",
+  "no_jobs": {
+   "run_id": "r-2",
+   "run_number": null,
+   "status": null,
+   "conclusion": null,
+   "error": null,
+   "jobs": []
+  },
+  "bad": [
+   {
+    "run": {
+     "jobs": [
+      "x"
+     ]
+    },
+    "exception": "AttributeError: 'str' object has no attribute 'get'"
+   },
+   {
+    "run": {
+     "jobs": 3
+    },
+    "exception": "TypeError: 'int' object is not iterable"
+   },
+   {
+    "run": [
+     "not-a-dict"
+    ],
+    "exception": "AttributeError: 'list' object has no attribute 'get'"
+   },
+   {
+    "run": null,
+    "exception": "AttributeError: 'NoneType' object has no attribute 'get'"
+   },
+   {
+    "run": {
+     "jobs": [
+      {
+       "key": 1
+      }
+     ]
+    },
+    "result": {
+     "run_id": null,
+     "run_number": null,
+     "status": null,
+     "conclusion": null,
+     "error": null,
+     "jobs": [
+      {
+       "key": 1,
+       "name": null,
+       "needs": null,
+       "status": null,
+       "conclusion": null,
+       "error": null,
+       "started_at": null,
+       "completed_at": null,
+       "result": null
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "event_header_for": {
+  "push": "Push Hook",
+  "tag_push": "Tag Push Hook",
+  "merge_request_open": "Merge Request Hook",
+  "merge_request_update": "Merge Request Hook",
+  "note_rebuild": "Note Hook",
+  "merge_request": "Merge Request Hook",
+  "note": "Note Hook",
+  "tag_pushx": {
+   "error": "推不出 'tag_pushx' 对应的 X-GitCode-Event，请用 --event 指定"
+  },
+  "pushy": {
+   "error": "推不出 'pushy' 对应的 X-GitCode-Event，请用 --event 指定"
+  },
+  "Note_Hook": {
+   "error": "推不出 'Note_Hook' 对应的 X-GitCode-Event，请用 --event 指定"
+  },
+  "": {
+   "error": "推不出 '' 对应的 X-GitCode-Event，请用 --event 指定"
+  }
+ },
+ "signature": [
+  {
+   "secret": "test-secret",
+   "raw_hex": "",
+   "sig": "sha256=a41bc6d81d6413576ae0994995e0ad89a416ec97389515c3604f47722122eeeb"
+  },
+  {
+   "secret": "test-secret",
+   "raw_hex": "7b2261223a20317d",
+   "sig": "sha256=7e354a82c56c936d725d385baf43b02e8250f85120b934092d24daeebf073c56"
+  },
+  {
+   "secret": "test-secret",
+   "raw_hex": "e8af84e8aeba",
+   "sig": "sha256=17ca5191cec133acedab3ffa63f67ac7513f8413970c3c27516ad383880afc83"
+  },
+  {
+   "secret": "密钥",
+   "raw_hex": "7b7d",
+   "sig": "sha256=4bf8e2579f5ca43ef3c6e8ec102f3d24ae6e3724b1a8ed417da6a95ccf07cb62"
+  },
+  {
+   "secret": "test-secret",
+   "raw_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff",
+   "sig": "sha256=f36532f1c2a657ace4fd1da9a54d4c775669ec2e41b5e23085fdee4b02425a9a"
+  }
+ ],
+ "build_request": [
+  {
+   "fixture": "push",
+   "variant": "plain",
+   "requests": [
+    {
+     "token_header": false,
+     "headers": [
+      [
+       "Content-Type",
+       "application/json"
+      ],
+      [
+       "X-GitCode-Event",
+       "Push Hook"
+      ],
+      [
+       "X-GitCode-Delivery",
+       "d-fixed"
+      ],
+      [
+       "X-GitCode-Signature-256",
+       "sha256=563473cc53c831ac86cc6798334247d85c2ba8f25b2648103a8d266d13cbc228"
+      ]
+     ],
+     "raw": "{\"object_kind\": \"push\", \"event_name\": \"push\", \"before\": \"6b8b3f0a1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f\", \"after\": \"a1b2c3d4e5f60718293a4b5c6d7e8f9012345678\", \"ref\": \"refs/heads/main\", \"checkout_sha\": \"a1b2c3d4e5f60718293a4b5c6d7e8f9012345678\", \"message\": \"feat: say hello\", \"user_id\": 12, \"user_name\": \"张三\", \"user_username\": \"zhangsan\", \"user_email\": \"zhangsan@example.com\", \"project\": {\"id\": 301, \"name\": \"hello\", \"path\": \"hello\", \"path_with_namespace\": \"ohpcd-demo/hello\", \"web_url\": \"https://atomgit.com/ohpcd-demo/hello\", \"default_branch\": \"main\"}, \"repository\": {\"name\": \"hello\", \"full_name\": \"ohpcd-demo/hello\", \"url\": \"https://atomgit.com/ohpcd-demo/hello.git\", \"git_http_url\": \"https://atomgit.com/ohpcd-demo/hello.git\"}, \"commits\": [{\"id\": \"a1b2c3d4e5f60718293a4b5c6d7e8f9012345678\", \"message\": \"feat: say hello\", \"title\": \"feat: say hello\", \"timestamp\": \"2026-12-03T10:00:00+08:00\", \"url\": \"https://atomgit.com/ohpcd-demo/hello/commit/a1b2c3d4e5f60718293a4b5c6d7e8f9012345678\", \"author\": {\"name\": \"张三\", \"email\": \"zhangsan@example.com\"}, \"added\": [\"src/main.c\"], \"modified\": [\"README.md\"], \"removed\": []}], \"total_commits_count\": 1}"
+    },
+    {
+     "token_header": true,
+     "headers": [
+      [
+       "Content-Type",
+       "application/json"
+      ],
+      [
+       "X-GitCode-Event",
+       "Push Hook"
+      ],
+      [
+       "X-GitCode-Delivery",
+       "d-fixed"
+      ],
+      [
+       "X-GitCode-Token",
+       "test-secret"
+      ]
+     ],
+     "raw": "{\"object_kind\": \"push\", \"event_name\": \"push\", \"before\": \"6b8b3f0a1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f\", \"after\": \"a1b2c3d4e5f60718293a4b5c6d7e8f9012345678\", \"ref\": \"refs/heads/main\", \"checkout_sha\": \"a1b2c3d4e5f60718293a4b5c6d7e8f9012345678\", \"message\": \"feat: say hello\", \"user_id\": 12, \"user_name\": \"张三\", \"user_username\": \"zhangsan\", \"user_email\": \"zhangsan@example.com\", \"project\": {\"id\": 301, \"name\": \"hello\", \"path\": \"hello\", \"path_with_namespace\": \"ohpcd-demo/hello\", \"web_url\": \"https://atomgit.com/ohpcd-demo/hello\", \"default_branch\": \"main\"}, \"repository\": {\"name\": \"hello\", \"full_name\": \"ohpcd-demo/hello\", \"url\": \"https://atomgit.com/ohpcd-demo/hello.git\", \"git_http_url\": \"https://atomgit.com/ohpcd-demo/hello.git\"}, \"commits\": [{\"id\": \"a1b2c3d4e5f60718293a4b5c6d7e8f9012345678\", \"message\": \"feat: say hello\", \"title\": \"feat: say hello\", \"timestamp\": \"2026-12-03T10:00:00+08:00\", \"url\": \"https://atomgit.com/ohpcd-demo/hello/commit/a1b2c3d4e5f60718293a4b5c6d7e8f9012345678\", \"author\": {\"name\": \"张三\", \"email\": \"zhangsan@example.com\"}, \"added\": [\"src/main.c\"], \"modified\": [\"README.md\"], \"removed\": []}], \"total_commits_count\": 1}"
+    }
+   ]
+  },
+  {
+   "fixture": "tag_push",
+   "variant": "plain",
+   "requests": [
+    {
+     "token_header": false,
+     "headers": [
+      [
+       "Content-Type",
+       "application/json"
+      ],
+      [
+       "X-GitCode-Event",
+       "Tag Push Hook"
+      ],
+      [
+       "X-GitCode-Delivery",
+       "d-fixed"
+      ],
+      [
+       "X-GitCode-Signature-256",
+       "sha256=a3897f1d3044fc4d17cd69d608d9b53642925c5b38e57eaf39804b62cb9c385c"
+      ]
+     ],
+     "raw": "{\"object_kind\": \"push\", \"event_name\": \"push\", \"before\": \"0000000000000000000000000000000000000000\", \"after\": \"d4e5f60718293a4b5c6d7e8f901234567890ab\", \"ref\": \"refs/tags/v1.0.0\", \"checkout_sha\": \"d4e5f60718293a4b5c6d7e8f901234567890ab\", \"message\": \"v1.0.0\", \"user_id\": 12, \"user_name\": \"张三\", \"user_username\": \"zhangsan\", \"user_email\": \"zhangsan@example.com\", \"project\": {\"id\": 301, \"name\": \"hello\", \"path_with_namespace\": \"ohpcd-demo/hello\", \"web_url\": \"https://atomgit.com/ohpcd-demo/hello\", \"default_branch\": \"main\"}, \"repository\": {\"name\": \"hello\", \"full_name\": \"ohpcd-demo/hello\", \"url\": \"https://atomgit.com/ohpcd-demo/hello.git\", \"git_http_url\": \"https://atomgit.com/ohpcd-demo/hello.git\"}, \"commits\": [], \"total_commits_count\": 0}"
+    },
+    {
+     "token_header": true,
+     "headers": [
+      [
+       "Content-Type",
+       "application/json"
+      ],
+      [
+       "X-GitCode-Event",
+       "Tag Push Hook"
+      ],
+      [
+       "X-GitCode-Delivery",
+       "d-fixed"
+      ],
+      [
+       "X-GitCode-Token",
+       "test-secret"
+      ]
+     ],
+     "raw": "{\"object_kind\": \"push\", \"event_name\": \"push\", \"before\": \"0000000000000000000000000000000000000000\", \"after\": \"d4e5f60718293a4b5c6d7e8f901234567890ab\", \"ref\": \"refs/tags/v1.0.0\", \"checkout_sha\": \"d4e5f60718293a4b5c6d7e8f901234567890ab\", \"message\": \"v1.0.0\", \"user_id\": 12, \"user_name\": \"张三\", \"user_username\": \"zhangsan\", \"user_email\": \"zhangsan@example.com\", \"project\": {\"id\": 301, \"name\": \"hello\", \"path_with_namespace\": \"ohpcd-demo/hello\", \"web_url\": \"https://atomgit.com/ohpcd-demo/hello\", \"default_branch\": \"main\"}, \"repository\": {\"name\": \"hello\", \"full_name\": \"ohpcd-demo/hello\", \"url\": \"https://atomgit.com/ohpcd-demo/hello.git\", \"git_http_url\": \"https://atomgit.com/ohpcd-demo/hello.git\"}, \"commits\": [], \"total_commits_count\": 0}"
+    }
+   ]
+  },
+  {
+   "fixture": "merge_request_open",
+   "variant": "plain",
+   "requests": [
+    {
+     "token_header": false,
+     "headers": [
+      [
+       "Content-Type",
+       "application/json"
+      ],
+      [
+       "X-GitCode-Event",
+       "Merge Request Hook"
+      ],
+      [
+       "X-GitCode-Delivery",
+       "d-fixed"
+      ],
+      [
+       "X-GitCode-Signature-256",
+       "sha256=d5cede313b2594049c470ffb0c53ab3bdbb1e5686ea57b3da69921c34c34c543"
+      ]
+     ],
+     "raw": "{\"object_kind\": \"merge_request\", \"event_type\": \"merge_request\", \"user\": {\"id\": 12, \"name\": \"张三\", \"username\": \"zhangsan\", \"email\": \"zhangsan@example.com\"}, \"project\": {\"id\": 301, \"name\": \"hello\", \"path_with_namespace\": \"ohpcd-demo/hello\", \"web_url\": \"https://atomgit.com/ohpcd-demo/hello\"}, \"repository\": {\"name\": \"hello\", \"full_name\": \"ohpcd-demo/hello\"}, \"object_attributes\": {\"id\": 5027, \"iid\": 27, \"target_id\": 301, \"source_id\": 301, \"source_project_id\": 301, \"target_project_id\": 301, \"title\": \"feat: say hello\", \"description\": \"Adds hello.\", \"state\": \"opened\", \"action\": \"open\", \"source_branch\": \"feat/hello\", \"target_branch\": \"main\", \"last_commit\": {\"id\": \"b2c3d4e5f60718293a4b5c6d7e8f90123456789\", \"message\": \"feat: say hello\"}, \"target_branch_commit\": {\"id\": \"6b8b3f0a1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f\"}, \"url\": \"https://atomgit.com/ohpcd-demo/hello/merge_requests/27\", \"source\": {\"id\": 301, \"name\": \"hello\", \"path_with_namespace\": \"ohpcd-demo/hello\"}, \"target\": {\"id\": 301, \"name\": \"hello\", \"path_with_namespace\": \"ohpcd-demo/hello\"}, \"author\": {\"id\": 12, \"name\": \"张三\", \"username\": \"zhangsan\", \"email\": \"zhangsan@example.com\"}, \"work_in_progress\": false, \"draft\": false, \"merge_status\": \"can_be_merged\", \"created_at\": \"2026-12-03T10:10:00+08:00\", \"updated_at\": \"2026-12-03T10:10:00+08:00\"}, \"git_branch\": \"feat/hello\", \"git_commit_no\": \"b2c3d4e5f60718293a4b5c6d7e8f90123456789\", \"uuid\": \"0f1e2d3c-4b5a-4968-8777-66554433aabb\"}"
+    },
+    {
+     "token_header": true,
+     "headers": [
+      [
+       "Content-Type",
+       "application/json"
+      ],
+      [
+       "X-GitCode-Event",
+       "Merge Request Hook"
+      ],
+      [
+       "X-GitCode-Delivery",
+       "d-fixed"
+      ],
+      [
+       "X-GitCode-Token",
+       "test-secret"
+      ]
+     ],
+     "raw": "{\"object_kind\": \"merge_request\", \"event_type\": \"merge_request\", \"user\": {\"id\": 12, \"name\": \"张三\", \"username\": \"zhangsan\", \"email\": \"zhangsan@example.com\"}, \"project\": {\"id\": 301, \"name\": \"hello\", \"path_with_namespace\": \"ohpcd-demo/hello\", \"web_url\": \"https://atomgit.com/ohpcd-demo/hello\"}, \"repository\": {\"name\": \"hello\", \"full_name\": \"ohpcd-demo/hello\"}, \"object_attributes\": {\"id\": 5027, \"iid\": 27, \"target_id\": 301, \"source_id\": 301, \"source_project_id\": 301, \"target_project_id\": 301, \"title\": \"feat: say hello\", \"description\": \"Adds hello.\", \"state\": \"opened\", \"action\": \"open\", \"source_branch\": \"feat/hello\", \"target_branch\": \"main\", \"last_commit\": {\"id\": \"b2c3d4e5f60718293a4b5c6d7e8f90123456789\", \"message\": \"feat: say hello\"}, \"target_branch_commit\": {\"id\": \"6b8b3f0a1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f\"}, \"url\": \"https://atomgit.com/ohpcd-demo/hello/merge_requests/27\", \"source\": {\"id\": 301, \"name\": \"hello\", \"path_with_namespace\": \"ohpcd-demo/hello\"}, \"target\": {\"id\": 301, \"name\": \"hello\", \"path_with_namespace\": \"ohpcd-demo/hello\"}, \"author\": {\"id\": 12, \"name\": \"张三\", \"username\": \"zhangsan\", \"email\": \"zhangsan@example.com\"}, \"work_in_progress\": false, \"draft\": false, \"merge_status\": \"can_be_merged\", \"created_at\": \"2026-12-03T10:10:00+08:00\", \"updated_at\": \"2026-12-03T10:10:00+08:00\"}, \"git_branch\": \"feat/hello\", \"git_commit_no\": \"b2c3d4e5f60718293a4b5c6d7e8f90123456789\", \"uuid\": \"0f1e2d3c-4b5a-4968-8777-66554433aabb\"}"
+    }
+   ]
+  },
+  {
+   "fixture": "merge_request_open",
+   "variant": "with_pr",
+   "requests": [
+    {
+     "token_header": false,
+     "headers": [
+      [
+       "Content-Type",
+       "application/json"
+      ],
+      [
+       "X-GitCode-Event",
+       "Merge Request Hook"
+      ],
+      [
+       "X-GitCode-Delivery",
+       "d-fixed"
+      ],
+      [
+       "X-GitCode-Signature-256",
+       "sha256=96e353b345aa9d4e9c6d0a2c0e699e9dd7a7adc086a530b52cb4f6a1e18577a1"
+      ]
+     ],
+     "raw": "{\"object_kind\": \"merge_request\", \"event_type\": \"merge_request\", \"user\": {\"id\": 12, \"name\": \"张三\", \"username\": \"zhangsan\", \"email\": \"zhangsan@example.com\"}, \"project\": {\"id\": 301, \"name\": \"hello\", \"path_with_namespace\": \"ohpcd-demo/hello\", \"web_url\": \"https://atomgit.com/ohpcd-demo/hello\"}, \"repository\": {\"name\": \"hello\", \"full_name\": \"ohpcd-demo/hello\"}, \"object_attributes\": {\"id\": 5027, \"iid\": 424242, \"target_id\": 301, \"source_id\": 301, \"source_project_id\": 301, \"target_project_id\": 301, \"title\": \"feat: say hello\", \"description\": \"Adds hello.\", \"state\": \"opened\", \"action\": \"open\", \"source_branch\": \"feat/hello\", \"target_branch\": \"main\", \"last_commit\": {\"id\": \"b2c3d4e5f60718293a4b5c6d7e8f90123456789\", \"message\": \"feat: say hello\"}, \"target_branch_commit\": {\"id\": \"6b8b3f0a1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f\"}, \"url\": \"https://atomgit.com/ohpcd-demo/hello/merge_requests/27\", \"source\": {\"id\": 301, \"name\": \"hello\", \"path_with_namespace\": \"ohpcd-demo/hello\"}, \"target\": {\"id\": 301, \"name\": \"hello\", \"path_with_namespace\": \"ohpcd-demo/hello\"}, \"author\": {\"id\": 12, \"name\": \"张三\", \"username\": \"zhangsan\", \"email\": \"zhangsan@example.com\"}, \"work_in_progress\": false, \"draft\": false, \"merge_status\": \"can_be_merged\", \"created_at\": \"2026-12-03T10:10:00+08:00\", \"updated_at\": \"2026-12-03T10:10:00+08:00\"}, \"git_branch\": \"feat/hello\", \"git_commit_no\": \"b2c3d4e5f60718293a4b5c6d7e8f90123456789\", \"uuid\": \"0f1e2d3c-4b5a-4968-8777-66554433aabb\"}"
+    },
+    {
+     "token_header": true,
+     "headers": [
+      [
+       "Content-Type",
+       "application/json"
+      ],
+      [
+       "X-GitCode-Event",
+       "Merge Request Hook"
+      ],
+      [
+       "X-GitCode-Delivery",
+       "d-fixed"
+      ],
+      [
+       "X-GitCode-Token",
+       "test-secret"
+      ]
+     ],
+     "raw": "{\"object_kind\": \"merge_request\", \"event_type\": \"merge_request\", \"user\": {\"id\": 12, \"name\": \"张三\", \"username\": \"zhangsan\", \"email\": \"zhangsan@example.com\"}, \"project\": {\"id\": 301, \"name\": \"hello\", \"path_with_namespace\": \"ohpcd-demo/hello\", \"web_url\": \"https://atomgit.com/ohpcd-demo/hello\"}, \"repository\": {\"name\": \"hello\", \"full_name\": \"ohpcd-demo/hello\"}, \"object_attributes\": {\"id\": 5027, \"iid\": 424242, \"target_id\": 301, \"source_id\": 301, \"source_project_id\": 301, \"target_project_id\": 301, \"title\": \"feat: say hello\", \"description\": \"Adds hello.\", \"state\": \"opened\", \"action\": \"open\", \"source_branch\": \"feat/hello\", \"target_branch\": \"main\", \"last_commit\": {\"id\": \"b2c3d4e5f60718293a4b5c6d7e8f90123456789\", \"message\": \"feat: say hello\"}, \"target_branch_commit\": {\"id\": \"6b8b3f0a1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f\"}, \"url\": \"https://atomgit.com/ohpcd-demo/hello/merge_requests/27\", \"source\": {\"id\": 301, \"name\": \"hello\", \"path_with_namespace\": \"ohpcd-demo/hello\"}, \"target\": {\"id\": 301, \"name\": \"hello\", \"path_with_namespace\": \"ohpcd-demo/hello\"}, \"author\": {\"id\": 12, \"name\": \"张三\", \"username\": \"zhangsan\", \"email\": \"zhangsan@example.com\"}, \"work_in_progress\": false, \"draft\": false, \"merge_status\": \"can_be_merged\", \"created_at\": \"2026-12-03T10:10:00+08:00\", \"updated_at\": \"2026-12-03T10:10:00+08:00\"}, \"git_branch\": \"feat/hello\", \"git_commit_no\": \"b2c3d4e5f60718293a4b5c6d7e8f90123456789\", \"uuid\": \"0f1e2d3c-4b5a-4968-8777-66554433aabb\"}"
+    }
+   ]
+  },
+  {
+   "fixture": "merge_request_update",
+   "variant": "plain",
+   "requests": [
+    {
+     "token_header": false,
+     "headers": [
+      [
+       "Content-Type",
+       "application/json"
+      ],
+      [
+       "X-GitCode-Event",
+       "Merge Request Hook"
+      ],
+      [
+       "X-GitCode-Delivery",
+       "d-fixed"
+      ],
+      [
+       "X-GitCode-Signature-256",
+       "sha256=6001243f55a80cbf2d428be7464ee76a38a6791005a7ba4040edec359206c2f5"
+      ]
+     ],
+     "raw": "{\"object_kind\": \"merge_request\", \"event_type\": \"merge_request\", \"user\": {\"id\": 12, \"name\": \"张三\", \"username\": \"zhangsan\", \"email\": \"zhangsan@example.com\"}, \"project\": {\"id\": 301, \"name\": \"hello\", \"path_with_namespace\": \"ohpcd-demo/hello\", \"web_url\": \"https://atomgit.com/ohpcd-demo/hello\"}, \"repository\": {\"name\": \"hello\", \"full_name\": \"ohpcd-demo/hello\"}, \"object_attributes\": {\"id\": 5027, \"iid\": 27, \"source_project_id\": 301, \"target_project_id\": 301, \"title\": \"feat: say hello\", \"description\": \"Adds hello.\", \"state\": \"opened\", \"action\": \"update\", \"source_branch\": \"feat/hello\", \"target_branch\": \"main\", \"last_commit\": {\"id\": \"c3d4e5f60718293a4b5c6d7e8f901234567890a\", \"message\": \"feat: address review\"}, \"oldrev\": \"b2c3d4e5f60718293a4b5c6d7e8f90123456789\", \"target_branch_commit\": {\"id\": \"6b8b3f0a1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f\"}, \"url\": \"https://atomgit.com/ohpcd-demo/hello/merge_requests/27\", \"source\": {\"id\": 301, \"name\": \"hello\", \"path_with_namespace\": \"ohpcd-demo/hello\"}, \"target\": {\"id\": 301, \"name\": \"hello\", \"path_with_namespace\": \"ohpcd-demo/hello\"}, \"author\": {\"id\": 12, \"name\": \"张三\", \"username\": \"zhangsan\", \"email\": \"zhangsan@example.com\"}, \"merge_status\": \"can_be_merged\", \"created_at\": \"2026-12-03T10:10:00+08:00\", \"updated_at\": \"2026-12-03T10:40:00+08:00\"}, \"git_branch\": \"feat/hello\", \"git_commit_no\": \"c3d4e5f60718293a4b5c6d7e8f901234567890a\", \"uuid\": \"0f1e2d3c-4b5a-4968-8777-66554433abbc\"}"
+    },
+    {
+     "token_header": true,
+     "headers": [
+      [
+       "Content-Type",
+       "application/json"
+      ],
+      [
+       "X-GitCode-Event",
+       "Merge Request Hook"
+      ],
+      [
+       "X-GitCode-Delivery",
+       "d-fixed"
+      ],
+      [
+       "X-GitCode-Token",
+       "test-secret"
+      ]
+     ],
+     "raw": "{\"object_kind\": \"merge_request\", \"event_type\": \"merge_request\", \"user\": {\"id\": 12, \"name\": \"张三\", \"username\": \"zhangsan\", \"email\": \"zhangsan@example.com\"}, \"project\": {\"id\": 301, \"name\": \"hello\", \"path_with_namespace\": \"ohpcd-demo/hello\", \"web_url\": \"https://atomgit.com/ohpcd-demo/hello\"}, \"repository\": {\"name\": \"hello\", \"full_name\": \"ohpcd-demo/hello\"}, \"object_attributes\": {\"id\": 5027, \"iid\": 27, \"source_project_id\": 301, \"target_project_id\": 301, \"title\": \"feat: say hello\", \"description\": \"Adds hello.\", \"state\": \"opened\", \"action\": \"update\", \"source_branch\": \"feat/hello\", \"target_branch\": \"main\", \"last_commit\": {\"id\": \"c3d4e5f60718293a4b5c6d7e8f901234567890a\", \"message\": \"feat: address review\"}, \"oldrev\": \"b2c3d4e5f60718293a4b5c6d7e8f90123456789\", \"target_branch_commit\": {\"id\": \"6b8b3f0a1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f\"}, \"url\": \"https://atomgit.com/ohpcd-demo/hello/merge_requests/27\", \"source\": {\"id\": 301, \"name\": \"hello\", \"path_with_namespace\": \"ohpcd-demo/hello\"}, \"target\": {\"id\": 301, \"name\": \"hello\", \"path_with_namespace\": \"ohpcd-demo/hello\"}, \"author\": {\"id\": 12, \"name\": \"张三\", \"username\": \"zhangsan\", \"email\": \"zhangsan@example.com\"}, \"merge_status\": \"can_be_merged\", \"created_at\": \"2026-12-03T10:10:00+08:00\", \"updated_at\": \"2026-12-03T10:40:00+08:00\"}, \"git_branch\": \"feat/hello\", \"git_commit_no\": \"c3d4e5f60718293a4b5c6d7e8f901234567890a\", \"uuid\": \"0f1e2d3c-4b5a-4968-8777-66554433abbc\"}"
+    }
+   ]
+  },
+  {
+   "fixture": "merge_request_update",
+   "variant": "with_pr",
+   "requests": [
+    {
+     "token_header": false,
+     "headers": [
+      [
+       "Content-Type",
+       "application/json"
+      ],
+      [
+       "X-GitCode-Event",
+       "Merge Request Hook"
+      ],
+      [
+       "X-GitCode-Delivery",
+       "d-fixed"
+      ],
+      [
+       "X-GitCode-Signature-256",
+       "sha256=2d2c7a27cc7ca1de791c2486c46b4583d0c0e1299a2a254137b64f764c05c4f6"
+      ]
+     ],
+     "raw": "{\"object_kind\": \"merge_request\", \"event_type\": \"merge_request\", \"user\": {\"id\": 12, \"name\": \"张三\", \"username\": \"zhangsan\", \"email\": \"zhangsan@example.com\"}, \"project\": {\"id\": 301, \"name\": \"hello\", \"path_with_namespace\": \"ohpcd-demo/hello\", \"web_url\": \"https://atomgit.com/ohpcd-demo/hello\"}, \"repository\": {\"name\": \"hello\", \"full_name\": \"ohpcd-demo/hello\"}, \"object_attributes\": {\"id\": 5027, \"iid\": 424242, \"source_project_id\": 301, \"target_project_id\": 301, \"title\": \"feat: say hello\", \"description\": \"Adds hello.\", \"state\": \"opened\", \"action\": \"update\", \"source_branch\": \"feat/hello\", \"target_branch\": \"main\", \"last_commit\": {\"id\": \"c3d4e5f60718293a4b5c6d7e8f901234567890a\", \"message\": \"feat: address review\"}, \"oldrev\": \"b2c3d4e5f60718293a4b5c6d7e8f90123456789\", \"target_branch_commit\": {\"id\": \"6b8b3f0a1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f\"}, \"url\": \"https://atomgit.com/ohpcd-demo/hello/merge_requests/27\", \"source\": {\"id\": 301, \"name\": \"hello\", \"path_with_namespace\": \"ohpcd-demo/hello\"}, \"target\": {\"id\": 301, \"name\": \"hello\", \"path_with_namespace\": \"ohpcd-demo/hello\"}, \"author\": {\"id\": 12, \"name\": \"张三\", \"username\": \"zhangsan\", \"email\": \"zhangsan@example.com\"}, \"merge_status\": \"can_be_merged\", \"created_at\": \"2026-12-03T10:10:00+08:00\", \"updated_at\": \"2026-12-03T10:40:00+08:00\"}, \"git_branch\": \"feat/hello\", \"git_commit_no\": \"c3d4e5f60718293a4b5c6d7e8f901234567890a\", \"uuid\": \"0f1e2d3c-4b5a-4968-8777-66554433abbc\"}"
+    },
+    {
+     "token_header": true,
+     "headers": [
+      [
+       "Content-Type",
+       "application/json"
+      ],
+      [
+       "X-GitCode-Event",
+       "Merge Request Hook"
+      ],
+      [
+       "X-GitCode-Delivery",
+       "d-fixed"
+      ],
+      [
+       "X-GitCode-Token",
+       "test-secret"
+      ]
+     ],
+     "raw": "{\"object_kind\": \"merge_request\", \"event_type\": \"merge_request\", \"user\": {\"id\": 12, \"name\": \"张三\", \"username\": \"zhangsan\", \"email\": \"zhangsan@example.com\"}, \"project\": {\"id\": 301, \"name\": \"hello\", \"path_with_namespace\": \"ohpcd-demo/hello\", \"web_url\": \"https://atomgit.com/ohpcd-demo/hello\"}, \"repository\": {\"name\": \"hello\", \"full_name\": \"ohpcd-demo/hello\"}, \"object_attributes\": {\"id\": 5027, \"iid\": 424242, \"source_project_id\": 301, \"target_project_id\": 301, \"title\": \"feat: say hello\", \"description\": \"Adds hello.\", \"state\": \"opened\", \"action\": \"update\", \"source_branch\": \"feat/hello\", \"target_branch\": \"main\", \"last_commit\": {\"id\": \"c3d4e5f60718293a4b5c6d7e8f901234567890a\", \"message\": \"feat: address review\"}, \"oldrev\": \"b2c3d4e5f60718293a4b5c6d7e8f90123456789\", \"target_branch_commit\": {\"id\": \"6b8b3f0a1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f\"}, \"url\": \"https://atomgit.com/ohpcd-demo/hello/merge_requests/27\", \"source\": {\"id\": 301, \"name\": \"hello\", \"path_with_namespace\": \"ohpcd-demo/hello\"}, \"target\": {\"id\": 301, \"name\": \"hello\", \"path_with_namespace\": \"ohpcd-demo/hello\"}, \"author\": {\"id\": 12, \"name\": \"张三\", \"username\": \"zhangsan\", \"email\": \"zhangsan@example.com\"}, \"merge_status\": \"can_be_merged\", \"created_at\": \"2026-12-03T10:10:00+08:00\", \"updated_at\": \"2026-12-03T10:40:00+08:00\"}, \"git_branch\": \"feat/hello\", \"git_commit_no\": \"c3d4e5f60718293a4b5c6d7e8f901234567890a\", \"uuid\": \"0f1e2d3c-4b5a-4968-8777-66554433abbc\"}"
+    }
+   ]
+  },
+  {
+   "fixture": "merge_request_update_same_sha",
+   "variant": "plain",
+   "requests": [
+    {
+     "token_header": false,
+     "headers": [
+      [
+       "Content-Type",
+       "application/json"
+      ],
+      [
+       "X-GitCode-Event",
+       "Merge Request Hook"
+      ],
+      [
+       "X-GitCode-Delivery",
+       "d-fixed"
+      ],
+      [
+       "X-GitCode-Signature-256",
+       "sha256=a5c97f8533c8c5a67c2ea613c9136f373b3f503b38f8b4a2e5c964e327e7b654"
+      ]
+     ],
+     "raw": "{\"object_kind\": \"merge_request\", \"event_type\": \"merge_request\", \"user\": {\"id\": 12, \"name\": \"张三\", \"username\": \"zhangsan\", \"email\": \"zhangsan@example.com\"}, \"project\": {\"id\": 301, \"name\": \"hello\", \"path_with_namespace\": \"ohpcd-demo/hello\", \"web_url\": \"https://atomgit.com/ohpcd-demo/hello\"}, \"repository\": {\"name\": \"hello\", \"full_name\": \"ohpcd-demo/hello\"}, \"object_attributes\": {\"id\": 5027, \"iid\": 27, \"source_project_id\": 301, \"target_project_id\": 301, \"title\": \"feat: say hello (renamed)\", \"description\": \"Adds hello.\", \"state\": \"opened\", \"action\": \"update\", \"source_branch\": \"feat/hello\", \"target_branch\": \"main\", \"last_commit\": {\"id\": \"b2c3d4e5f60718293a4b5c6d7e8f90123456789\", \"message\": \"feat: say hello\"}, \"target_branch_commit\": {\"id\": \"6b8b3f0a1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f\"}, \"url\": \"https://atomgit.com/ohpcd-demo/hello/merge_requests/27\", \"source\": {\"id\": 301, \"name\": \"hello\", \"path_with_namespace\": \"ohpcd-demo/hello\"}, \"target\": {\"id\": 301, \"name\": \"hello\", \"path_with_namespace\": \"ohpcd-demo/hello\"}, \"author\": {\"id\": 12, \"name\": \"张三\", \"username\": \"zhangsan\", \"email\": \"zhangsan@example.com\"}, \"merge_status\": \"can_be_merged\", \"created_at\": \"2026-12-03T10:10:00+08:00\", \"updated_at\": \"2026-12-03T10:50:00+08:00\"}, \"git_branch\": \"feat/hello\", \"git_commit_no\": \"b2c3d4e5f60718293a4b5c6d7e8f90123456789\", \"uuid\": \"0f1e2d3c-4b5a-4968-8777-66554433abbd\"}"
+    },
+    {
+     "token_header": true,
+     "headers": [
+      [
+       "Content-Type",
+       "application/json"
+      ],
+      [
+       "X-GitCode-Event",
+       "Merge Request Hook"
+      ],
+      [
+       "X-GitCode-Delivery",
+       "d-fixed"
+      ],
+      [
+       "X-GitCode-Token",
+       "test-secret"
+      ]
+     ],
+     "raw": "{\"object_kind\": \"merge_request\", \"event_type\": \"merge_request\", \"user\": {\"id\": 12, \"name\": \"张三\", \"username\": \"zhangsan\", \"email\": \"zhangsan@example.com\"}, \"project\": {\"id\": 301, \"name\": \"hello\", \"path_with_namespace\": \"ohpcd-demo/hello\", \"web_url\": \"https://atomgit.com/ohpcd-demo/hello\"}, \"repository\": {\"name\": \"hello\", \"full_name\": \"ohpcd-demo/hello\"}, \"object_attributes\": {\"id\": 5027, \"iid\": 27, \"source_project_id\": 301, \"target_project_id\": 301, \"title\": \"feat: say hello (renamed)\", \"description\": \"Adds hello.\", \"state\": \"opened\", \"action\": \"update\", \"source_branch\": \"feat/hello\", \"target_branch\": \"main\", \"last_commit\": {\"id\": \"b2c3d4e5f60718293a4b5c6d7e8f90123456789\", \"message\": \"feat: say hello\"}, \"target_branch_commit\": {\"id\": \"6b8b3f0a1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f\"}, \"url\": \"https://atomgit.com/ohpcd-demo/hello/merge_requests/27\", \"source\": {\"id\": 301, \"name\": \"hello\", \"path_with_namespace\": \"ohpcd-demo/hello\"}, \"target\": {\"id\": 301, \"name\": \"hello\", \"path_with_namespace\": \"ohpcd-demo/hello\"}, \"author\": {\"id\": 12, \"name\": \"张三\", \"username\": \"zhangsan\", \"email\": \"zhangsan@example.com\"}, \"merge_status\": \"can_be_merged\", \"created_at\": \"2026-12-03T10:10:00+08:00\", \"updated_at\": \"2026-12-03T10:50:00+08:00\"}, \"git_branch\": \"feat/hello\", \"git_commit_no\": \"b2c3d4e5f60718293a4b5c6d7e8f90123456789\", \"uuid\": \"0f1e2d3c-4b5a-4968-8777-66554433abbd\"}"
+    }
+   ]
+  },
+  {
+   "fixture": "merge_request_update_same_sha",
+   "variant": "with_pr",
+   "requests": [
+    {
+     "token_header": false,
+     "headers": [
+      [
+       "Content-Type",
+       "application/json"
+      ],
+      [
+       "X-GitCode-Event",
+       "Merge Request Hook"
+      ],
+      [
+       "X-GitCode-Delivery",
+       "d-fixed"
+      ],
+      [
+       "X-GitCode-Signature-256",
+       "sha256=697ac21a574c5620adc7f699e9b6583d7f4907fa2fcf456d95b9784b80e52d60"
+      ]
+     ],
+     "raw": "{\"object_kind\": \"merge_request\", \"event_type\": \"merge_request\", \"user\": {\"id\": 12, \"name\": \"张三\", \"username\": \"zhangsan\", \"email\": \"zhangsan@example.com\"}, \"project\": {\"id\": 301, \"name\": \"hello\", \"path_with_namespace\": \"ohpcd-demo/hello\", \"web_url\": \"https://atomgit.com/ohpcd-demo/hello\"}, \"repository\": {\"name\": \"hello\", \"full_name\": \"ohpcd-demo/hello\"}, \"object_attributes\": {\"id\": 5027, \"iid\": 424242, \"source_project_id\": 301, \"target_project_id\": 301, \"title\": \"feat: say hello (renamed)\", \"description\": \"Adds hello.\", \"state\": \"opened\", \"action\": \"update\", \"source_branch\": \"feat/hello\", \"target_branch\": \"main\", \"last_commit\": {\"id\": \"b2c3d4e5f60718293a4b5c6d7e8f90123456789\", \"message\": \"feat: say hello\"}, \"target_branch_commit\": {\"id\": \"6b8b3f0a1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f\"}, \"url\": \"https://atomgit.com/ohpcd-demo/hello/merge_requests/27\", \"source\": {\"id\": 301, \"name\": \"hello\", \"path_with_namespace\": \"ohpcd-demo/hello\"}, \"target\": {\"id\": 301, \"name\": \"hello\", \"path_with_namespace\": \"ohpcd-demo/hello\"}, \"author\": {\"id\": 12, \"name\": \"张三\", \"username\": \"zhangsan\", \"email\": \"zhangsan@example.com\"}, \"merge_status\": \"can_be_merged\", \"created_at\": \"2026-12-03T10:10:00+08:00\", \"updated_at\": \"2026-12-03T10:50:00+08:00\"}, \"git_branch\": \"feat/hello\", \"git_commit_no\": \"b2c3d4e5f60718293a4b5c6d7e8f90123456789\", \"uuid\": \"0f1e2d3c-4b5a-4968-8777-66554433abbd\"}"
+    },
+    {
+     "token_header": true,
+     "headers": [
+      [
+       "Content-Type",
+       "application/json"
+      ],
+      [
+       "X-GitCode-Event",
+       "Merge Request Hook"
+      ],
+      [
+       "X-GitCode-Delivery",
+       "d-fixed"
+      ],
+      [
+       "X-GitCode-Token",
+       "test-secret"
+      ]
+     ],
+     "raw": "{\"object_kind\": \"merge_request\", \"event_type\": \"merge_request\", \"user\": {\"id\": 12, \"name\": \"张三\", \"username\": \"zhangsan\", \"email\": \"zhangsan@example.com\"}, \"project\": {\"id\": 301, \"name\": \"hello\", \"path_with_namespace\": \"ohpcd-demo/hello\", \"web_url\": \"https://atomgit.com/ohpcd-demo/hello\"}, \"repository\": {\"name\": \"hello\", \"full_name\": \"ohpcd-demo/hello\"}, \"object_attributes\": {\"id\": 5027, \"iid\": 424242, \"source_project_id\": 301, \"target_project_id\": 301, \"title\": \"feat: say hello (renamed)\", \"description\": \"Adds hello.\", \"state\": \"opened\", \"action\": \"update\", \"source_branch\": \"feat/hello\", \"target_branch\": \"main\", \"last_commit\": {\"id\": \"b2c3d4e5f60718293a4b5c6d7e8f90123456789\", \"message\": \"feat: say hello\"}, \"target_branch_commit\": {\"id\": \"6b8b3f0a1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f\"}, \"url\": \"https://atomgit.com/ohpcd-demo/hello/merge_requests/27\", \"source\": {\"id\": 301, \"name\": \"hello\", \"path_with_namespace\": \"ohpcd-demo/hello\"}, \"target\": {\"id\": 301, \"name\": \"hello\", \"path_with_namespace\": \"ohpcd-demo/hello\"}, \"author\": {\"id\": 12, \"name\": \"张三\", \"username\": \"zhangsan\", \"email\": \"zhangsan@example.com\"}, \"merge_status\": \"can_be_merged\", \"created_at\": \"2026-12-03T10:10:00+08:00\", \"updated_at\": \"2026-12-03T10:50:00+08:00\"}, \"git_branch\": \"feat/hello\", \"git_commit_no\": \"b2c3d4e5f60718293a4b5c6d7e8f90123456789\", \"uuid\": \"0f1e2d3c-4b5a-4968-8777-66554433abbd\"}"
+    }
+   ]
+  },
+  {
+   "fixture": "note_rebuild",
+   "variant": "plain",
+   "requests": [
+    {
+     "token_header": false,
+     "headers": [
+      [
+       "Content-Type",
+       "application/json"
+      ],
+      [
+       "X-GitCode-Event",
+       "Note Hook"
+      ],
+      [
+       "X-GitCode-Delivery",
+       "d-fixed"
+      ],
+      [
+       "X-GitCode-Signature-256",
+       "sha256=fc242e999ed12f4ae45498376486daa8ae3e2dc91023c50874e78b394de62778"
+      ]
+     ],
+     "raw": "{\"object_kind\": \"note\", \"event_type\": \"note\", \"user\": {\"id\": 7, \"name\": \"李四\", \"username\": \"lisi\", \"email\": \"lisi@example.com\"}, \"project\": {\"id\": 301, \"name\": \"hello\", \"path_with_namespace\": \"ohpcd-demo/hello\", \"web_url\": \"https://atomgit.com/ohpcd-demo/hello\"}, \"repository\": {\"name\": \"hello\", \"full_name\": \"ohpcd-demo/hello\"}, \"object_attributes\": {\"id\": 9001, \"note\": \"/rebuild\", \"noteable_type\": \"MergeRequest\", \"author_id\": 7, \"created_at\": \"2026-12-03T11:00:00+08:00\", \"system\": false, \"noteable_id\": 5027, \"iid\": 27, \"target_iid\": 27}, \"merge_request\": {\"id\": 5027, \"iid\": 27, \"title\": \"feat: say hello\", \"state\": \"opened\", \"source_branch\": \"feat/hello\", \"target_branch\": \"main\", \"last_commit\": {\"id\": \"c3d4e5f60718293a4b5c6d7e8f901234567890a\", \"message\": \"feat: address review\"}, \"url\": \"https://atomgit.com/ohpcd-demo/hello/merge_requests/27\"}}"
+    },
+    {
+     "token_header": true,
+     "headers": [
+      [
+       "Content-Type",
+       "application/json"
+      ],
+      [
+       "X-GitCode-Event",
+       "Note Hook"
+      ],
+      [
+       "X-GitCode-Delivery",
+       "d-fixed"
+      ],
+      [
+       "X-GitCode-Token",
+       "test-secret"
+      ]
+     ],
+     "raw": "{\"object_kind\": \"note\", \"event_type\": \"note\", \"user\": {\"id\": 7, \"name\": \"李四\", \"username\": \"lisi\", \"email\": \"lisi@example.com\"}, \"project\": {\"id\": 301, \"name\": \"hello\", \"path_with_namespace\": \"ohpcd-demo/hello\", \"web_url\": \"https://atomgit.com/ohpcd-demo/hello\"}, \"repository\": {\"name\": \"hello\", \"full_name\": \"ohpcd-demo/hello\"}, \"object_attributes\": {\"id\": 9001, \"note\": \"/rebuild\", \"noteable_type\": \"MergeRequest\", \"author_id\": 7, \"created_at\": \"2026-12-03T11:00:00+08:00\", \"system\": false, \"noteable_id\": 5027, \"iid\": 27, \"target_iid\": 27}, \"merge_request\": {\"id\": 5027, \"iid\": 27, \"title\": \"feat: say hello\", \"state\": \"opened\", \"source_branch\": \"feat/hello\", \"target_branch\": \"main\", \"last_commit\": {\"id\": \"c3d4e5f60718293a4b5c6d7e8f901234567890a\", \"message\": \"feat: address review\"}, \"url\": \"https://atomgit.com/ohpcd-demo/hello/merge_requests/27\"}}"
+    }
+   ]
+  },
+  {
+   "fixture": "note_rebuild",
+   "variant": "with_pr",
+   "requests": [
+    {
+     "token_header": false,
+     "headers": [
+      [
+       "Content-Type",
+       "application/json"
+      ],
+      [
+       "X-GitCode-Event",
+       "Note Hook"
+      ],
+      [
+       "X-GitCode-Delivery",
+       "d-fixed"
+      ],
+      [
+       "X-GitCode-Signature-256",
+       "sha256=dabfa7108dde8047006334822d2511ed7c78eff4df073c9fe45ef5f72750d137"
+      ]
+     ],
+     "raw": "{\"object_kind\": \"note\", \"event_type\": \"note\", \"user\": {\"id\": 7, \"name\": \"李四\", \"username\": \"lisi\", \"email\": \"lisi@example.com\"}, \"project\": {\"id\": 301, \"name\": \"hello\", \"path_with_namespace\": \"ohpcd-demo/hello\", \"web_url\": \"https://atomgit.com/ohpcd-demo/hello\"}, \"repository\": {\"name\": \"hello\", \"full_name\": \"ohpcd-demo/hello\"}, \"object_attributes\": {\"id\": 9001, \"note\": \"/rebuild\", \"noteable_type\": \"MergeRequest\", \"author_id\": 7, \"created_at\": \"2026-12-03T11:00:00+08:00\", \"system\": false, \"noteable_id\": 5027, \"iid\": 424242, \"target_iid\": 424242}, \"merge_request\": {\"id\": 5027, \"iid\": 424242, \"title\": \"feat: say hello\", \"state\": \"opened\", \"source_branch\": \"feat/hello\", \"target_branch\": \"main\", \"last_commit\": {\"id\": \"c3d4e5f60718293a4b5c6d7e8f901234567890a\", \"message\": \"feat: address review\"}, \"url\": \"https://atomgit.com/ohpcd-demo/hello/merge_requests/27\"}}"
+    },
+    {
+     "token_header": true,
+     "headers": [
+      [
+       "Content-Type",
+       "application/json"
+      ],
+      [
+       "X-GitCode-Event",
+       "Note Hook"
+      ],
+      [
+       "X-GitCode-Delivery",
+       "d-fixed"
+      ],
+      [
+       "X-GitCode-Token",
+       "test-secret"
+      ]
+     ],
+     "raw": "{\"object_kind\": \"note\", \"event_type\": \"note\", \"user\": {\"id\": 7, \"name\": \"李四\", \"username\": \"lisi\", \"email\": \"lisi@example.com\"}, \"project\": {\"id\": 301, \"name\": \"hello\", \"path_with_namespace\": \"ohpcd-demo/hello\", \"web_url\": \"https://atomgit.com/ohpcd-demo/hello\"}, \"repository\": {\"name\": \"hello\", \"full_name\": \"ohpcd-demo/hello\"}, \"object_attributes\": {\"id\": 9001, \"note\": \"/rebuild\", \"noteable_type\": \"MergeRequest\", \"author_id\": 7, \"created_at\": \"2026-12-03T11:00:00+08:00\", \"system\": false, \"noteable_id\": 5027, \"iid\": 424242, \"target_iid\": 424242}, \"merge_request\": {\"id\": 5027, \"iid\": 424242, \"title\": \"feat: say hello\", \"state\": \"opened\", \"source_branch\": \"feat/hello\", \"target_branch\": \"main\", \"last_commit\": {\"id\": \"c3d4e5f60718293a4b5c6d7e8f901234567890a\", \"message\": \"feat: address review\"}, \"url\": \"https://atomgit.com/ohpcd-demo/hello/merge_requests/27\"}}"
+    }
+   ]
+  },
+  {
+   "fixture": "note_rebuild",
+   "variant": "by_writer",
+   "requests": [
+    {
+     "token_header": false,
+     "headers": [
+      [
+       "Content-Type",
+       "application/json"
+      ],
+      [
+       "X-GitCode-Event",
+       "Note Hook"
+      ],
+      [
+       "X-GitCode-Delivery",
+       "d-fixed"
+      ],
+      [
+       "X-GitCode-Signature-256",
+       "sha256=1f57bc756546b6c922fb187a0fd21a72a02cae41fd0fc417697346e9e21683d4"
+      ]
+     ],
+     "raw": "{\"object_kind\": \"note\", \"event_type\": \"note\", \"user\": {\"id\": 7, \"name\": \"李四\", \"username\": \"zhangsan\", \"email\": \"lisi@example.com\"}, \"project\": {\"id\": 301, \"name\": \"hello\", \"path_with_namespace\": \"ohpcd-demo/hello\", \"web_url\": \"https://atomgit.com/ohpcd-demo/hello\"}, \"repository\": {\"name\": \"hello\", \"full_name\": \"ohpcd-demo/hello\"}, \"object_attributes\": {\"id\": 9001, \"note\": \"/rebuild\", \"noteable_type\": \"MergeRequest\", \"author_id\": 7, \"created_at\": \"2026-12-03T11:00:00+08:00\", \"system\": false, \"noteable_id\": 5027, \"iid\": 424242, \"target_iid\": 424242}, \"merge_request\": {\"id\": 5027, \"iid\": 424242, \"title\": \"feat: say hello\", \"state\": \"opened\", \"source_branch\": \"feat/hello\", \"target_branch\": \"main\", \"last_commit\": {\"id\": \"c3d4e5f60718293a4b5c6d7e8f901234567890a\", \"message\": \"feat: address review\"}, \"url\": \"https://atomgit.com/ohpcd-demo/hello/merge_requests/27\"}}"
+    },
+    {
+     "token_header": true,
+     "headers": [
+      [
+       "Content-Type",
+       "application/json"
+      ],
+      [
+       "X-GitCode-Event",
+       "Note Hook"
+      ],
+      [
+       "X-GitCode-Delivery",
+       "d-fixed"
+      ],
+      [
+       "X-GitCode-Token",
+       "test-secret"
+      ]
+     ],
+     "raw": "{\"object_kind\": \"note\", \"event_type\": \"note\", \"user\": {\"id\": 7, \"name\": \"李四\", \"username\": \"zhangsan\", \"email\": \"lisi@example.com\"}, \"project\": {\"id\": 301, \"name\": \"hello\", \"path_with_namespace\": \"ohpcd-demo/hello\", \"web_url\": \"https://atomgit.com/ohpcd-demo/hello\"}, \"repository\": {\"name\": \"hello\", \"full_name\": \"ohpcd-demo/hello\"}, \"object_attributes\": {\"id\": 9001, \"note\": \"/rebuild\", \"noteable_type\": \"MergeRequest\", \"author_id\": 7, \"created_at\": \"2026-12-03T11:00:00+08:00\", \"system\": false, \"noteable_id\": 5027, \"iid\": 424242, \"target_iid\": 424242}, \"merge_request\": {\"id\": 5027, \"iid\": 424242, \"title\": \"feat: say hello\", \"state\": \"opened\", \"source_branch\": \"feat/hello\", \"target_branch\": \"main\", \"last_commit\": {\"id\": \"c3d4e5f60718293a4b5c6d7e8f901234567890a\", \"message\": \"feat: address review\"}, \"url\": \"https://atomgit.com/ohpcd-demo/hello/merge_requests/27\"}}"
+    }
+   ]
+  }
+ ],
+ "load_env": {
+  "env": {
+   "OHPCD_WEBHOOK_WEBHOOK_SECRET": "s1, s2",
+   "OHPCD_WEBHOOK_CONTROL_TOKEN": "tok",
+   "OHPCD_WEBHOOK_REPO_PROVIDER": "AtomGit",
+   "A": "b=c",
+   "SPACES": "x",
+   "EMPTY": ""
+  }
+ },
+ "smoke_ingress_init": [
+  {
+   "env": {
+    "OHPCD_WEBHOOK_WEBHOOK_SECRET": " a , b ",
+    "OHPCD_WEBHOOK_CONTROL_TOKEN": "tok",
+    "OHPCD_WEBHOOK_CONTROL_BASE_URL": "http://127.0.0.1:9/",
+    "OHPCD_WEBHOOK_LOCAL_ROOT": "/srv/forge",
+    "OHPCD_WEBHOOK_REPO_PROVIDER": "AtomGit"
+   },
+   "url": "http://127.0.0.1:8092",
+   "secret": "a",
+   "token": "tok",
+   "control": "http://127.0.0.1:9",
+   "comments": "/srv/forge/_comments.jsonl",
+   "provider": "atomgit"
+  },
+  {
+   "env": {},
+   "url": "http://127.0.0.1:8092",
+   "secret": "",
+   "token": "",
+   "control": "http://127.0.0.1:8091",
+   "comments": null,
+   "provider": "atomgit"
+  },
+  {
+   "env": {
+    "OHPCD_WEBHOOK_WEBHOOK_SECRET": ",x",
+    "OHPCD_WEBHOOK_LOCAL_ROOT": "/srv/forge"
+   },
+   "url": "http://127.0.0.1:8092",
+   "secret": "",
+   "token": "",
+   "control": "http://127.0.0.1:8091",
+   "comments": "/srv/forge/_comments.jsonl",
+   "provider": "atomgit"
+  }
+ ],
+ "grouped_yaml": [
+  {
+   "group": "g-1",
+   "body": "on: push\n",
+   "cancel": false,
+   "yaml": "concurrency:\n  group: g-1\non: push\n"
+  },
+  {
+   "group": "g-2",
+   "body": "on: push\n",
+   "cancel": true,
+   "yaml": "concurrency:\n  group: g-2\n  cancel-in-progress: true\non: push\n"
+  }
+ ],
+ "hold": [
+  {
+   "sec": 4,
+   "tag": "first",
+   "yaml": "on: push\njobs:\n  hold:\n    runs-on: ubuntu-latest\n    steps:\n      - run: sleep 4; echo done-first\n"
+  },
+  {
+   "sec": 150,
+   "tag": "new-x",
+   "yaml": "on: push\njobs:\n  hold:\n    runs-on: ubuntu-latest\n    steps:\n      - run: sleep 150; echo done-new-x\n"
+  }
+ ],
+ "mint_token": [
+  {
+   "secrets": "JWT_SECRET=unit-test-gateway-secret-0123456789\nADMIN_GITCODE_LOGINS=\"alice, bob\"\n",
+   "now": 1700000000,
+   "token_py": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJzdWIiOiAiMCIsICJ1c2VybmFtZSI6ICJhbGljZSIsICJyb2xlIjogImFkbWluIiwgImlhdCI6IDE3MDAwMDAwMDAsICJleHAiOiAxNzAwMDAzNjAwLCAianRpIjogInNtb2tlIn0.s7srP0VjvJ3JJioqYbyzWlT_43OXktg5xv8qFyo_Z7g",
+   "error": null,
+   "header": {
+    "alg": "HS256",
+    "typ": "JWT"
+   },
+   "claims": {
+    "sub": "0",
+    "username": "alice",
+    "role": "admin",
+    "iat": 1700000000,
+    "exp": 1700003600,
+    "jti": "smoke"
+   },
+   "compact": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwIiwidXNlcm5hbWUiOiJhbGljZSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDAzNjAwLCJqdGkiOiJzbW9rZSJ9.gFZr60kM4yAcyvs4BJxl7B3PFXPYp_m7z0Hcc9CCkCk",
+   "compact_30": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwIiwidXNlcm5hbWUiOiJhbGljZSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDAxODAwLCJqdGkiOiJzbW9rZSJ9.XhWbU_XwyjfqSPG-wVXZPyTGqPwZggfQhTDKbB0t-30"
+  },
+  {
+   "secrets": "# gateway secrets\nOTHER=1\nADMIN_GITCODE_LOGINS='carol'\nJWT_SECRET=\"s3\\\"cret\"\nJWT_SECRET=ignored\n",
+   "now": 1700000000,
+   "token_py": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJzdWIiOiAiMCIsICJ1c2VybmFtZSI6ICJjYXJvbCIsICJyb2xlIjogImFkbWluIiwgImlhdCI6IDE3MDAwMDAwMDAsICJleHAiOiAxNzAwMDAzNjAwLCAianRpIjogInNtb2tlIn0.zChY8T8DoMQNnaN4xwXeVdApwq2NRtcI8-AWpyx62dY",
+   "error": null,
+   "header": {
+    "alg": "HS256",
+    "typ": "JWT"
+   },
+   "claims": {
+    "sub": "0",
+    "username": "carol",
+    "role": "admin",
+    "iat": 1700000000,
+    "exp": 1700003600,
+    "jti": "smoke"
+   },
+   "compact": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwIiwidXNlcm5hbWUiOiJjYXJvbCIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDAzNjAwLCJqdGkiOiJzbW9rZSJ9.7cn_Y75d4E9SDqoflVBHPSFA90ZV2-Trucp35ZXP4jU",
+   "compact_30": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwIiwidXNlcm5hbWUiOiJjYXJvbCIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDAxODAwLCJqdGkiOiJzbW9rZSJ9.PEQ_-kvSM_40duq64D7bQZAJR1p6ksZXdUg1a8wJYo4"
+  },
+  {
+   "secrets": "JWT_SECRET = spaced\nADMIN_GITCODE_LOGINS=x\n",
+   "now": 1700000000,
+   "token_py": "",
+   "error": "测试网关 env 缺少 JWT_SECRET"
+  },
+  {
+   "secrets": "JWT_SECRET=unit-test-gateway-secret-0123456789\n",
+   "now": 1700000000,
+   "token_py": "",
+   "error": "测试网关 env 缺少 ADMIN_GITCODE_LOGINS"
+  },
+  {
+   "secrets": "ADMIN_GITCODE_LOGINS=dan\n",
+   "now": 1700000000,
+   "token_py": "",
+   "error": "测试网关 env 缺少 JWT_SECRET"
+  },
+  {
+   "secrets": "JWT_SECRET=\nADMIN_GITCODE_LOGINS=erin\n",
+   "now": 1700000000,
+   "token_py": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJzdWIiOiAiMCIsICJ1c2VybmFtZSI6ICJlcmluIiwgInJvbGUiOiAiYWRtaW4iLCAiaWF0IjogMTcwMDAwMDAwMCwgImV4cCI6IDE3MDAwMDM2MDAsICJqdGkiOiAic21va2UifQ.PvZ7UCJMN2_YX1rl4_OsYXvQOmyC7SRV448ODQgjrXk",
+   "error": null,
+   "header": {
+    "alg": "HS256",
+    "typ": "JWT"
+   },
+   "claims": {
+    "sub": "0",
+    "username": "erin",
+    "role": "admin",
+    "iat": 1700000000,
+    "exp": 1700003600,
+    "jti": "smoke"
+   },
+   "compact": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwIiwidXNlcm5hbWUiOiJlcmluIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzAwMDAwMDAwLCJleHAiOjE3MDAwMDM2MDAsImp0aSI6InNtb2tlIn0.wJM6p5KzhIbokWmUQlZ5X0WErDAI8jVSBm0BFoVRJRE",
+   "compact_30": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwIiwidXNlcm5hbWUiOiJlcmluIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzAwMDAwMDAwLCJleHAiOjE3MDAwMDE4MDAsImp0aSI6InNtb2tlIn0.cJ5b5DfWQdedvREXTXY3ysZ8m2pnn-NIlTuqF8Qf6eg"
+  }
+ ]
+}
