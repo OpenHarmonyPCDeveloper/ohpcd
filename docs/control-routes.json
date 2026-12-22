@@ -1175,6 +1175,17 @@
       "portal": true
     },
     {
+      "name": "tick_health",
+      "package": "kernel",
+      "method": "GET",
+      "path": "/v1/tick-health",
+      "identity": [
+        "require_admin"
+      ],
+      "worker_task": false,
+      "portal": true
+    },
+    {
       "name": "webhook_key_for_ingress",
       "package": "kernel",
       "method": "GET",
