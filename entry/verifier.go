@@ -126,6 +126,11 @@ func runVerifier(ctx context.Context, args []string, stdout, stderr io.Writer) i
 		fmt.Fprintln(stderr, "ohpcd-scheduler:", err)
 		return 4
 	}
+	// 启动摘要里不能出现密钥配置项的值（与控制进程的启动摘要是同一套核对，内核的 control.CheckMasked）：出现了就不启动
+	if err := control.CheckMasked("验收器的启动摘要", verifierSummary(settings), control.Lookup()); err != nil {
+		printConfigError(stderr, err)
+		return 4
+	}
 	fmt.Fprintln(stdout, verifierSummary(settings))
 	if *dryRun {
 		return 0

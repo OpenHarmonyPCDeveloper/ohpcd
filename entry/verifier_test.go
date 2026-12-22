@@ -114,6 +114,32 @@ func TestVerifierDryRunPrintsSummaryWithoutConnecting(t *testing.T) {
 	}
 }
 
+// 摘要带出了密钥配置项的值（这里让连接串里的口令恰好是摘要里会写的主机名）：验收器不启动——退出码 4，摘要不打印，
+// 报错写明是哪一段、哪个配置项，不带值，不连库。
+func TestVerifierRefusesToStartWhenTheSummaryShowsASecret(t *testing.T) {
+	setVerifierEnv(t)
+	t.Setenv("OHPCD_CONTROL_DB_URL", "postgresql+asyncpg://ohpcd_verifier:verifier-host@127.0.0.5:5432/ohpcd_control")
+	backend := &stubVerifierBackend{stats: []verifier.Stats{{}}, errs: []error{nil}}
+	stubVerifier(t, backend, nil)
+	var stdout, stderr bytes.Buffer
+	code := run([]string{"verifier", "--dry-run"}, &stdout, &stderr)
+	if code != 4 {
+		t.Fatalf("退出码 %d（要 4）；stdout=%q stderr=%q", code, stdout.String(), stderr.String())
+	}
+	if stdout.Len() != 0 {
+		t.Errorf("摘要带出了密钥时不该打印：%q", stdout.String())
+	}
+	if !strings.Contains(stderr.String(), "验收器的启动摘要") || !strings.Contains(stderr.String(), "OHPCD_CONTROL_DB_URL") {
+		t.Errorf("stderr = %q；要写明是验收器的启动摘要、OHPCD_CONTROL_DB_URL", stderr.String())
+	}
+	if strings.Contains(stderr.String(), "verifier-host@") || strings.Contains(stderr.String(), testVerifierDBSecret) {
+		t.Error("报错里带出了连接串或口令")
+	}
+	if backend.calls != 0 || backend.closed {
+		t.Error("没通过核对时不该连库")
+	}
+}
+
 // 没有内部令牌：摘要照样打印（标「未配置」），但验收器不让启动——退出码 4，不连库。
 func TestVerifierMissingTokenRefusesToStart(t *testing.T) {
 	setVerifierEnv(t)
