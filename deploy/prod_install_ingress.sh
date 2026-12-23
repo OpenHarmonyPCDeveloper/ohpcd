@@ -32,7 +32,8 @@
 #   必填  OHPCD_WEBHOOK_WEBHOOK_SECRET        代码平台回调时用来验签的密钥，要与仓库 webhook 设置里填的一致
 #                                            （可以有多枚，逗号分隔，每枚不少于 16 字节）
 #   选填  OHPCD_WEBHOOK_ATOMGIT_TOKEN         AtomGit 平台的访问令牌（取工作流文件、取源码包时用；不少于 16 字节）
-#         OHPCD_WEBHOOK_GITHUB_TOKEN          GitHub 的访问令牌（不少于 16 字节）。设置了它，GitHub 这个来源才会启用
+#         OHPCD_WEBHOOK_GITHUB_TOKEN          GitHub 的平台级访问令牌，只是兜底（不少于 16 字节）：接入层先用仓库自己的令牌。
+#                                            设置了它，或者在 OHPCD_WEBHOOK_SOURCES 里写了 github，GitHub 这个来源才启用
 #         OHPCD_WEBHOOK_SOURCES               启用哪些来源，逗号分隔，只能是 atomgit、github；不给就按有没有令牌决定
 #         OHPCD_WEBHOOK_PUBLIC_BASE_URL       对外的接入层地址（https://…）
 #         OHPCD_WEBHOOK_ARCHIVE_CACHE_MAX_MB  源码包缓存的上限（MB）；不给用 1024（程序的缺省值是 2048）
