@@ -427,6 +427,21 @@ func seqContains(seq []any, x any) bool {
 	return false
 }
 
+// pySetEq 是 Python 里两个集合的 ==：不看顺序，元素按 == 比。pySet 收下来的「集合」是按首次出现的顺序排的列表，
+// 两个这样的列表用 pyEq 比会变成逐项按位置比。
+func pySetEq(a, b []any) bool {
+	a, b = pySet(a), pySet(b)
+	if len(a) != len(b) {
+		return false
+	}
+	for _, x := range a {
+		if !seqContains(b, x) {
+			return false
+		}
+	}
+	return true
+}
+
 // pyLen 是 Python 的 len()。
 func pyLen(v any) int {
 	switch x := v.(type) {

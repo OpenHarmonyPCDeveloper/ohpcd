@@ -636,7 +636,7 @@ func (s *ingressSmoke) run() int {
 	if markLine == "" {
 		markLine = "没有标记"
 	}
-	s.check("评论按提交做标记（一个提交一条）", pyEq(marked, prShas), markLine)
+	s.check("评论按提交做标记（一个提交一条）", pySetEq(marked, prShas), markLine)
 	hasTable := true
 	for _, b := range finalBodies {
 		if !strings.Contains(b, "| 工作流 | 状态 | 耗时 |") || !strings.Contains(b, "`"+ciWorkflow+"` #") {
