@@ -86,7 +86,6 @@
 ## 6. 改动的做法
 
 - 路由有增删、登记项变了：重新导出 `docs/control-routes.json`（`go run ./cmd/ohpcd-scheduler export-routes --out
-  docs/control-routes.json`），连同这份说明（如果格式或登记有变）一起提交，并知会「OHPCD-平台门户」会话
-  （给出提交号与清单文件的摘要值）。
+  docs/control-routes.json`），连同这份说明（如果格式或登记有变）一起提交；平台仓库的转发白名单按这份清单生成，路由有变时要在那边重新生成。
 - 格式的字段有增删或含义变了：换一个新的版本号，不改旧版本的含义；这边（`routes_document.go`、
   `routes_document_check.go`、这份说明）与门户那一侧（`format.mjs`、它的说明）同时改，先在两边的约定里对齐再实现。
