@@ -8,7 +8,7 @@
 # ready_to_resume）时，远端脚本拒绝切换，并打印各状态的数量与收尾用的 SQL（不自动执行）；收尾之后重跑即可。
 # 这个检查在停掉 Go 版之后还会再做一次：第二次没过，远端脚本把 Go 版重新拉起来并以非 0 退出（没有切换）。
 # 用上一版二进制（.prev）回退时，deploy/testbox_upgrade_control_go_main.sh 的 rollback 会先做同样的检查，有就拒绝回退。
-# to-go 的前提：Go 版已经按 scripts/deploy_testbox_control_go.sh 装好，并且并行验证（tools/compare_control_testbox.py）通过。
+# to-go 的前提：Go 版已经按 scripts/deploy_testbox_control_go.sh 装好。
 # 环境变量：OHC_SSH_KEY（登录测试机用的私钥文件）OHC_TEST_HOST（测试机，用户@主机）——两个都要给
 #
 # 远端脚本用 scp 传文件执行，不用 `ssh bash -s` 喂 stdin（runuser 会把 stdin 上的脚本吃掉）。

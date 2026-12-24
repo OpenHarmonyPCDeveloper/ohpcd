@@ -332,10 +332,12 @@ func (is *ingressServer) doer() httpDoer {
 	}
 }
 
-// ingressTag / ingressPR 与生成金样时写死的批次标签、PR 号相同。
+// ingressTag / ingressPR / ingressWrongSecret 与生成金样时的批次标签、PR 号、「密钥不对」那一项用的密钥相同
+// （正式运行时这个密钥由构造函数按投递前缀拼出来）。
 const (
-	ingressTag = "smoke-123456"
-	ingressPR  = 424242
+	ingressTag         = "smoke-123456"
+	ingressPR          = 424242
+	ingressWrongSecret = "another-secret-that-is-not-configured"
 )
 
 // newGoldenIngressSmoke 按生成金样时的配置建冒烟对象：env 是接入层的四（五）个键，comments 是评论日志的内容
@@ -357,7 +359,7 @@ func newGoldenIngressSmoke(t *testing.T, comments string, timeout float64, out i
 	}
 	rt, _ := newReplayRuntime(nil, nil)
 	s := newIngressSmoke(env, "http://ingress.invalid", timeout, out, rt)
-	s.tag, s.pr = ingressTag, ingressPR
+	s.tag, s.pr, s.wrongSecret = ingressTag, ingressPR, ingressWrongSecret
 	return s
 }
 

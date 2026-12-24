@@ -41,21 +41,22 @@ type IngressOptions struct {
 type httpDoer func(method, target string, body []byte, headers []header) (int, string, error)
 
 type ingressSmoke struct {
-	url      string
-	secret   string
-	token    string
-	control  string
-	comments string // 评论日志文件；空串 = 没配
-	provider string
-	timeout  float64
-	tag      string
-	pr       int64
-	passed   int
-	failed   int
-	out      io.Writer
-	do       httpDoer
-	clock    func() float64
-	sleep    func(float64)
+	url         string
+	secret      string
+	wrongSecret string // 「密钥不对」那一项用的密钥：运行时按投递前缀拼出来，不会与配置里的密钥相同
+	token       string
+	control     string
+	comments    string // 评论日志文件；空串 = 没配
+	provider    string
+	timeout     float64
+	tag         string
+	pr          int64
+	passed      int
+	failed      int
+	out         io.Writer
+	do          httpDoer
+	clock       func() float64
+	sleep       func(float64)
 }
 
 // RunIngress 读 env 文件后跑冒烟。退出码：0 全部通过；1 有核对不过或脚本中途出错；2 = env 文件里缺密钥或令牌。
@@ -93,20 +94,22 @@ func newIngressSmoke(env *py.OD, url string, timeout float64, out io.Writer, rt 
 	if root := pyStr(orElse(env.Vals["OHPCD_WEBHOOK_LOCAL_ROOT"], "")); root != "" {
 		comments = path.Join(root, "_comments.jsonl")
 	}
+	tag := rt.wall().Format("smoke-150405")
 	return &ingressSmoke{
-		url:      strings.TrimRight(url, "/"),
-		secret:   py.Strip(first),
-		token:    pyStr(orElse(env.Vals["OHPCD_WEBHOOK_CONTROL_TOKEN"], "")),
-		control:  strings.TrimRight(pyStr(orElse(env.Vals["OHPCD_WEBHOOK_CONTROL_BASE_URL"], "http://127.0.0.1:8091")), "/"),
-		comments: comments,
-		provider: strings.ToLower(py.Strip(pyStr(orElse(env.Vals["OHPCD_WEBHOOK_REPO_PROVIDER"], "atomgit")))),
-		timeout:  timeout,
-		tag:      rt.wall().Format("smoke-150405"),
-		pr:       rt.wall().Unix() % 1_000_000,
-		out:      out,
-		do:       urllibRequest,
-		clock:    rt.clock,
-		sleep:    rt.sleep,
+		url:         strings.TrimRight(url, "/"),
+		secret:      py.Strip(first),
+		wrongSecret: "wrong-" + tag,
+		token:       pyStr(orElse(env.Vals["OHPCD_WEBHOOK_CONTROL_TOKEN"], "")),
+		control:     strings.TrimRight(pyStr(orElse(env.Vals["OHPCD_WEBHOOK_CONTROL_BASE_URL"], "http://127.0.0.1:8091")), "/"),
+		comments:    comments,
+		provider:    strings.ToLower(py.Strip(pyStr(orElse(env.Vals["OHPCD_WEBHOOK_REPO_PROVIDER"], "atomgit")))),
+		timeout:     timeout,
+		tag:         tag,
+		pr:          rt.wall().Unix() % 1_000_000,
+		out:         out,
+		do:          urllibRequest,
+		clock:       rt.clock,
+		sleep:       rt.sleep,
 	}
 }
 
@@ -389,7 +392,7 @@ func (s *ingressSmoke) run() int {
 	fmt.Fprintln(s.out, "【拒绝】不该进账本的")
 	unsigned, _ := s.send("push", t+"-x1", sendOptions{unsigned: true})
 	s.check("没带签名 / 密码 → 403", unsigned == 403, strconv.Itoa(unsigned))
-	wrong, _ := s.send("push", t+"-x2", sendOptions{secret: "another-secret-that-is-not-configured"})
+	wrong, _ := s.send("push", t+"-x2", sendOptions{secret: s.wrongSecret})
 	s.check("密钥不对 → 403", wrong == 403, strconv.Itoa(wrong))
 	tampered, _ := s.send("push", t+"-x3", sendOptions{tamper: true})
 	s.check("签名后改了请求体 → 403", tampered == 403, strconv.Itoa(tampered))

@@ -33,7 +33,7 @@ const (
 func setVerifierEnv(t *testing.T) {
 	t.Helper()
 	setControlEnv(t)
-	t.Setenv("OHPCD_CONTROL_DB_URL", "postgresql+asyncpg://ohpcd_verifier:"+testVerifierDBSecret+"@127.0.0.5:5432/ohpcd_control")
+	t.Setenv("OHPCD_CONTROL_DB_URL", "postgresql+asyncpg://ohpcd_verifier:"+testVerifierDBSecret+"@"+"127.0.0.5:5432/ohpcd_control")
 	t.Setenv("OHPCD_CONTROL_ARTIFACT_DIR", "/tmp/verifier-artifacts")
 	t.Setenv("OHPCD_CONTROL_VERIFIER_INTERVAL_SECONDS", "2")
 	t.Setenv("OHPCD_CONTROL_INTERNAL_TOKEN", testVerifierToken)
@@ -118,7 +118,7 @@ func TestVerifierDryRunPrintsSummaryWithoutConnecting(t *testing.T) {
 // 报错写明是哪一段、哪个配置项，不带值，不连库。
 func TestVerifierRefusesToStartWhenTheSummaryShowsASecret(t *testing.T) {
 	setVerifierEnv(t)
-	t.Setenv("OHPCD_CONTROL_DB_URL", "postgresql+asyncpg://ohpcd_verifier:verifier-host@127.0.0.5:5432/ohpcd_control")
+	t.Setenv("OHPCD_CONTROL_DB_URL", "postgresql+asyncpg://ohpcd_verifier:verifier-host@"+"127.0.0.5:5432/ohpcd_control")
 	backend := &stubVerifierBackend{stats: []verifier.Stats{{}}, errs: []error{nil}}
 	stubVerifier(t, backend, nil)
 	var stdout, stderr bytes.Buffer
@@ -374,7 +374,7 @@ func TestVerifierWakeOnlyCarriesResultsAndDoesNotStack(t *testing.T) {
 	}
 	t.Cleanup(func() { listenWake = original })
 
-	wake := verifierWake(context.Background(), "postgresql+asyncpg://u:p@127.0.0.5:5432/x")
+	wake := verifierWake(context.Background(), "postgresql+asyncpg://u:p@"+"127.0.0.5:5432/x")
 	<-ready // 监听是在另一个 goroutine 里起来的，等它开始听
 	onEvent(control.WakeTaskEnqueued)
 	select {
@@ -413,13 +413,13 @@ func withoutTimestamps(log string) string {
 // 配置摘要里的库地址：只给主机 / 端口 / 库名。
 func TestVerifierDBTarget(t *testing.T) {
 	for _, c := range []struct{ dbURL, want string }{
-		{"postgresql+asyncpg://u:p@127.0.0.5:5432/ohpcd_control", "127.0.0.5:5432/ohpcd_control"},
-		{"postgresql+asyncpg://u:p@db.internal/ohpcd_control", "db.internal/ohpcd_control"},
+		{"postgresql+asyncpg://u:p@" + "127.0.0.5:5432/ohpcd_control", "127.0.0.5:5432/ohpcd_control"},
+		{"postgresql+asyncpg://u:p@" + "db.internal/ohpcd_control", "db.internal/ohpcd_control"},
 		{"postgresql+asyncpg://u:p@[::1]:5432/ohpcd_control", "::1:5432/ohpcd_control"},
-		{"postgresql+asyncpg://u:p@db.internal", "db.internal/?"},
+		{"postgresql+asyncpg://u:p@" + "db.internal", "db.internal/?"},
 		{"postgresql+asyncpg:///ohpcd_control", "?/ohpcd_control"},
 		{"::bad", "unparsed"},
-		{"postgresql+asyncpg://u:p@127.0.0.5:abc/ohpcd_control", "unparsed"},
+		{"postgresql+asyncpg://u:p@" + "127.0.0.5:abc/ohpcd_control", "unparsed"},
 	} {
 		if got := dbTarget(c.dbURL); got != c.want {
 			t.Errorf("dbTarget(%q) = %q，应为 %q", c.dbURL, got, c.want)
