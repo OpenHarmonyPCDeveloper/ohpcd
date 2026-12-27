@@ -44,7 +44,7 @@
 
 - **代码位置**：`internal/control/<模块对应的包>/`；纯逻辑放 `ohpcd-kernel/control/domain`（无 IO）；SQL 一律用写死的语句加绑定参数；可变值永不拼进 SQL。
 - **依赖方向**：`audit` 是叶子；`domain` 无 IO；业务模块只准经 `ohpcd-kernel/control/lease` 导出的函数动租约，不准绕过它直接写租约列；`api` 可以 import 所有业务模块；`credential` 不被执行侧代码 import；**调度内核不认识 run 编排**（12-03 增）：`scheduler`/`lease`/`verifier`/`audit`/`domain` 不得 import `runs`——`loops` 的 run 兜底钩子由 `app` 注入，否则 `scheduler ↔ runs` 循环依赖。
-- **迁移**：拆分之前每个模块一个文件（`00N_<name>.sql`，编号见 §0），全部幂等（`IF NOT EXISTS`）；这些文件保存在内核仓库的 `pgtest/legacy/`，只用来把已有的库升到拆分前的最后一版。拆分之后每个仓库有自己的基线文件（内核 `ohpcd-kernel/control/migrations/033_baseline.sql`，CI 功能包、AI 功能包各一份），之后新增的迁移接在各自的基线之后。
+- **迁移**：拆分之前每个模块一个文件（`00N_<name>.sql`，编号见 §0），全部幂等（`IF NOT EXISTS`）；这些文件保存在内核仓库的 `pgtest/legacy/`，只用来把已有的库升到拆分前的最后一版。拆分之后每个仓库有自己的基线文件（内核 `ohpcd-kernel/control/migrations/0033_baseline.sql`，CI 功能包、AI 功能包各一份），之后新增的迁移接在各自的基线之后。
 - **审计**：所有状态变更与凭证动作都要写审计（`ohpcd-kernel/control/audit` 的 `record`）；payload 里**不得**出现密钥、token、prompt 原文（audit 模块会拒绝敏感键）。
 - **错误**：业务错误用 `ohpcd-kernel/control/domain/errors.go` 里的 `domain.Error`（错误码、说明文字、HTTP 状态码）；API 层统一转成信封。
 - **响应信封**（技术方案 §7.1）：成功 `{"ok": true, "data": ..., "error": null}`；失败 `{"ok": false, "data": null, "error": {"code": "...", "message": "...", "fencing_token": 0}}`，HTTP 状态码由业务错误携带的状态码决定（默认 400；鉴权 401；租约冲突 409）。
