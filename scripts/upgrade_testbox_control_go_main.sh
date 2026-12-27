@@ -80,7 +80,7 @@ cleanup() { remote "rm -f $UP $DEPLOY/$SCRIPT; rmdir $DEPLOY 2>/dev/null || true
 # upload_script：只传测试机那一侧的脚本（回退用）
 upload_script() {
   local i uploaded=0
-  chmod 0755 "$ROOT/deploy/$SCRIPT"
+  # 传上去的脚本在测试机上经「bash <路径>」运行，不需要可执行位；这里不改仓库里这一个文件的权限
   for i in 1 2 3; do
     if remote "rm -rf $DEPLOY && mkdir -p $DEPLOY" \
        && scp -q "${SSH_OPTS[@]}" "$ROOT/deploy/$SCRIPT" "$HOST:$DEPLOY/" ; then
@@ -129,7 +129,6 @@ else
 fi
 
 echo "== 2/4 上传（$HOST）"
-chmod 0755 "$ROOT/deploy/$SCRIPT"
 uploaded=0
 for i in 1 2 3 4; do
   if remote "rm -rf $DEPLOY && mkdir -p $DEPLOY" \

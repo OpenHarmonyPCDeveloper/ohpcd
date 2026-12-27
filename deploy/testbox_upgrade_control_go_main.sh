@@ -46,6 +46,11 @@
 #
 # 备份只增不删：结束时只报这类备份的份数与总大小。输出里不出现连接串、密钥、令牌。
 set -euo pipefail
+# 字符集固定成 C.UTF-8，不用调用的人传过来的那一些：这个脚本经 ssh 运行，ssh 缺省会把调用的人的 LANG、LC_* 带过来；
+# 带过来的字符集在这台机器上没有安装时，psql（Ubuntu 上是一个 perl 脚本）会在标准错误上打出「Setting locale failed」
+# 的警告，而下面几处把查询结果连着标准错误一起读进来再逐行认，警告混进去就被当成「认不出查询结果的这一行」。
+# 脚本自己打印的中文不受这一项影响（echo 原样写出 UTF-8 的字节）。
+export LC_ALL=C.UTF-8
 
 MODE="${1:?用法：rehearse <新二进制> <sha256> <版本号> | upgrade <新二进制> <sha256> <版本号> | rollback [--restore-db]}"
 BIN=/opt/ohpcd-scheduler/bin/ohpcd-scheduler
@@ -587,7 +592,11 @@ rehearse|upgrade)
   finish "$VER" "$SHA" || undo "升级后的核对没过"
   report_backups
   echo "升级完成：$old_ver → $(version_of "$BIN")"
-  echo "回退办法：NEED_DB_RESTORE=$NEED_DB_RESTORE 时用「rollback --restore-db」（连同库一起还原成 $dump），否则用「rollback」"
+  if [ "$NEED_DB_RESTORE" = 1 ]; then
+    echo "回退办法：上一次升级的迁移改动了原有的表，只能用「rollback --restore-db」连同库一起还原成 $dump（升级以后新产生的记录不保留）"
+  else
+    echo "回退办法：用「rollback」只换回程序，库不动；要连同库一起还原用「rollback --restore-db」（还原成 $dump，升级以后新产生的记录不保留）"
+  fi
   ;;
 rollback)
   RESTORE_DB=0

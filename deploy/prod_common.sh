@@ -24,6 +24,12 @@
 #          在测试机上运行它之前，先在一个私有的挂载命名空间里把 /var/lib 挂成只读：
 #          unshare -m，然后对 /var/lib 执行 mount --bind /var/lib /var/lib 与 mount -o remount,ro,bind /var/lib。
 
+# 字符集固定成 C.UTF-8，不用运行脚本的人的环境里传过来的那一些：操作的人经 ssh 登录时，LANG、LC_* 会被带过来；
+# 带过来的字符集在这台机器上没有安装时，psql（Ubuntu 上是一个 perl 脚本）会在标准错误上打出「Setting locale failed」
+# 的警告，而下面几处把查询结果连着标准错误一起读进来再逐行认，警告混进去就被当成「认不出查询结果的这一行」。
+# 脚本自己打印的中文不受这一项影响（echo 原样写出 UTF-8 的字节）。
+export LC_ALL=C.UTF-8
+
 # ── 路径与名称约定（生产）─────────────────────────────────────────
 PROD_DRY_RUN=1
 PROD_TS="$(date +%Y%m%d-%H%M%S)"
