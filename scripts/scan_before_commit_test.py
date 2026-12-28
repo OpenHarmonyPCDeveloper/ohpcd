@@ -3,6 +3,8 @@
 
 运行：python -I -X utf8 scripts/scan_before_commit_test.py
 """
+import contextlib
+import io
 import os
 import shutil
 import subprocess
@@ -80,6 +82,12 @@ class ScanTest(unittest.TestCase):
                 f.write(content.encode("utf-8") if isinstance(content, str) else content)
         return top
 
+    def set_regex_flag(self, value):
+        """让脚本按已经探测过的状态运行：接下来用给定的开关，不再真的运行 git 去探测。"""
+        original = scanner.REGEX_FLAG
+        scanner.REGEX_FLAG = value
+        self.addCleanup(setattr, scanner, "REGEX_FLAG", original)
+
     def run_script(self, *args):
         """在临时目录里运行脚本，返回 (退出码, 标准输出)。
 
@@ -152,6 +160,7 @@ class ScanTest(unittest.TestCase):
                 return "src/skip.txt\0src/key.txt\0"
             return None
 
+        self.set_regex_flag("-E")
         files = scanner.GitFiles("repo", run=fake_git)
         self.assertEqual(files.grep(["x"], with_text=True), [("src/key.txt", 2, "x"), ("src/skip.txt", 2, "x")])
         self.assertEqual(files.grep(["x"], keep=lambda p: p != "src/skip.txt"), [("src/key.txt", 2)])
@@ -175,6 +184,7 @@ class ScanTest(unittest.TestCase):
             seen.append(list(args))
             return None
 
+        self.set_regex_flag("-E")
         files = scanner.GitFiles("repo", run=fake_git, paths=["src", "docs/a*b.md"])
         files.grep(["x"], insensitive=True)
         args = seen[-1]
@@ -187,6 +197,33 @@ class ScanTest(unittest.TestCase):
         files.grep(["x"])
         self.assertEqual(len(seen[-1]), 8)
         self.assertNotIn("--", seen[-1])
+
+    def test_git_grep_uses_perl_regex_when_git_has_pcre(self):
+        """git 带 PCRE 时用 -P（单行很长的文件也很快扫完）；不带时退回 -E 并提示。探测只做一次。"""
+        seen = []
+
+        def fake_git(repo, args):
+            seen.append(list(args))
+            return None
+
+        self.set_regex_flag("-P")
+        scanner.GitFiles("repo", run=fake_git).grep(["x"])
+        self.assertEqual(seen[-1][:7], ["grep", "--cached", "-n", "-I", "-o", "-P", "-f"])
+
+        probes = []
+        real_run = scanner.subprocess.run
+        err = io.StringIO()
+        try:
+            for code, expected in ((1, "-P"), (128, "-E")):
+                scanner.REGEX_FLAG = None
+                scanner.subprocess.run = lambda args, **kw: probes.append(list(args)) or subprocess.CompletedProcess(args, code)
+                with contextlib.redirect_stderr(err):
+                    self.assertEqual(scanner.regex_flag("repo"), expected)
+                    self.assertEqual(scanner.regex_flag("repo"), expected)
+        finally:
+            scanner.subprocess.run = real_run
+        self.assertEqual(probes, [["git", "grep", "--cached", "-q", "-P", "-e", "scan-regex-probe"]] * 2)
+        self.assertEqual(err.getvalue().count("不带 PCRE"), 1)    # 只在退回 -E 的那一次提示
 
     def test_search_paths_skip_unmatched(self):
         """交给 git grep 的只有对上了被跟踪文件的路径；一个都对不上时是 None，调用方照旧提示、退出码 2。"""
