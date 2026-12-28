@@ -62,7 +62,7 @@ OHPCD 服务端的发行入口：把内核与功能包装配成一个程序 `ohp
 
 先运行扫描脚本。它查凭据、内网地址和个人路径，只报位置，不报内容：
 
-    python -I -X utf8 scripts/scan_before_commit.py
+    python3 -I -X utf8 scripts/scan_before_commit.py
 
 有命中（退出码不是 0）就不要推送，先改掉命中的那一处。
 
