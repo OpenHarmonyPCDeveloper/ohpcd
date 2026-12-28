@@ -19,7 +19,8 @@
 # 退出码：0 全部查到；1 有没查到的（哪一行没查到会写出来）；2 用法不对或缺少命令。
 #
 # 表与列的清单（凭据的密文或摘要所在的列）：
-#   worker_credentials.token_hash、task_credentials.token_hash、join_tickets.secret_hash、
+#   worker_credentials.token_hash、task_credentials.token_hash（只数未吊销的记录，原因见下面 tables 一处的注释）、
+#   join_tickets.secret_hash、
 #   secrets.ciphertext、repo_forge_tokens.ciphertext、repository_webhook_keys.ciphertext 与 fingerprint、
 #   repo_access_request_tokens.ciphertext
 set -uo pipefail
@@ -86,9 +87,21 @@ for f in "$@"; do
 done
 
 echo "== 2. 库 $DB 里存着凭据的表（指纹由数据库计算：全部取值排序后拼接做 SHA-256，取前 16 位）"
-tables="worker_credentials:token_hash:text task_credentials:token_hash:text join_tickets:secret_hash:text secrets:ciphertext:bytea repo_forge_tokens:ciphertext:bytea repository_webhook_keys:ciphertext:bytea repository_webhook_keys:fingerprint:text repo_access_request_tokens:ciphertext:bytea"
-for spec in $tables; do
-  t="${spec%%:*}"; rest="${spec#*:}"; c="${rest%%:*}"; kind="${rest##*:}"
+# 每一项是「表|列|类型|条件」：类型是 text 或 bytea（bytea 先转成十六进制再算）；条件可以不写，写了就只数满足它的行。
+# task_credentials 只数未吊销的记录：控制面每次启动以后的第一轮巡检会把已吊销的记录清理掉（系统审计链上记 task_credentials.pruned），
+# 连已吊销的一起数的话，每次升级、回退之后这一行都会与升级以前不同，而那是正常的清理，不是凭据出了问题。
+# 清单一行一项（条件里可以带空格，所以不按空格拆）
+tables="worker_credentials|token_hash|text
+task_credentials|token_hash|text|status <> 'revoked'
+join_tickets|secret_hash|text
+secrets|ciphertext|bytea
+repo_forge_tokens|ciphertext|bytea
+repository_webhook_keys|ciphertext|bytea
+repository_webhook_keys|fingerprint|text
+repo_access_request_tokens|ciphertext|bytea"
+while IFS= read -r spec; do
+  [ -n "$spec" ] || continue
+  IFS='|' read -r t c kind cond <<< "$spec"
   if [ "$kind" = bytea ]; then expr="encode($c, 'hex')"; else expr="$c"; fi
   if [ "$(runuser -u postgres -- psql -X -At -d "$DB" -c "select to_regclass('$t') is null" 2>/dev/null | head -n 1)" = t ]; then
     echo "   $t.$c：库里没有这张表"
@@ -98,13 +111,15 @@ for spec in $tables; do
   out="$(runuser -u postgres -- psql -X -At -d "$DB" -c "
     SELECT 'rows=' || count(*) || ' nulls=' || count(*) FILTER (WHERE $c IS NULL) || ' fp=' ||
            left(encode(sha256(convert_to(coalesce(string_agg($expr, ',' ORDER BY $expr), ''), 'UTF8')), 'hex'), 16)
-    FROM $t" 2>&1 | head -n 2)"
+    FROM $t${cond:+ WHERE $cond}" 2>&1 | head -n 2)"
+  note=""
+  [ -z "$cond" ] || note="（只数「$cond」的记录）"
   if [ -n "$out" ] && printf '%s' "$out" | grep -q '^rows=[0-9]* nulls=[0-9]* fp=[0-9a-f]*$'; then
-    echo "   $t.$c  $out"
+    echo "   $t.$c  $out$note"
   else
-    echo "   !! $t.$c 没有查到（$(printf '%s' "$out" | head -n 1 | cut -c1-120)）"
+    echo "   !! $t.$c$note 没有查到（$(printf '%s' "$out" | head -n 1 | cut -c1-120)）"
     missing=1
   fi
-done
+done <<< "$tables"
 if [ "$missing" = 0 ]; then echo "== 全部查到"; else echo "== 有没查到的（见上）"; fi
 [ "$missing" = 0 ]
