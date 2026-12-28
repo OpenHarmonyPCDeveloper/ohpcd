@@ -26,6 +26,8 @@
 # rollback：把 .prev 换回去、还原接入层的小库、重启、核对（现在这份留作 .prev，再跑一次 upgrade 就换回新构建）。
 #   上一次升级带着 NEED_DB_RESTORE=1 时必须带 --restore-db：连同运行库一起还原成升级前的那一份（迁移把任务表上的列搬走了，
 #   上一版程序读不了迁移以后的库）。还原以后，升级以后新产生的记录不保留——还原之前会先报出这段时间新增了多少任务与运行记录。
+#   还原库要先把常驻的验收器停下（还原是删掉整个库再重建，它的连接都会被断开），还原以后原来在运行的验收器重新启动，
+#   起不来按回退没有完成处理（升级中途失败、由 upgrade 自己还原库的那一条路同样处理）。
 #   不带 --restore-db 时库不动。这种回退之前要先收尾：迁移 022 给任务状态加了三个值（waiting_children、waiting_answer、
 #   ready_to_resume），比它早的二进制不认识，读到会出错。库里还有任务处在这三个状态时 rollback 会拒绝（见 refuse_new_states）；
 #   收尾用的 SQL 在 deploy/testbox_switch_control_go.sh 的 refuse_new_states 一处，不替人执行。
@@ -88,6 +90,36 @@ restart_verifier() {
   have_unit "$VERIFIER_UNIT" || return 0
   systemctl try-restart "$VERIFIER_UNIT" \
     || echo "!! Go 版验收器没有重启成功（$(state "$VERIFIER_UNIT")）；控制面不受影响，需要人工看一眼" >&2
+}
+
+# stop_verifier_for_restore：还原库之前把常驻的验收器停掉，并记下它停之前在不在运行（VERIFIER_WAS）。
+# 没装这个单元的机器上什么都不做。
+stop_verifier_for_restore() {
+  VERIFIER_WAS=0
+  have_unit "$VERIFIER_UNIT" || return 0
+  [ "$(state "$VERIFIER_UNIT")" = active ] && VERIFIER_WAS=1
+  systemctl stop "$VERIFIER_UNIT" || true
+}
+
+# restore_verifier：验收器被本脚本为还原库停下过以后，按停之前的状态处理。原来在运行的要重新启动，并等它真的在运行——
+# 不能用 try-restart：它只重启正在运行的单元，对刚被停掉的单元什么都不做，验收器就会一直停着。原来不在运行的保持不运行。
+# 原来在运行而起不来时返回 1，并报出来。
+restore_verifier() {
+  local _
+  if [ "${VERIFIER_WAS:-0}" != 1 ]; then return 0; fi
+  systemctl start "$VERIFIER_UNIT" || true
+  for _ in $(seq 1 20); do
+    [ "$(state "$VERIFIER_UNIT")" = active ] && { echo "Go 版验收器已重新启动：$VERIFIER_UNIT active"; return 0; }
+    sleep 0.5
+  done
+  echo "!! Go 版验收器重新启动以后没有在运行（$(state "$VERIFIER_UNIT")），需要人工处理：systemctl status $VERIFIER_UNIT" >&2
+  return 1
+}
+
+# resume_verifier：服务重新启动时验收器怎么处理——为还原库停下过（VERIFIER_WAS 有值）就按 restore_verifier，
+# 没停下过（二进制换过、验收器一直在跑）就重启一次让它用上新的一份。
+resume_verifier() {
+  if [ -n "${VERIFIER_WAS:-}" ]; then restore_verifier; else restart_verifier; fi
 }
 
 # version_of：某个二进制自己报的版本（第一行）。
@@ -465,6 +497,7 @@ id "$SERVICE_USER" >/dev/null 2>&1 || die "缺少服务用户 $SERVICE_USER"
 INGRESS_RUN=0
 INGRESS_SAVED=0
 err_file=""
+VERIFIER_WAS=""      # 空＝这次运行还没有为还原库停下过验收器；0、1＝停下时它不在运行、在运行
 
 case "$MODE" in
 rehearse|upgrade)
@@ -546,14 +579,14 @@ rehearse|upgrade)
       exit 1
     fi
     if [ "$MIGRATED" = 1 ] && [ "$NEED_DB_RESTORE" = 1 ]; then
-      if have_unit "$VERIFIER_UNIT"; then systemctl stop "$VERIFIER_UNIT" || true; fi
+      stop_verifier_for_restore
       restore_db "$dump" || echo "!! 库没有还原成升级前的样子，需要人工处理（转储在 $dump）" >&2
     fi
     if [ "$INGRESS_SAVED" = 1 ]; then
       restore_ingress_db || echo "!! 接入层小库没有换回，需要人工处理" >&2
     fi
     systemctl start "$GO_UNIT" || true
-    restart_verifier
+    resume_verifier
     if [ "$INGRESS_RUN" = 1 ]; then systemctl start "$INGRESS_UNIT" || true; fi
     if healthy; then
       echo "已回到上一版：$(version_of "$BIN")（$GO_UNIT $(state "$GO_UNIT")）" >&2
@@ -649,19 +682,21 @@ rollback)
       exit 1
     }
   if [ "$RESTORE_DB" = 1 ]; then
-    if have_unit "$VERIFIER_UNIT"; then systemctl stop "$VERIFIER_UNIT" || true; fi
+    stop_verifier_for_restore
     restore_db "$dump" || echo "!! 库没有还原：上一版程序对着现在的库可能出错，需要人工处理（转储在 $dump）" >&2
   fi
   if [ "$INGRESS_RUN" = 1 ]; then
     restore_ingress_db || echo "!! 接入层小库没有换回，需要人工处理" >&2
   fi
   systemctl start "$GO_UNIT"
-  restart_verifier
+  verifier_ok=0
+  resume_verifier && verifier_ok=1
   if [ "$INGRESS_RUN" = 1 ]; then systemctl start "$INGRESS_UNIT"; fi
   # 回退后不核对迁移的登记（NEED_DB_RESTORE=0 时库里的登记保持升级后的样子：新增的表与列上一版不读；
   # 022 另加了三个任务状态值，回退前要先收尾，见文件头的说明；NEED_DB_RESTORE=1 时库就是升级前的那一份）
   EXPECT_MIGRATION=""
   finish "$(version_of "$BIN")" "$back_sha" || { echo "!! 回退后的核对没过，需要人工处理" >&2; report_backups; exit 1; }
+  [ "$verifier_ok" = 1 ] || { echo "!! 回退后的核对没过：原来在运行的 Go 版验收器没有重新起来，需要人工处理" >&2; report_backups; exit 1; }
   if [ "$RESTORE_DB" = 1 ]; then
     echo "回退完成：程序与库都回到上一次升级之前（再跑一次 upgrade 就换回新构建）"
   else
