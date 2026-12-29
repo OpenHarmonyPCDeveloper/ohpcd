@@ -20,6 +20,38 @@
 
 次序是 `prod_preflight.sh`（只读检查；`--apply` 另登记受保护文件的 md5 基线）→ `prod_install_control.sh` → `prod_install_ingress.sh` → `prod_install_verifier.sh` → `prod_cutover_nginx.sh add-routes`（需要时再 `switch-webhook`）→ `prod_verify.sh`。首次安装带 `--apply` 的演练只能在一次性的虚拟机里做到底：测试机上有同名的数据库角色与服务用户。
 
+**nginx 站点文件。** 机器上还没有 `/etc/nginx/sites-enabled/buildbot` 时（全新安装，没有旧链路），要在运行 `prod_preflight.sh` 之前先建好它：预检核对站点文件的结构，带 `--apply` 时还把它登记进受保护文件的 md5 基线，文件不存在时这两项都跳过。先去掉 nginx 自带的默认站点——它也监听 80 端口、也标着 `default_server`，与本站点并存时 `nginx -t` 不通过——再写入下面这份最小的站点文件：
+
+```bash
+rm -f /etc/nginx/sites-enabled/default
+cat > /etc/nginx/sites-available/buildbot <<'EOF'
+server {
+    listen 80 default_server;
+    server_name _;
+
+    location = /webhook {
+        proxy_pass http://127.0.0.1:8098/webhook;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        client_max_body_size 1m;
+    }
+
+    location / {
+        return 404;
+    }
+}
+EOF
+ln -sfn /etc/nginx/sites-available/buildbot /etc/nginx/sites-enabled/buildbot
+nginx -t && systemctl reload nginx
+```
+
+写法上有三处是脚本依赖的：
+
+- 一个 `server` 块，`listen 80 default_server`、`server_name _`。`prod_cutover_nginx.sh add-routes` 把新链路的转发规则（一行 include）加在监听 80 端口的 `server` 块开头；切换时的确认请求从本机发往 `127.0.0.1`，靠 `default_server` 落到这个块上。
+- `location = /webhook` 恰好一块，里面恰好一行 `proxy_pass`：`switch-webhook` 只替换这一行，块数或行数不是这样时脚本拒绝改写。全新安装没有旧链路可指，`proxy_pass` 先指向一个本机回环地址上的占位端口（上面写的是 8098，换成本机没有服务在听的其他端口也可以），之后由 `switch-webhook` 换成新链路的接入层。占位端口上没有服务在听，切换之前经 nginx 的 `POST /webhook` 得到 502，这是预期的。
+- `location /` 写成 `return 404`：新链路的入口只有 `add-routes` 加入的 `/webhook/atomgit` 与 `/runner-api/…`，其余路径都由 nginx 回 404。`prod_verify.sh --via-nginx` 对经 nginx 的 `POST /webhook/github` 的预期是 403 或 404，其中 404 就是这里回的。
+
 ## 升级
 
 1. 本机：本机门禁与整套交叉测试通过之后，交叉编译 linux/amd64 的二进制（产物在 `dist/linux-amd64/`，附带 `SHA256SUMS` 与 `VERSION`）。本仓库的 `scripts/build.sh` 出的是公开构建（内核与 CI 功能包）；生产上用的是带 AI 功能包的构建，出包的做法另有说明，不公开，产物是同一组文件。

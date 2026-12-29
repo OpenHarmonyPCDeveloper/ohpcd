@@ -336,12 +336,16 @@ expect_body_prefix() {
 
 # webhook_probe <地址>：发一个不带验签头的 POST，打印「状态码 正文」。用来确认请求到了哪一层：
 # 到了新链路的接入层应当是「403 {"detail":"invalid signature or token"}」。
-# 正文只保留开头一小段：请求落到了别的服务（例如门户的 404 页面）时，正文可能是整页网页，不原样打印。
+# 正文只保留第一行的开头一小段：请求落到了别的服务（例如门户、nginx 自己的 404 页面）时，正文可能是整页网页，
+# 不原样打印。
+# 状态码直接取 curl 的 %{http_code}：它跟在正文后面另起一行，是 curl 输出的最后一行，与正文有几行无关
+# （正文只有一行时与原来按「第 1 行是正文、第 2 行是状态码」取的结果逐字相同；正文是多行网页时原来的取法
+# 把正文的第 2 行当成了状态码）。
 webhook_probe() {
   local out
   out="$(curl -s --max-time 10 -X POST -H 'Content-Type: application/json' --data '{}' \
           -w '\n%{http_code}' "$1" 2>/dev/null || true)" || true
-  printf '%s' "$out" | awk 'NR == 1 { body = $0 } NR == 2 { code = $0 }
+  printf '%s' "$out" | awk '{ code = $0 } NR == 1 { body = $0 }
     END { n = length(body); if (n > 120) body = substr(body, 1, 120) "…（正文共 " n " 个字符）"; printf "%s %s", code, body }'
 }
 

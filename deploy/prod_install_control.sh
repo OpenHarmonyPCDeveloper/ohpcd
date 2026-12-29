@@ -264,7 +264,7 @@ migrate() {
   printf '%s' "$out" | grep -q -F -- '迁移完成：' || { printf '%s\n' "$out" >&2; return 1; }
   note "$out"
   [ -n "$(pg_latest_migration)" ] || { warn "迁移之后 schema_migrations 里没有记录"; return 1; }
-  note "已登记的迁移：$(pg_migration_count) 个，最新 $(pg_latest_migration)"
+  note "已登记的迁移：$(pg_migration_count) 个，版本号最大的是 $(pg_latest_migration)（按版本号排序，各功能包的迁移一起算；上一行的「已登记到第几版」只数内核的迁移）"
 }
 
 # self_check：新装的二进制带着环境文件做启动自检（不监听端口）。
