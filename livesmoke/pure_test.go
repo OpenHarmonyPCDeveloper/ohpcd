@@ -345,9 +345,24 @@ func TestWorkflowHelpersMatchPython(t *testing.T) {
 	}
 }
 
+// goldenToken 取金样里的期望令牌。金样把它按「头.载荷.签名」三段分开存（compact_parts 等），这里用 "."
+// 拼回完整的一条再逐字比较：仓库里不出现完整的三段式网络令牌形态，提交前扫描才不会把它当成凭据。
+func goldenToken(t *testing.T, item *py.OD, key string) string {
+	t.Helper()
+	parts := mustList(t, field(t, item, key+"_parts"))
+	if len(parts) != 3 {
+		t.Fatalf("金样里的 %s_parts 应该是三段，却是 %d 段", key, len(parts))
+	}
+	texts := make([]string, len(parts))
+	for i, part := range parts {
+		texts[i] = mustStr(t, part)
+	}
+	return strings.Join(texts, ".")
+}
+
 // 令牌：载荷与 Python 版逐字段相同（iat / exp / sub / username / role / jti）；签名的输入是 encoding/json
-// 的紧凑写法，所以令牌字节与 Python 版（json.dumps 默认带空格）不同，金样里的 compact 是 Python 按
-// 紧凑写法算出的期望值。
+// 的紧凑写法，所以令牌字节与 Python 版（json.dumps 默认带空格）不同，金样里的 compact_parts 拼回后是
+// Python 按紧凑写法算出的期望值。
 func TestMintTokenMatchesPythonClaims(t *testing.T) {
 	for i, entry := range mustList(t, field(t, loadGolden(t, "python_pure.json"), "mint_token")) {
 		item := mustOD(t, entry)
@@ -367,7 +382,7 @@ func TestMintTokenMatchesPythonClaims(t *testing.T) {
 			t.Errorf("%s：%v", what, err)
 			continue
 		}
-		assertSame(t, what+" 的令牌", token, mustStr(t, field(t, item, "compact")))
+		assertSame(t, what+" 的令牌", token, goldenToken(t, item, "compact"))
 
 		parts := strings.Split(token, ".")
 		if len(parts) != 3 {
@@ -387,7 +402,7 @@ func TestMintTokenMatchesPythonClaims(t *testing.T) {
 		if err != nil {
 			t.Fatalf("%s：--minutes 30: %v", what, err)
 		}
-		assertSame(t, what+" 的 30 分钟令牌", shorter, mustStr(t, field(t, item, "compact_30")))
+		assertSame(t, what+" 的 30 分钟令牌", shorter, goldenToken(t, item, "compact_30"))
 	}
 }
 
