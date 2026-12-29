@@ -139,7 +139,7 @@ sudo sh -c 'umask 077; /opt/ohpcd-scheduler/bin/ohpcd-scheduler smoke token > <�
 | `--ttl-minutes` | `60` | 有效期（分钟） |
 | `--group` | 租户的默认组 | 用这张票据登记的工位进哪个工位组（按名字找，不分大小写） |
 | `--hostname` | 不限定 | 这张票据只能用来登记这个主机名 |
-| `--note` | `ohpcd-scheduler control issue-ticket` | 签发备注（审计记录里的 `created_by`） |
+| `--note` | `ohpcd-scheduler control issue-ticket` | 票据的签发人（审计记录里的 `created_by`），也是用这张票据登记的工位的登记人（`workers.registered_by`；重新登记不改登记人）。这个命令签出的票据总带着签发人，缺省就是上面这段命令名，这样的工位既不是仓库负责人登记的工位，也不是平台运营的公共机器，领不到任何仓库的降级任务；要让工位算作其中之一，`--note` 填那位仓库负责人或平台管理员的门户用户名，规则见 `docs/control-spec.md`「降级任务派给谁、谁能改最低隔离级别」。空串不收（签不出，退出码 `2`） |
 
 工位程序启动时从它配置的票据路径读票据并自动登记，登记成功后删掉这个文件（做法见工位程序的部署说明）；票据文件的属主必须是运行工位程序的用户。控制面的配置由临时单元从环境变量文件加载：
 
